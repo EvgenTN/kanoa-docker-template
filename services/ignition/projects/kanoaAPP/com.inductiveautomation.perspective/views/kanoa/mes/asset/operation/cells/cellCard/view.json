@@ -767,6 +767,21 @@
                         "path": "view.custom.orders.selectedOrderId"
                       }
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Manufacturing Order...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 }
               },

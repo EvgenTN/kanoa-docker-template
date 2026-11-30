@@ -1,0 +1,466 @@
+{
+  "custom": {
+    "event": {},
+    "mounted": []
+  },
+  "params": {
+    "value": {
+      "lotEventId": null,
+      "lotOperationEventId": null
+    }
+  },
+  "propConfig": {
+    "custom.event": {
+      "binding": {
+        "config": {
+          "path": "view.params.value"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\n\t#The event\u0027s asset and time: an operation event\u0027s own, or a lot event\u0027s (its operation\u0027s when it has none)\n\tvalue \u003d value or {}\n\tif value.get(\u0027lotOperationEventId\u0027):\n\t\tdata \u003d system.kanoa.lot.getLotOperationEvent({\u0027lotOperationEventId\u0027: value[\u0027lotOperationEventId\u0027]})\n\telif value.get(\u0027lotEventId\u0027):\n\t\tdata \u003d system.kanoa.lot.getLotEvents({\u0027lotEventId\u0027: value[\u0027lotEventId\u0027]})\n\telse:\n\t\treturn {}\n\trows \u003d system.kanoa.utilities.convertDatasetToJSON(data) if data is not None else []\n\tif not rows: return {}\n\trow \u003d rows[0]\n\tassetId \u003d row.get(\u0027assetId\u0027) or row.get(\u0027operationAssetId\u0027)\n\ttStamp \u003d row.get(\u0027tStamp\u0027) or row.get(\u0027operationtStamp\u0027)\n\treturn {\u0027assetId\u0027: assetId, \u0027tStamp\u0027: tStamp}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.mounted": {
+      "binding": {
+        "config": {
+          "path": "view.custom.event"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\n\t#What was mounted on the event\u0027s asset at the event\u0027s time: each tool, and the tools in its pockets indented under it\n\tif not value or value.get(\u0027assetId\u0027) is None or value.get(\u0027tStamp\u0027) is None: return []\n\tdata \u003d system.kanoa.tooling.getMounted({\u0027assetId\u0027: value[\u0027assetId\u0027], \u0027at\u0027: value[\u0027tStamp\u0027]})\n\ttree \u003d system.kanoa.utilities.convertDatasetToJSON(data) if data is not None else []\n\tdef T(term, **values):\n\t\t#A translation template: the term in the session\u0027s language, {name} filled in after\n\t\ttext \u003d system.util.translate(term, self.session.props.locale) or term\n\t\tfor k, v in values.items(): text \u003d text.replace(\u0027{%s}\u0027 % k, unicode(v))\n\t\treturn text\n\trows \u003d []\n\tfor r in tree:\n\t\trows.append({\u0027toolingAssetId\u0027: r[\u0027toolingAssetId\u0027],\n\t\t\t\t\t \u0027tool\u0027: (u\u0027\\u2003\u0027 * (r[\u0027depth\u0027] or 0)) + r[\u0027toolingName\u0027],\n\t\t\t\t\t \u0027where\u0027: T(\u0027Pocket {n} of {tool}\u0027, n\u003dr[\u0027parentPositionNumber\u0027], tool\u003dr[\u0027parentToolingName\u0027]) if r[\u0027parentToolingAssetId\u0027] else T(\u0027On the machine\u0027),\n\t\t\t\t\t \u0027since\u0027: r[\u0027startDate\u0027], \u0027until\u0027: r[\u0027endDate\u0027]})\n\treturn rows",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "lblEmpty"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.mounted"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn not value",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "var(--kcGray-70)",
+            "padding": "5px"
+          },
+          "text": "No tooling installed"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "tblTooling"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.mounted"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn bool(value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.columns[2].dateFormat": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn system.kanoa.date.localizeDateFormat(\"YYYY-MM-DD HH:mm\", value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.columns[3].dateFormat": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn system.kanoa.date.localizeDateFormat(\"YYYY-MM-DD HH:mm\", value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "view.custom.mounted"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "bodyStyle": {
+            "classes": "kanoa/font/default"
+          },
+          "columns": [
+            {
+              "align": "left",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "tool",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": "kanoa/font/default"
+                },
+                "title": "Tool"
+              },
+              "justify": "left",
+              "number": "value",
+              "numberFormat": "#",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": true,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": 200
+            },
+            {
+              "align": "left",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "where",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": "kanoa/font/default"
+                },
+                "title": "Where"
+              },
+              "justify": "left",
+              "number": "value",
+              "numberFormat": "#",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": true,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": 180
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "YYYY-MM-DD HH:mm",
+              "editable": false,
+              "field": "since",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": "kanoa/font/default"
+                },
+                "title": "Mounted since"
+              },
+              "justify": "center",
+              "number": "value",
+              "numberFormat": "#",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "date",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": true,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": 140
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "YYYY-MM-DD HH:mm",
+              "editable": false,
+              "field": "until",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": "kanoa/font/default"
+                },
+                "title": "Until"
+              },
+              "justify": "center",
+              "number": "value",
+              "numberFormat": "#",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "date",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": true,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": 140
+            }
+          ],
+          "data": [],
+          "dragOrderable": false,
+          "headerStyle": {
+            "classes": "kanoa/font/default",
+            "fontWeight": "bold"
+          },
+          "pager": {
+            "bottom": false
+          },
+          "rows": {
+            "striped": {
+              "enabled": false
+            },
+            "style": {
+              "gap": "2px",
+              "padding": "2px"
+            }
+          },
+          "style": {
+            "borderStyle": "none"
+          }
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "kanoa/font/default"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

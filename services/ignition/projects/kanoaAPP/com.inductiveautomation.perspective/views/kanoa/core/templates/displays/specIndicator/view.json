@@ -311,6 +311,12 @@
         "config": {
           "path": "view.params.value.Units"
         },
+        "transforms": [
+          {
+            "code": "\treturn system.util.translate(value, self.session.props.locale) if value else value",
+            "type": "script"
+          }
+        ],
         "type": "property"
       }
     },
@@ -1663,6 +1669,22 @@
             },
             "position": {
               "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Set Point\u0027, value) or \u0027Set Point\u0027) + \u0027:\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
             },
             "props": {
               "text": "Set Point:",

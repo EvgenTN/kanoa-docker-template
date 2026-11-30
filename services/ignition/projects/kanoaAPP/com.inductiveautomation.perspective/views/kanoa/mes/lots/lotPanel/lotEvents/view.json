@@ -130,7 +130,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\ttStamp \u003d \"on %s\"%system.date.format(value[\u0027createdDate\u0027], \u0027M-d-YY HH:mm:ss\u0027) if value[\u0027createdDate\u0027] else \u0027\u0027\n\treturn \"{} {:,} {} {}\".format((value[\u0027lotOperationName\u0027] or \u0027\u0027), value[\u0027lotEventQty\u0027] or \u0027\u0027, value[\u0027itemUnitName\u0027], tStamp)",
+                          "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\ttStamp \u003d \"on %s\"%system.date.format(value[\u0027createdDate\u0027], \u0027M-d-YY HH:mm:ss\u0027) if value[\u0027createdDate\u0027] else \u0027\u0027\n\treturn \"{} {:,} {} {}\".format((value[\u0027lotOperationName\u0027] or \u0027\u0027), value[\u0027lotEventQty\u0027] or \u0027\u0027, trUnit(value[\u0027itemUnitName\u0027]), tStamp)",
                           "type": "script"
                         }
                       ],

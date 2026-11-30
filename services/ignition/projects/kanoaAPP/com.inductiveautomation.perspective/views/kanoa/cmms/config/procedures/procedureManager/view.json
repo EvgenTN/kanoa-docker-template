@@ -637,7 +637,7 @@
                       "component": {
                         "onEditCellCommit": {
                           "config": {
-                            "script": "\n\tif view.custom.action.canUpdate:\n\t\tif event.column == 'Enabled':\n\t\t\tprocedureId = self.props.data.getValueAt(event.row, 'procedureId')\n\t\t\tsystem.kanoa.cmms..updateprocedureField(procedureId, 'enabled', event.value, self.view.custom.security.userId)\n\t\t\tself.view.refreshBinding(\"custom.procedures.data\")\n\t\t\tself.props.selection.selectedRow = None\n\t\telse:\n\t\t\tsystem.kanoa.toast.show({'type': 'error', 'message': 'Column is not enabled for editing.'})\n\telse:\n\t\tsystem.kanoa.toast.show({'type': 'error', 'message': 'No permissions to update procedures.'})\n\t\t\n\treturn"
+                            "script": "\n\tif view.custom.action.canUpdate:\n\t\tif event.column == 'Enabled':\n\t\t\tprocedureId = self.props.data.getValueAt(event.row, 'procedureId')\n\t\t\tsystem.kanoa.cmms..updateprocedureField(procedureId, 'enabled', event.value, self.view.custom.security.userId)\n\t\t\tself.view.refreshBinding(\"custom.procedures.data\")\n\t\t\tself.props.selection.selectedRow = None\n\t\telse:\n\t\t\tsystem.kanoa.toast.show({'type': 'error', 'message': 'Column is not enabled for editing'})\n\telse:\n\t\tsystem.kanoa.toast.show({'type': 'error', 'message': 'No permissions to update procedures.'})\n\t\t\n\treturn"
                           },
                           "scope": "G",
                           "type": "script"
@@ -731,7 +731,7 @@
                             "style": {
                               "classes": ""
                             },
-                            "title": "Procedure Id"
+                            "title": "Procedure ID"
                           },
                           "justify": "center",
                           "number": "value",

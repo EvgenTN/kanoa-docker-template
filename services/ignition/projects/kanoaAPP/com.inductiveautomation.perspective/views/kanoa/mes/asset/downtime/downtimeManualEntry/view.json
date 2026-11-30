@@ -185,7 +185,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\n\tinstances \u003d []\n\tgatewayOffsetMins \u003d system.kanoa.date.getGatewayTimeZoneOffsetMins()\n\tclientOffsetMins \u003d self.session.props.device.timezone.utcOffset * 60\n\toffsetMins \u003d clientOffsetMins - gatewayOffsetMins\n\tfor row in value:\n\t\tstart \u003d system.date.format(system.date.addMinutes(row[\u0027startDate\u0027], offsetMins), \u0027MM/dd HH:mm\u0027)\n\t\tend \u003d system.date.format(system.date.addMinutes(row[\u0027endDate\u0027], offsetMins), \u0027MM/dd HH:mm\u0027)\n\t\ttooltip \u003d \"%s %s mins %s to %s\"%(row[\u0027stateName\u0027], round(row[\u0027stateDurationSecs\u0027] / 60.0,1), start, end)\n\t\tinstances.append({\"barValue\": float(row[\u0027stateDurationSecs\u0027]) / 60.0, \"tooltip\": tooltip, \"color\": row[\u0027stateTypeColor\u0027] or \u0027#FFFFFF\u0027})\n\n\treturn instances",
+                      "code": "\n\tinstances \u003d []\n\tgatewayOffsetMins \u003d system.kanoa.date.getGatewayTimeZoneOffsetMins()\n\tclientOffsetMins \u003d self.session.props.device.timezone.utcOffset * 60\n\toffsetMins \u003d clientOffsetMins - gatewayOffsetMins\n\tfor row in value:\n\t\tstart \u003d system.date.format(system.date.addMinutes(row[\u0027startDate\u0027], offsetMins), \u0027MM/dd HH:mm\u0027)\n\t\tend \u003d system.date.format(system.date.addMinutes(row[\u0027endDate\u0027], offsetMins), \u0027MM/dd HH:mm\u0027)\n\t\ttooltip \u003d \"%s %s mins %s to %s\"%(system.util.translate(row[\u0027stateName\u0027], self.session.props.locale), round(row[\u0027stateDurationSecs\u0027] / 60.0,1), start, end)\n\t\tinstances.append({\"barValue\": float(row[\u0027stateDurationSecs\u0027]) / 60.0, \"tooltip\": tooltip, \"color\": row[\u0027stateTypeColor\u0027] or \u0027#FFFFFF\u0027})\n\n\treturn instances",
                       "type": "script"
                     }
                   ],
@@ -342,6 +342,21 @@
                   "type": "property"
                 },
                 "persistent": false
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Asset\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -350,7 +365,7 @@
                 "textAlign": "left"
               },
               "placeholder": {
-                "text": "Select Asset..."
+                "text": "Select Asset"
               },
               "showClearIcon": true,
               "style": {
@@ -429,6 +444,7 @@
                 "values": {
                   "msgHandler": "downtimeManualEntryStateSelected",
                   "options": {
+                    "translate": true,
                     "dragDrop": false,
                     "expand": false,
                     "multiSelect": false,
@@ -501,6 +517,21 @@
                     "path": "view.custom.stateInfo.startDate"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select start\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -576,6 +607,21 @@
                     "path": "view.custom.stateInfo.endDate"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select end\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

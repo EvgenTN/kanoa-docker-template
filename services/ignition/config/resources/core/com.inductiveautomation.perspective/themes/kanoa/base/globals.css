@@ -557,6 +557,35 @@ input, textarea, keygen, select, button {
 
 }
 
+/* An overdue item's icon (e.g. a work order's alarm): a white disc with a red ring in a white halo that pulses outward,
+   so it shows on any card colour (a red Safety card hides a red ring; a light one hides a white one). The margin gives the
+   ring room inside a card that clips its contents. Drawn by the browser, so it needs no gateway timer; still for anyone
+   who asks for reduced motion */
+@keyframes kanoaOverduePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(209, 46, 46, 0.95), 0 0 0 0 rgba(255, 255, 255, 0.95);
+  }
+  70% {
+    box-shadow: 0 0 0 3px rgba(209, 46, 46, 0), 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(209, 46, 46, 0), 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.psc-kanoa\/overdue {
+  border-radius: 50%;
+  margin: 6px 4px;
+  background-color: #ffffff;
+  animation: kanoaOverduePulse 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psc-kanoa\/overdue {
+    animation: none;
+  }
+}
+
 /* Marks a form field's label as required: a red asterisk after the text. Put it in the label's textStyle classes, so
    the asterisk is inside the text element and stays on the same line */
 .psc-kanoa\/required::after {

@@ -32,7 +32,9 @@
         "scheduleId": null,
         "woId": null
       }
-    }
+    },
+    "oeeThresholds": null,
+    "oeeColor": "--kcGrey-10"
   },
   "params": {
     "value": {
@@ -132,6 +134,43 @@
     "params.value": {
       "paramDirection": "input",
       "persistent": true
+    },
+    "custom.oeeThresholds": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "expression",
+          "tagPath": "\"[kanoaMES]\" + replace(substring({view.custom.asset.tagPath}, indexOf({view.custom.asset.tagPath}, \"]\") + 1), \"\\\\\", \"/\") + \"/OEE/info\""
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\n\t#The asset\u0027s OEE thresholds, from its OEE/info tag (its kanoaMES OEE tags in one document), under the Line UDT\u0027s\n\t#oeeThresholds names. None without an asset\n\tif value is None: return None\n\ttry: thresholds \u003d value[\u0027Thresholds\u0027]\n\texcept: thresholds \u003d None\n\tresult \u003d {}\n\tfor name in [\u0027oee\u0027, \u0027oeeTolerance\u0027, \u0027a\u0027, \u0027aTolerance\u0027, \u0027p\u0027, \u0027pTolerance\u0027, \u0027q\u0027, \u0027qTolerance\u0027]:\n\t\ttry: result[name] \u003d thresholds[name]\n\t\texcept: result[name] \u003d None\n\treturn result",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      }
+    },
+    "custom.oeeColor": {
+      "binding": {
+        "config": {
+          "struct": {
+            "value": "{view.custom.displayValue}",
+            "oeeBy": "{view.custom.filters.oeeBy}",
+            "assetId": "{view.custom.filters.assetId}",
+            "thresholds": "{view.custom.oeeThresholds}"
+          },
+          "waitOnAll": false
+        },
+        "transforms": [
+          {
+            "code": "\n\t#The colour of the value shown (OEE, availability, performance or quality) against the asset\u0027s thresholds, as the\n\t#Asset Shift OEE dial and the A, P and Q chips are coloured; grey with no target or no asset\n\tif not value[\u0027assetId\u0027] and not value[\u0027thresholds\u0027]: return \u0027--kcGrey-10\u0027\n\tshown \u003d (value[\u0027value\u0027] or 0.0) / 100.0\n\tparams \u003d {\u0027assetId\u0027: value[\u0027assetId\u0027]}\n\tif value[\u0027thresholds\u0027]: params[\u0027oeeThresholds\u0027] \u003d value[\u0027thresholds\u0027]\n\tcolors \u003d system.kanoa.event.getOEEColors(params, shown, shown, shown, shown)\n\toeeBy \u003d (value[\u0027oeeBy\u0027] or \u0027oee\u0027).lower()\n\tkey \u003d {\u0027availability\u0027: \u0027availability\u0027, \u0027a\u0027: \u0027availability\u0027, \u0027performance\u0027: \u0027performance\u0027, \u0027p\u0027: \u0027performance\u0027,\n\t\t\t\u0027quality\u0027: \u0027quality\u0027, \u0027q\u0027: \u0027quality\u0027}.get(oeeBy, \u0027oee\u0027)\n\treturn colors.get(key) or \u0027--kcGrey-10\u0027",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
     }
   },
   "props": {
@@ -166,12 +205,12 @@
           "props.options.plotOptions.radialBar.dataLabels.value.color": {
             "binding": {
               "config": {
-                "path": "this.props.series[0]"
+                "path": "view.custom.oeeColor"
               },
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\tif value \u003c 50:\n\t    return \u0027var(--kcBad)\u0027\n\telif value \u003c 75:\n\t    return \u0027var(--kcOK)\u0027\n\telse:\n\t    return \u0027var(--kcPrimary)\u0027",
+                  "code": "\treturn \u0027var(%s)\u0027 % (value or \u0027--kcGrey-10\u0027)",
                   "type": "script"
                 }
               ],
@@ -197,6 +236,15 @@
             "binding": {
               "config": {
                 "path": "view.custom.displayValue"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.options.colors[0]": {
+            "binding": {
+              "config": {
+                "path": "this.props.options.plotOptions.radialBar.dataLabels.value.color"
               },
               "overlayOptOut": true,
               "type": "property"
@@ -231,7 +279,7 @@
               "width": 380
             },
             "colors": [
-              "function({ value, seriesIndex, w }) { \n     if (value \u003c 50) return \u0027var(--kcBad)\u0027    // Red\n     else if (value \u003c 75) return \u0027var(--kcOK)\u0027; // Yellow\n     else return \u0027var(--kcPrimary)\u0027;                // Green\n  }"
+              "var(--kcGrey-10)"
             ],
             "labels": [
               null

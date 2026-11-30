@@ -122,7 +122,7 @@
     "custom.checksTableRowDroppedData": {
       "onChange": {
         "enabled": null,
-        "script": "\n#\tsystem.perspective.print(\"rowdroppedData change droppedId %s draggedId%s\"%(currentValue.value[\"droppedId\"].value, currentValue.value[\"draggedId\"].value))\n\n\tif not self.custom.editMode: return\n\tif int(currentValue.value[\"droppedId\"].value) \u003d\u003d -1 and int(currentValue.value[\"draggedId\"].value) \u003d\u003d -1: return\n\t\n\tchkItems \u003d self.custom.tables.chkItems.data\t\n#\tsystem.perspective.print(\"Inserting row %s to row %s\"%(currentValue.value[\"draggedId\"].value, currentValue.value[\"droppedId\"].value))\n#\tsystem.perspective.print(\"Removing row %s\"%(currentValue.value[\"draggedId\"].value))\n\t\n\tchkItems.insert(int(currentValue.value[\"droppedId\"].value), chkItems.pop(int(currentValue.value[\"draggedId\"].value)))\n\tself.custom.checksTableRowDroppedData \u003d {\u0027draggedId\u0027: -1, \u0027droppedId\u0027: -1}\n\t\t\n\tupdated \u003d 0\n\tfor i, row in enumerate(chkItems):\n\t\tsystem.perspective.print(\"updating %s %s to %i\"%(row[\u0027chkItemName\u0027], row[\u0027chkItemId\u0027], i))\n\t\tretVal \u003d system.kanoa.quality.config.updateCheckField(\u0027sortOrder\u0027, i, row[\u0027chkItemId\u0027], self.custom.security.userId)\n\t\tif retVal: updated +\u003d 1\n\tif updated \u003d\u003d len(chkItems): self.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check order updated\u0027})\n\telif updated: self.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t update the order of %i of %i checks\"%(len(chkItems) - updated, len(chkItems))})\n\telse: self.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t update the check order\"})\n\n\tself.refreshBinding(\"custom.tables.chkItems.data\")\n\t\n\treturn"
+        "script": "\n#\tsystem.perspective.print(\"rowdroppedData change droppedId %s draggedId%s\"%(currentValue.value[\"droppedId\"].value, currentValue.value[\"draggedId\"].value))\n\n\tif not self.custom.editMode: return\n\tif int(currentValue.value[\"droppedId\"].value) \u003d\u003d -1 and int(currentValue.value[\"draggedId\"].value) \u003d\u003d -1: return\n\t\n\tchkItems \u003d self.custom.tables.chkItems.data\t\n#\tsystem.perspective.print(\"Inserting row %s to row %s\"%(currentValue.value[\"draggedId\"].value, currentValue.value[\"droppedId\"].value))\n#\tsystem.perspective.print(\"Removing row %s\"%(currentValue.value[\"draggedId\"].value))\n\t\n\tchkItems.insert(int(currentValue.value[\"droppedId\"].value), chkItems.pop(int(currentValue.value[\"draggedId\"].value)))\n\tself.custom.checksTableRowDroppedData \u003d {\u0027draggedId\u0027: -1, \u0027droppedId\u0027: -1}\n\t\t\n\tupdated \u003d 0\n\tfor i, row in enumerate(chkItems):\n\t\tsystem.perspective.print(\"updating %s %s to %i\"%(row[\u0027chkItemName\u0027], row[\u0027chkItemId\u0027], i))\n\t\tretVal \u003d system.kanoa.quality.config.updateCheckField(\u0027sortOrder\u0027, i, row[\u0027chkItemId\u0027], self.custom.security.userId)\n\t\tif retVal: updated +\u003d 1\n\tif updated \u003d\u003d len(chkItems): self.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check order updated\u0027})\n\telif updated: self.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t update the order of %i of %i checks\", self.session.props.locale)%(len(chkItems) - updated, len(chkItems))})\n\telse: self.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t update the check order\"})\n\n\tself.refreshBinding(\"custom.tables.chkItems.data\")\n\t\n\treturn"
       }
     },
     "custom.editMode": {
@@ -372,7 +372,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tif value[\u0027chkShtId\u0027] is None: return {}\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.quality.config.getChecks({\u0027chkShtId\u0027: value[\u0027chkShtId\u0027], \u0027chkItemGroupId\u0027: value[\u0027group\u0027][\u0027chkItemGroupId\u0027]}))",
+            "code": "\n\tif value[\u0027chkShtId\u0027] is None: return {}\n\tdata = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.quality.config.getChecks({\u0027chkShtId\u0027: value[\u0027chkShtId\u0027], \u0027chkItemGroupId\u0027: value[\u0027group\u0027][\u0027chkItemGroupId\u0027]}))\n\t#Unit names in the session\u0027s language when they\u0027re translation terms (shown only; nothing writes engUnitName back)\n\tlocale = self.session.props.locale\n\tunitNames = {}\n\tfor row in data:\n\t\tunitName = row.get(\u0027engUnitName\u0027)\n\t\tif unitName:\n\t\t\tif unitName not in unitNames: unitNames[unitName] = system.util.translate(unitName, locale)\n\t\t\trow[\u0027engUnitName\u0027] = unitNames[unitName]\n\treturn data",
             "type": "script"
           }
         ],
@@ -413,7 +413,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\trows \u003d system.kanoa.utilities.convertDatasetToJSON(system.kanoa.quality.config.getChkShtTriggers({\u0027chkShtId\u0027:value or -1}))\n\tfor row in rows:\n\t\t#Schedule column: the rule text for Recurring (raw rule without an Ops license), the interval for Timed Interval, the states for State Change, the from mode for Mode Change, the count for the count triggers\n\t\trow[\u0027scheduleText\u0027] \u003d \u0027\u0027\n\t\tif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027Recurring\u0027 and row[\u0027rruleStr\u0027]:\n\t\t\ttext \u003d system.kanoa.schedule.convertRecurringRuleToText(row[\u0027rruleStr\u0027])\n\t\t\trow[\u0027scheduleText\u0027] \u003d text if text and \u0027License Expired\u0027 not in text else row[\u0027rruleStr\u0027]\n\t\telif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027Timed Interval\u0027:\n\t\t\trow[\u0027scheduleText\u0027] \u003d \u0027Every %s mins\u0027 % row[\u0027intervalMins\u0027]\n\t\telif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027State Change\u0027:\n\t\t\trow[\u0027scheduleText\u0027] \u003d \u0027In %s for %s mins\u0027 % ((row[\u0027stateNames\u0027] or \u0027\u0027).replace(\u0027,\u0027, \u0027, \u0027), row[\u0027minStateMins\u0027] or 0)\n\t\telif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027Mode Change\u0027 and row[\u0027fromModeName\u0027]:\n\t\t\trow[\u0027scheduleText\u0027] \u003d \u0027From %s\u0027 % row[\u0027fromModeName\u0027]\n\t\telif \u0027Count\u0027 in (row[\u0027triggerTypeName\u0027] or \u0027\u0027):\n\t\t\tcount \u003d float(row[\u0027productionCount\u0027] or 0)\n\t\t\trow[\u0027scheduleText\u0027] \u003d \u0027Every %s %s\u0027 % (\u0027{:,}\u0027.format(int(count)) if count \u003d\u003d int(count) else count, row[\u0027counterName\u0027] or \u0027units\u0027)\n\treturn rows",
+            "code": "\t\n\trows \u003d system.kanoa.utilities.convertDatasetToJSON(system.kanoa.quality.config.getChkShtTriggers({\u0027chkShtId\u0027:value or -1}))\n\tlocale \u003d self.session.props.locale\n\tfor row in rows:\n\t\t#Schedule column: the rule text for Recurring (raw rule without an Ops license), the interval for Timed Interval, the states for State Change, the from mode for Mode Change, the count for the count triggers\n\t\trow[\u0027scheduleText\u0027] \u003d \u0027\u0027\n\t\tif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027Recurring\u0027 and row[\u0027rruleStr\u0027]:\n\t\t\ttext \u003d system.kanoa.schedule.convertRecurringRuleToText(row[\u0027rruleStr\u0027], self.session.props.locale)\n\t\t\trow[\u0027scheduleText\u0027] \u003d text if text and \u0027License Expired\u0027 not in text else row[\u0027rruleStr\u0027]\n\t\telif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027Timed Interval\u0027:\n\t\t\trow[\u0027scheduleText\u0027] \u003d system.util.translate(\u0027Every %s mins\u0027, locale) % row[\u0027intervalMins\u0027]\n\t\telif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027State Change\u0027:\n\t\t\trow[\u0027scheduleText\u0027] \u003d system.util.translate(\u0027In %s for %s mins\u0027, locale) % ((row[\u0027stateNames\u0027] or \u0027\u0027).replace(\u0027,\u0027, \u0027, \u0027), row[\u0027minStateMins\u0027] or 0)\n\t\telif row[\u0027triggerTypeName\u0027] \u003d\u003d \u0027Mode Change\u0027 and row[\u0027fromModeName\u0027]:\n\t\t\trow[\u0027scheduleText\u0027] \u003d \u0027From %s\u0027 % row[\u0027fromModeName\u0027]\n\t\telif \u0027Count\u0027 in (row[\u0027triggerTypeName\u0027] or \u0027\u0027):\n\t\t\tcount \u003d float(row[\u0027productionCount\u0027] or 0)\n\t\t\trow[\u0027scheduleText\u0027] \u003d \u0027Every %s %s\u0027 % (\u0027{:,}\u0027.format(int(count)) if count \u003d\u003d int(count) else count, row[\u0027counterName\u0027] or \u0027units\u0027)\n\treturn rows",
             "type": "script"
           }
         ],
@@ -668,7 +668,7 @@
                 "enabled": true,
                 "location": "bottom-left",
                 "sustain": 0,
-                "text": "Estimated time to complete this check sheet. Entering a value here will automatically create a check item for a user to enter in \u0027time taken\u0027"
+                "text": "Estimated time to complete. Setting it adds a \u0027time taken\u0027 check item."
               }
             },
             "position": {
@@ -692,7 +692,7 @@
                 "enabled": true,
                 "location": "bottom-left",
                 "sustain": 0,
-                "text": "Estimated time to complete this check sheet. Entering a value here will automatically create a check item for a user to enter in \u0027time taken\u0027"
+                "text": "Estimated time to complete. Setting it adds a \u0027time taken\u0027 check item."
               }
             },
             "position": {
@@ -901,7 +901,7 @@
                                   "dom": {
                                     "onClick": {
                                       "config": {
-                                        "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checksheets\u0027, newTab\u003dTrue)\n\t\n\treturn\n\t"
+                                        "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#check-sheet-info\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t\n\treturn\n\t"
                                       },
                                       "scope": "G",
                                       "type": "script"
@@ -917,22 +917,13 @@
                                     "style": {
                                       "textAlign": "left",
                                       "whiteSpace": "pre"
-                                    }
+                                    },
+                                    "text": "Open help in the docs"
                                   }
                                 },
                                 "position": {
                                   "basis": "24px",
                                   "shrink": 0
-                                },
-                                "propConfig": {
-                                  "meta.tooltip.text": {
-                                    "binding": {
-                                      "config": {
-                                        "expression": "\"Description - General description of the check sheet\\n\" +\r\n\"Procedure - Name of the specific procedure\\n\" +\r\n\"Add Document - File Link that provides any additional information about the check sheet, like a PDF or image\\n\" + \r\n\"Instructions - High level overview of the steps needed to perform the check\""
-                                      },
-                                      "type": "expr"
-                                    }
-                                  }
                                 },
                                 "props": {
                                   "color": "--kcBlue-60",
@@ -1048,7 +1039,7 @@
                                     "enabled": true,
                                     "location": "bottom-right",
                                     "tail": false,
-                                    "text": "Enter the applicable procedure # associated with this check sheet"
+                                    "text": "Procedure number for this check sheet"
                                   }
                                 },
                                 "position": {
@@ -1102,6 +1093,21 @@
                                     "onChange": {
                                       "enabled": null,
                                       "script": "\t\n\tif currentValue.value is None: self.props.text \u003d \u0027\u0027"
+                                    }
+                                  },
+                                  "props.placeholder": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Add a procedure name\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
                                     }
                                   }
                                 },
@@ -1224,6 +1230,21 @@
                                     "onChange": {
                                       "enabled": null,
                                       "script": "\t\t\n\tif origin \u003d\u003d \u0027Browser\u0027 and currentValue.value is not None: \n\t\tif self.view.custom.info.chkShtInfo is None: return\n\t\tself.view.custom.info.chkShtInfo.fileURL \u003d currentValue.value\n\t\tself.view.getChild(\"root\").saveChkShtInfo()\n\t\t\n\treturn"
+                                    }
+                                  },
+                                  "props.placeholder": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027No document\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
                                     }
                                   }
                                 },
@@ -1522,6 +1543,7 @@
                         "size": 8
                       },
                       "style": {
+                        "classes": "kanoa/split",
                         "backgroundColor": "--kcSurface"
                       }
                     },
@@ -1618,7 +1640,7 @@
                           "component": {
                             "onActionPerformed": {
                               "config": {
-                                "script": "\t\n\tuserId \u003d self.view.custom.info.userId\n\t\n\tdeleted \u003d []\n\tfailed \u003d []\n\tfor row in self.view.custom.tables.triggers.selection.data:\n\t\tretVal, msg \u003d system.kanoa.quality.config.deleteChkShtTrigger(row[\u0027chkShtTriggerId\u0027], userId)\n\t\t\n\t\tif retVal: \n\t\t\tdeleted.append(row[\u0027triggerTypeName\u0027])\n\t\t\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027: \n\t\t\t\tchange \u003d \"Trigger %s deleted\"%row[\u0027triggerTypeName\u0027]\n\t\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: self.view.custom.info.chkShtInfo.chkShtId, \u0027change\u0027: change}, userId)\n\t\t\tsystem.perspective.sendMessage(\u0027changeLogUpdated\u0027, {})\n\t\telse:\n\t\t\tif \u0027The DELETE statement conflicted with the REFERENCE constraint\u0027 in str(msg) or \u0027The DELETE statement conflicted with the SAME TABLE REFERENCE constraint\u0027 in str(msg):\n\t\t\t\tmsg \u003d \u0027There is historical data associated with this trigger\u0027\n\t\t\n\t\t\tfailed.append(\u0027\"%s\" (%s)\u0027%(row[\u0027triggerTypeName\u0027], msg))\n\t\n\tif failed and deleted:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Deleted %i of %i triggers; %i couldn\u0027t be deleted: %s\"%(len(deleted), len(deleted) + len(failed), len(failed), \u0027, \u0027.join(failed))})\n\telif failed:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t delete %s\"%\u0027, \u0027.join(failed)})\n\telif len(deleted) \u003d\u003d 1:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Trigger \"%s\" deleted\u0027%deleted[0]})\n\telif deleted:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Deleted %i triggers\u0027%len(deleted)})\n\t\n\tself.view.refreshBinding(\"custom.tables.triggers.data\")\n\t\n\treturn"
+                                "script": "\t\n\tuserId \u003d self.view.custom.info.userId\n\t\n\tdeleted \u003d []\n\tfailed \u003d []\n\tfor row in self.view.custom.tables.triggers.selection.data:\n\t\tretVal, msg \u003d system.kanoa.quality.config.deleteChkShtTrigger(row[\u0027chkShtTriggerId\u0027], userId)\n\t\t\n\t\tif retVal: \n\t\t\tdeleted.append(row[\u0027triggerTypeName\u0027])\n\t\t\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027: \n\t\t\t\tchange \u003d \"Trigger %s deleted\"%row[\u0027triggerTypeName\u0027]\n\t\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: self.view.custom.info.chkShtInfo.chkShtId, \u0027change\u0027: change}, userId)\n\t\t\tsystem.perspective.sendMessage(\u0027changeLogUpdated\u0027, {})\n\t\telse:\n\t\t\tif \"It\u0027s used elsewhere, so it can\u0027t be deleted\" in str(msg) or \u0027It has others under it, so it can\\\u0027t be deleted\u0027 in str(msg):\n\t\t\t\tmsg \u003d \u0027There is historical data associated with this trigger\u0027\n\t\t\n\t\t\tfailed.append(\u0027\"%s\" (%s)\u0027%(row[\u0027triggerTypeName\u0027], msg))\n\t\n\tif failed and deleted:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Deleted %i of %i triggers; %i couldn\u0027t be deleted: %s\", self.session.props.locale)%(len(deleted), len(deleted) + len(failed), len(failed), \u0027, \u0027.join(failed))})\n\telif failed:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t delete %s\", self.session.props.locale)%\u0027, \u0027.join(failed)})\n\telif len(deleted) \u003d\u003d 1:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Trigger \"%s\" deleted\u0027, self.session.props.locale)%deleted[0]})\n\telif deleted:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Deleted %i triggers\u0027, self.session.props.locale)%len(deleted)})\n\t\n\tself.view.refreshBinding(\"custom.tables.triggers.data\")\n\t\n\treturn"
                               },
                               "scope": "G",
                               "type": "script"
@@ -3713,7 +3735,7 @@
                               "component": {
                                 "onActionPerformed": {
                                   "config": {
-                                    "script": "\t\n\tif len(self.view.custom.tables.chkItems.selection.data) \u003d\u003d 1: msg \u003d \"Are you sure you want to delete %s?\"%(self.view.custom.tables.chkItems.selection.data[0].chkItemName)\n\telse: msg \u003d \"Are you sure you want to delete the selected checks?\"\n\t\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteCheckItem\u0027}, title\u003d\u0027Delete Check Item\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\n#\tself.view.getChild(\"root\").deleteCheckItem()\n\t\n\treturn"
+                                    "script": "\t\n\tif len(self.view.custom.tables.chkItems.selection.data) \u003d\u003d 1: msg \u003d system.util.translate(\"Are you sure you want to delete %s?\", self.session.props.locale)%(self.view.custom.tables.chkItems.selection.data[0].chkItemName)\n\telse: msg \u003d \"Are you sure you want to delete the selected checks?\"\n\t\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteCheckItem\u0027}, title\u003d\u0027Delete Check Item\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\n#\tself.view.getChild(\"root\").deleteCheckItem()\n\t\n\treturn"
                                   },
                                   "scope": "G",
                                   "type": "script"
@@ -5921,7 +5943,7 @@
                               "tooltip": {
                                 "enabled": true,
                                 "location": "center-right",
-                                "text": "Check sheet requires sign-off before being approved"
+                                "text": "Needs sign-off before it can be approved"
                               }
                             },
                             "position": {
@@ -5983,7 +6005,7 @@
                               "tooltip": {
                                 "enabled": true,
                                 "location": "center-right",
-                                "text": "When enabled, indicates to the system that this check sheet should be automatically executed whenever it is triggered."
+                                "text": "Runs this check sheet automatically when it\u0027s triggered."
                               }
                             },
                             "position": {
@@ -6383,7 +6405,7 @@
                                   "tooltip": {
                                     "enabled": true,
                                     "location": "center-right",
-                                    "text": "Select assets that this check sheet applies to"
+                                    "text": "Assets this check sheet applies to"
                                   }
                                 },
                                 "position": {
@@ -6682,7 +6704,7 @@
                                       "name": "lblItem",
                                       "tooltip": {
                                         "enabled": true,
-                                        "text": "Select material item sets that this check sheet is applicable for"
+                                        "text": "Items this check sheet applies to"
                                       }
                                     },
                                     "position": {
@@ -6900,7 +6922,7 @@
                                       "name": "lblItemSets",
                                       "tooltip": {
                                         "enabled": true,
-                                        "text": "Select material itemsthat this check sheet is applicable for"
+                                        "text": "Item sets this check sheet applies to"
                                       }
                                     },
                                     "position": {
@@ -7060,7 +7082,7 @@
                             "enabled": true,
                             "location": "bottom-right",
                             "tail": false,
-                            "text": "Select tooling that this check sheet is applicable for"
+                            "text": "Tools this check sheet applies to"
                           }
                         },
                         "position": {
@@ -7236,7 +7258,7 @@
                                 "enabled": true,
                                 "location": "bottom-right",
                                 "tail": false,
-                                "text": "Select check sheet that will be automatically scheduled if this check sheet fails"
+                                "text": "Scheduled automatically if this check sheet fails"
                               }
                             },
                             "position": {
@@ -7287,6 +7309,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Check sheet\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -7294,7 +7331,7 @@
                                 "classes": "kanoa/font/default"
                               },
                               "placeholder": {
-                                "text": "Select Check sheet..."
+                                "text": "Select Check sheet"
                               },
                               "showClearIcon": true,
                               "style": {
@@ -7328,7 +7365,7 @@
                                 "enabled": true,
                                 "location": "bottom-right",
                                 "tail": false,
-                                "text": "If selected, an email notification will be sent to the selected email groups"
+                                "text": "Emails the selected groups on a failure"
                               }
                             },
                             "position": {
@@ -7508,7 +7545,7 @@
                                 "enabled": true,
                                 "location": "bottom-right",
                                 "tail": false,
-                                "text": "The selected check item timestamp will be used for the taken time of all checks"
+                                "text": "This check item\u0027s time becomes the taken time of every check"
                               }
                             },
                             "position": {
@@ -7578,6 +7615,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Check\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -7585,7 +7637,7 @@
                                 "classes": "kanoa/font/default"
                               },
                               "placeholder": {
-                                "text": "Select Check..."
+                                "text": "Select Check"
                               },
                               "showClearIcon": true,
                               "style": {
@@ -7601,7 +7653,7 @@
                               "dom": {
                                 "onClick": {
                                   "config": {
-                                    "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checksheets#sync-date\u0027, newTab\u003dTrue)\n\t"
+                                    "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#check-sheet-settings\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                                   },
                                   "scope": "G",
                                   "type": "script"
@@ -7618,23 +7670,13 @@
                                   "textAlign": "left",
                                   "whiteSpace": "pre"
                                 },
-                                "sustain": 100000000
+                                "sustain": 100000000,
+                                "text": "Open help in the docs"
                               }
                             },
                             "position": {
                               "basis": "24px",
                               "shrink": 0
-                            },
-                            "propConfig": {
-                              "meta.tooltip.text": {
-                                "binding": {
-                                  "config": {
-                                    "expression": "\"The \u0027Taken Date\u0027 of the Check Sheet by default is the date the check sheet is \u0027submitted\u0027.\\n\" +\r\n\"You can override this to force all check items and the check sheet itself to use the datetime picked for a check that is of datetime data type.\\n\" +\r\n\"This can be used when all check items are to be referenced to say the \u0027code time\u0027 printed on a product.\\n\" +\r\n\"To use this feature, simply create a check item that is of data type \u0027datetime\u0027 and then select it in this dropdown\\n\" +\r\n\"When the user selects the date time, it will now be used for the \u0027Taken Time\u0027\""
-                                  },
-                                  "overlayOptOut": true,
-                                  "type": "expr"
-                                }
-                              }
                             },
                             "props": {
                               "color": "--kcBlue-60",
@@ -8250,12 +8292,12 @@
         {
           "name": "deleteCheckItem",
           "params": [],
-          "script": "\n\tif not self.view.custom.editMode: return\n\t\n\tsystem.perspective.print(\u0027deleteCheckItem() called\u0027)\n\tdeleted \u003d []\n\tfailed \u003d []\n\tfor item in self.view.custom.tables.chkItems.selection.data:\n\t\tretVal, msg \u003d system.kanoa.quality.config.deleteCheck(item[\u0027chkItemId\u0027], self.view.custom.info.userId)\n\t\tif retVal \u003e 0: \n\t\t\tdeleted.append(item[\u0027chkItemName\u0027])\n\t\t\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\t\t\tchange \u003d \"Check Item %s deleted\"%(item[\u0027chkItemName\u0027])\n\t\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: item[\u0027chkShtId\u0027], \u0027change\u0027: change}, self.view.custom.security.userId)\n\t\t\t\tself.view.refreshBinding(\"custom.changeLog\")\n\t\telse:\n#\t\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\t\t\tif \u0027The DELETE statement conflicted with the REFERENCE constraint\u0027 in str(msg):\n\t\t\t\tif deleted: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check item \"%s\" deleted\u0027%deleted[0] if len(deleted) \u003d\u003d 1 else \u0027Deleted %i check items\u0027%len(deleted)})\n\t\t\t\tmsg \u003d \u0027This Check Item has historical data associated with it. Deleting %s will also delete the historical data. Do you wish to continue?\u0027%item[\u0027chkItemName\u0027]\n\t\t\t\tsystem.perspective.openPopup(\u0027userDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteChkItemHistory\u0027}, title\u003d\u0027Delete Check Item and Historical data\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\t\t\tself.view.refreshBinding(\"custom.tables.chkItems.data\")\t\t\t\t\n\t\t\t\treturn\n\t\t\tfailed.append(\u0027\"%s\" (%s)\u0027%(item[\u0027chkItemName\u0027], msg))\n\n\tif failed and deleted:\n\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Deleted %i of %i check items; %i couldn\u0027t be deleted: %s\"%(len(deleted), len(deleted) + len(failed), len(failed), \u0027, \u0027.join(failed))})\n\telif failed:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t delete %s\"%\u0027, \u0027.join(failed)})\n\telif len(deleted) \u003d\u003d 1:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check item \"%s\" deleted\u0027%deleted[0]})\n\telif deleted:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Deleted %i check items\u0027%len(deleted)})\n\n\tself.view.refreshBinding(\"custom.tables.chkItems.data\")\n\t\n\treturn"
+          "script": "\n\tif not self.view.custom.editMode: return\n\t\n\tsystem.perspective.print(\u0027deleteCheckItem() called\u0027)\n\tdeleted \u003d []\n\tfailed \u003d []\n\tfor item in self.view.custom.tables.chkItems.selection.data:\n\t\tretVal, msg \u003d system.kanoa.quality.config.deleteCheck(item[\u0027chkItemId\u0027], self.view.custom.info.userId)\n\t\tif retVal \u003e 0: \n\t\t\tdeleted.append(item[\u0027chkItemName\u0027])\n\t\t\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\t\t\tchange \u003d \"Check Item %s deleted\"%(item[\u0027chkItemName\u0027])\n\t\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: item[\u0027chkShtId\u0027], \u0027change\u0027: change}, self.view.custom.security.userId)\n\t\t\t\tself.view.refreshBinding(\"custom.changeLog\")\n\t\telse:\n#\t\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\t\t\tif \"It\u0027s used elsewhere, so it can\u0027t be deleted\" in str(msg):\n\t\t\t\tif deleted: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Check item \"%s\" deleted\u0027, self.session.props.locale)%deleted[0] if len(deleted) \u003d\u003d 1 else system.util.translate(\u0027Deleted %i check items\u0027, self.session.props.locale)%len(deleted)})\n\t\t\t\tmsg \u003d system.util.translate(\u0027This Check Item has historical data associated with it. Deleting %s will also delete the historical data. Do you wish to continue?\u0027, self.session.props.locale)%item[\u0027chkItemName\u0027]\n\t\t\t\tsystem.perspective.openPopup(\u0027userDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteChkItemHistory\u0027}, title\u003d\u0027Delete Check Item and Historical data\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\t\t\tself.view.refreshBinding(\"custom.tables.chkItems.data\")\t\t\t\t\n\t\t\t\treturn\n\t\t\tfailed.append(\u0027\"%s\" (%s)\u0027%(item[\u0027chkItemName\u0027], msg))\n\n\tif failed and deleted:\n\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Deleted %i of %i check items; %i couldn\u0027t be deleted: %s\", self.session.props.locale)%(len(deleted), len(deleted) + len(failed), len(failed), \u0027, \u0027.join(failed))})\n\telif failed:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t delete %s\", self.session.props.locale)%\u0027, \u0027.join(failed)})\n\telif len(deleted) \u003d\u003d 1:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Check item \"%s\" deleted\u0027, self.session.props.locale)%deleted[0]})\n\telif deleted:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Deleted %i check items\u0027, self.session.props.locale)%len(deleted)})\n\n\tself.view.refreshBinding(\"custom.tables.chkItems.data\")\n\t\n\treturn"
         },
         {
           "name": "deleteCheckItemHistory",
           "params": [],
-          "script": "\n\tif not self.view.custom.editMode: return\n\t\n\tsystem.perspective.print(\u0027deleteCheckItemHistory() called\u0027)\n\tdeleted \u003d []\n\tfailed \u003d []\n\tfor item in self.view.custom.tables.chkItems.selection.data:\n\t\tretVal \u003d system.kanoa.quality.config.deleteCheckWithHistory(item[\u0027chkItemId\u0027], self.view.custom.info.userId)\n\t\tif retVal \u003e 0: \n\t\t\tdeleted.append(item[\u0027chkItemName\u0027])\n\t\t\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\t\t\tchange \u003d \"Check Item %s deleted\"%(item[\u0027chkItemName\u0027])\n\t\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: item[\u0027chkShtId\u0027], \u0027change\u0027: change}, self.view.custom.security.userId)\n\t\t\t\tself.view.refreshBinding(\"custom.changeLog\")\n\t\telse: failed.append(\u0027\"%s\"\u0027%item[\u0027chkItemName\u0027])\n\n\tif failed and deleted:\n\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Deleted %i of %i check items; %i couldn\u0027t be deleted: %s\"%(len(deleted), len(deleted) + len(failed), len(failed), \u0027, \u0027.join(failed))})\n\telif failed:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t delete %s\"%\u0027, \u0027.join(failed)})\n\telif len(deleted) \u003d\u003d 1:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check item \"%s\" deleted\u0027%deleted[0]})\n\telif deleted:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Deleted %i check items\u0027%len(deleted)})\n\n\tself.view.refreshBinding(\"custom.tables.chkItems.data\")\n\t\n\treturn"
+          "script": "\n\tif not self.view.custom.editMode: return\n\t\n\tsystem.perspective.print(\u0027deleteCheckItemHistory() called\u0027)\n\tdeleted \u003d []\n\tfailed \u003d []\n\tfor item in self.view.custom.tables.chkItems.selection.data:\n\t\tretVal \u003d system.kanoa.quality.config.deleteCheckWithHistory(item[\u0027chkItemId\u0027], self.view.custom.info.userId)\n\t\tif retVal \u003e 0: \n\t\t\tdeleted.append(item[\u0027chkItemName\u0027])\n\t\t\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\t\t\tchange \u003d \"Check Item %s deleted\"%(item[\u0027chkItemName\u0027])\n\t\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: item[\u0027chkShtId\u0027], \u0027change\u0027: change}, self.view.custom.security.userId)\n\t\t\t\tself.view.refreshBinding(\"custom.changeLog\")\n\t\telse: failed.append(\u0027\"%s\"\u0027%item[\u0027chkItemName\u0027])\n\n\tif failed and deleted:\n\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Deleted %i of %i check items; %i couldn\u0027t be deleted: %s\", self.session.props.locale)%(len(deleted), len(deleted) + len(failed), len(failed), \u0027, \u0027.join(failed))})\n\telif failed:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t delete %s\", self.session.props.locale)%\u0027, \u0027.join(failed)})\n\telif len(deleted) \u003d\u003d 1:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Check item \"%s\" deleted\u0027, self.session.props.locale)%deleted[0]})\n\telif deleted:\n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Deleted %i check items\u0027, self.session.props.locale)%len(deleted)})\n\n\tself.view.refreshBinding(\"custom.tables.chkItems.data\")\n\t\n\treturn"
         },
         {
           "name": "updateGroupOrder",
@@ -8267,7 +8309,7 @@
         {
           "name": "saveChkShtInfo",
           "params": [],
-          "script": "\n\tchkShtInfo \u003d dict(self.view.custom.info.chkShtInfo)\n\tsystem.perspective.print(\"saveChkShtInfo() called for %s\"%chkShtInfo)\n\n\tif not self.view.custom.editMode: \n\t\tsystem.perspective.print(\"Not in edit mode\")\n\t\treturn\n\t\n\tif (chkShtInfo[\u0027chkShtName\u0027] or None) is None:\n\t\tsystem.perspective.print(\"Invalid name\")\n\t\treturn\t#Can\u0027t save it if it doesn\u0027t have a name\n\t\t\n\tchkShtId \u003d self.view.custom.info.chkShtInfo.chkShtId\n\t\n\tgetChkShtId \u003d system.kanoa.utilities.getFieldValue(\u0027chkShtId\u0027, system.kanoa.quality.sheet.getSheets({\u0027chkShtName\u0027:chkShtInfo[\u0027chkShtName\u0027]}))\n\tif getChkShtId and getChkShtId !\u003d chkShtId:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027A Check Sheet with this name already exists\u0027})\n\t\treturn\t\n\n\tif chkShtId is None:\n\t\tchkShtInfo[\u0027enabled\u0027] \u003d True\n\t\tchkShtId, msg \u003d system.kanoa.quality.sheet.addSheet(chkShtInfo, self.view.custom.security.userId)\n\t\tgroupId \u003d system.kanoa.quality.config.addGroup({\u0027chkShtId\u0027: chkShtId, \u0027chkItemGroupName\u0027:\u0027Main\u0027, \u0027sortOrder\u0027:0}, self.view.custom.security.userId)\n\t\tif msg is None:\n\t\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check Sheet created \u0027})\t\t\t\n\t\t\tcomment \u003d \u0027User created check sheet\u0027\n\t\t\tchkShtVersionStateId \u003d system.kanoa.utilities.getFieldValue(\u0027chkShtVersionStateId\u0027, system.kanoa.quality.sheet.getSheetVersionStates({\u0027chkShtVersionStateName\u0027: \u0027Draft\u0027}))\n\t\t\tchkShtVersionInfo \u003d {\u0027chkShtId\u0027: chkShtId, \u0027masterChkShtId\u0027: chkShtId, \u0027chkShtVersionStateId\u0027: chkShtVersionStateId, \u0027chkShtVersionNumber\u0027: 1, \u0027comment\u0027: comment}\n\t\t\tretVal, msg \u003d system.kanoa.quality.sheet.addSheetVersionHistory(chkShtVersionInfo, self.view.custom.security.userId)\n\t\t\tif msg: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t add version history. %s\"%msg})\n\t\telse: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tchkShtInfo[\u0027chkShtId\u0027] \u003d chkShtId\n\t\tcompareInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.quality.sheet.getSheets({\u0027chkShtId\u0027:chkShtId}), 0)\n\t\tif all((dict(chkShtInfo).get(k) \u003d\u003d v for k, v in dict(compareInfo).items())): \n\t\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"No changes found. No need to save\"})\n\t\t\treturn #Don\u0027t save if nothing has changed\n\t\tself.logChanges(compareInfo, chkShtInfo)\n\t\t\n\t\tretVal, msg \u003d system.kanoa.quality.sheet.updateSheet(chkShtInfo, self.view.custom.security.userId)\n\t\tif msg is None: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check Sheet info updated\u0027})\n\t\telse: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\n\tself.view.params.chkShtId \u003d chkShtId\n\t\n\treturn"
+          "script": "\n\tchkShtInfo \u003d dict(self.view.custom.info.chkShtInfo)\n\tsystem.perspective.print(\"saveChkShtInfo() called for %s\"%chkShtInfo)\n\n\tif not self.view.custom.editMode: \n\t\tsystem.perspective.print(\"Not in edit mode\")\n\t\treturn\n\t\n\tif (chkShtInfo[\u0027chkShtName\u0027] or None) is None:\n\t\tsystem.perspective.print(\"Invalid name\")\n\t\treturn\t#Can\u0027t save it if it doesn\u0027t have a name\n\t\t\n\tchkShtId \u003d self.view.custom.info.chkShtInfo.chkShtId\n\t\n\tgetChkShtId \u003d system.kanoa.utilities.getFieldValue(\u0027chkShtId\u0027, system.kanoa.quality.sheet.getSheets({\u0027chkShtName\u0027:chkShtInfo[\u0027chkShtName\u0027]}))\n\tif getChkShtId and getChkShtId !\u003d chkShtId:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027A Check Sheet with this name already exists\u0027})\n\t\treturn\t\n\n\tif chkShtId is None:\n\t\tchkShtInfo[\u0027enabled\u0027] \u003d True\n\t\tchkShtId, msg \u003d system.kanoa.quality.sheet.addSheet(chkShtInfo, self.view.custom.security.userId)\n\t\tgroupId \u003d system.kanoa.quality.config.addGroup({\u0027chkShtId\u0027: chkShtId, \u0027chkItemGroupName\u0027:\u0027Main\u0027, \u0027sortOrder\u0027:0}, self.view.custom.security.userId)\n\t\tif msg is None:\n\t\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check Sheet created\u0027})\t\t\t\n\t\t\tcomment \u003d \u0027User created check sheet\u0027\n\t\t\tchkShtVersionStateId \u003d system.kanoa.utilities.getFieldValue(\u0027chkShtVersionStateId\u0027, system.kanoa.quality.sheet.getSheetVersionStates({\u0027chkShtVersionStateName\u0027: \u0027Draft\u0027}))\n\t\t\tchkShtVersionInfo \u003d {\u0027chkShtId\u0027: chkShtId, \u0027masterChkShtId\u0027: chkShtId, \u0027chkShtVersionStateId\u0027: chkShtVersionStateId, \u0027chkShtVersionNumber\u0027: 1, \u0027comment\u0027: comment}\n\t\t\tretVal, msg \u003d system.kanoa.quality.sheet.addSheetVersionHistory(chkShtVersionInfo, self.view.custom.security.userId)\n\t\t\tif msg: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t add version history. %s\", self.session.props.locale)%msg})\n\t\telse: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tchkShtInfo[\u0027chkShtId\u0027] \u003d chkShtId\n\t\tcompareInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.quality.sheet.getSheets({\u0027chkShtId\u0027:chkShtId}), 0)\n\t\tif all((dict(chkShtInfo).get(k) \u003d\u003d v for k, v in dict(compareInfo).items())): \n\t\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"No changes found. No need to save\"})\n\t\t\treturn #Don\u0027t save if nothing has changed\n\t\tself.logChanges(compareInfo, chkShtInfo)\n\t\t\n\t\tretVal, msg \u003d system.kanoa.quality.sheet.updateSheet(chkShtInfo, self.view.custom.security.userId)\n\t\tif msg is None: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check Sheet info updated\u0027})\n\t\telse: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\n\tself.view.params.chkShtId \u003d chkShtId\n\t\n\treturn"
         },
         {
           "name": "saveAssetInfo",
@@ -8275,7 +8317,7 @@
             "assetIdList",
             "deniedAssetPaths"
           ],
-          "script": "\n\t# deniedAssetPaths: the selected assets the user has no permission to add; they\u0027re reported in this one toast\n\tdenied \u003d \"Couldn\u0027t add %s to the check sheet (no permission)\"%\u0027, \u0027.join(deniedAssetPaths) if deniedAssetPaths else None\n\tif not self.view.custom.editMode:\n\t\tif denied: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: denied})\n\t\treturn\n\t\n\tchkShtId \u003d self.view.params.chkShtId\n\tsystem.perspective.print(\"saveAssetInfo() called for %s with %s\"%(chkShtId, assetIdList))\t\n\tif chkShtId is None:\t#Can\u0027t save it just yet\n\t\tif denied: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: denied})\n\t\treturn\n\n\toldAssetIds \u003d [row[\u0027assetId\u0027] for row in system.kanoa.quality.sheet.getAssets(chkShtId)]\t\t#list of old assets\n\tnewAssetIds \u003d [assetId for assetId in assetIdList]\t\t\t\t\t\t\t\t\t\t\t#list of selected assets\n\t\n\taddAssetIdList \u003d [item for item in newAssetIds if item not in oldAssetIds]\n\tdeleteAssetIdList \u003d [item for item in oldAssetIds if item not in newAssetIds]\n\n\tlinked \u003d system.kanoa.quality.sheet.addAssets(chkShtId, addAssetIdList, self.view.custom.info.userId)\n\tsystem.perspective.print(\"addAssets() called with %s %s %s and returned %s\"%(chkShtId, addAssetIdList, self.view.custom.info.userId, linked))\n\tunlinked \u003d system.kanoa.quality.sheet.deleteAssets(chkShtId, deleteAssetIdList, self.view.custom.info.userId)\n\tparts \u003d []\n\tif linked \u003e 0: parts.append(\u0027Linked %i assets\u0027%linked)\n\tif unlinked \u003e 0: parts.append(\u0027%s %i assets\u0027%(\u0027unlinked\u0027 if parts else \u0027Unlinked\u0027, unlinked))\n\tif denied: parts.append(denied[0].lower() + denied[1:] if parts else denied)\n\tif parts: self.toast({\u0027type\u0027: (\u0027warning\u0027 if len(parts) \u003e 1 else \u0027error\u0027) if denied else \u0027success\u0027, \u0027message\u0027: \u0027; \u0027.join(parts)})\n\t\n\tself.view.refreshBinding(\"custom.info.assets\")\n\t\n\tchange \u003d \u0027\u0027\n\tif len(addAssetIdList): change \u003d \"Assets added: %s\"%addAssetIdList\n\tif len(deleteAssetIdList):\tchange +\u003d \" Assets removed: %s\"%deleteAssetIdList\n\tif len(change) \u003e 0: system.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: chkShtId, \u0027change\u0027: change}, self.view.custom.security.userId)\n\t\n\tself.view.refreshBinding(\"custom.changeLog\")\t\n\t\n\treturn"
+          "script": "\n\t# deniedAssetPaths: the selected assets the user has no permission to add; they\u0027re reported in this one toast\n\tdenied \u003d \"Couldn\u0027t add %s to the check sheet (no permission)\"%\u0027, \u0027.join(deniedAssetPaths) if deniedAssetPaths else None\n\tif not self.view.custom.editMode:\n\t\tif denied: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: denied})\n\t\treturn\n\t\n\tchkShtId \u003d self.view.params.chkShtId\n\tsystem.perspective.print(\"saveAssetInfo() called for %s with %s\"%(chkShtId, assetIdList))\t\n\tif chkShtId is None:\t#Can\u0027t save it just yet\n\t\tif denied: self.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: denied})\n\t\treturn\n\n\toldAssetIds \u003d [row[\u0027assetId\u0027] for row in system.kanoa.quality.sheet.getAssets(chkShtId)]\t\t#list of old assets\n\tnewAssetIds \u003d [assetId for assetId in assetIdList]\t\t\t\t\t\t\t\t\t\t\t#list of selected assets\n\t\n\taddAssetIdList \u003d [item for item in newAssetIds if item not in oldAssetIds]\n\tdeleteAssetIdList \u003d [item for item in oldAssetIds if item not in newAssetIds]\n\n\tlinked \u003d system.kanoa.quality.sheet.addAssets(chkShtId, addAssetIdList, self.view.custom.info.userId)\n\tsystem.perspective.print(\"addAssets() called with %s %s %s and returned %s\"%(chkShtId, addAssetIdList, self.view.custom.info.userId, linked))\n\tunlinked \u003d system.kanoa.quality.sheet.deleteAssets(chkShtId, deleteAssetIdList, self.view.custom.info.userId)\n\tparts \u003d []\n\tif linked \u003e 0: parts.append((system.util.translate(\u0027Linked 1 asset\u0027, self.session.props.locale) if linked \u003d\u003d 1 else system.util.translate(\u0027Linked %i assets\u0027, self.session.props.locale) % linked))\n\tif unlinked \u003e 0: parts.append((system.util.translate(\u0027Unlinked 1 asset\u0027, self.session.props.locale) if unlinked \u003d\u003d 1 else system.util.translate(\u0027Unlinked %i assets\u0027, self.session.props.locale) % unlinked))\n\tif denied: parts.append(denied)\n\tif parts: self.toast({\u0027type\u0027: (\u0027warning\u0027 if len(parts) \u003e 1 else \u0027error\u0027) if denied else \u0027success\u0027, \u0027message\u0027: \u0027. \u0027.join(parts)})\n\t\n\tself.view.refreshBinding(\"custom.info.assets\")\n\t\n\tchange \u003d \u0027\u0027\n\tif len(addAssetIdList): change \u003d \"Assets added: %s\"%addAssetIdList\n\tif len(deleteAssetIdList):\tchange +\u003d \" Assets removed: %s\"%deleteAssetIdList\n\tif len(change) \u003e 0: system.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: chkShtId, \u0027change\u0027: change}, self.view.custom.security.userId)\n\t\n\tself.view.refreshBinding(\"custom.changeLog\")\t\n\t\n\treturn"
         },
         {
           "name": "moveGroup",
@@ -8287,7 +8329,7 @@
         {
           "name": "deleteGroup",
           "params": [],
-          "script": "\n\tif not self.view.custom.editMode: return\n\t\n\tsuccess, msg \u003d system.kanoa.quality.config.deleteGroup(self.view.custom.group.chkItemGroupId, self.view.custom.info.chkShtInfo.chkShtId, self.view.custom.security.userId)\n\t\n\tif success: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t delete this group. \\n%s\"%msg})\n\n\tself.view.refreshBinding(\"custom.info.groups\")\n\t\n\treturn"
+          "script": "\n\tif not self.view.custom.editMode: return\n\t\n\tsuccess, msg \u003d system.kanoa.quality.config.deleteGroup(self.view.custom.group.chkItemGroupId, self.view.custom.info.chkShtInfo.chkShtId, self.view.custom.security.userId)\n\t\n\tif success: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t delete this group. %s\", self.session.props.locale)%msg})\n\n\tself.view.refreshBinding(\"custom.info.groups\")\n\t\n\treturn"
         },
         {
           "name": "openChkItemEditor",
@@ -8358,7 +8400,7 @@
         {
           "messageType": "copyGroup",
           "pageScope": true,
-          "script": "\n\tif (payload[\u0027label\u0027] or None) is None: return\n\tif not self.view.custom.editMode: return\n\t\n\tgroup \u003d self.view.custom.group\n\tuserId \u003d self.view.custom.security.userId\n\tchkItemGroupId, msg \u003d system.kanoa.quality.config.copyGroup(group.chkItemGroupId, payload[\u0027label\u0027], userId)\n\tif msg is not None:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t copy %s. %s\"%(group.chkItemGroupName, msg)})\n\t\treturn\n\t\n\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027%s copied to %s\u0027%(group.chkItemGroupName, payload[\u0027label\u0027].strip())})\n\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\tchange \u003d \"Group %s copied to %s\"%(group.chkItemGroupName, payload[\u0027label\u0027].strip())\n\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: self.view.custom.info.chkShtInfo.chkShtId, \u0027change\u0027: change}, userId)\n\t\tself.view.refreshBinding(\"custom.changeLog\")\n\t\n\tself.view.refreshBinding(\"custom.info.groups\")\n\tgroupIds \u003d [row[\u0027chkItemGroupId\u0027] for row in self.view.custom.info.groups]\n\tif chkItemGroupId in groupIds: self.view.custom.groupTabIndex \u003d groupIds.index(chkItemGroupId)\t#Show the new group\n\t\n\treturn",
+          "script": "\n\tif (payload[\u0027label\u0027] or None) is None: return\n\tif not self.view.custom.editMode: return\n\t\n\tgroup \u003d self.view.custom.group\n\tuserId \u003d self.view.custom.security.userId\n\tchkItemGroupId, msg \u003d system.kanoa.quality.config.copyGroup(group.chkItemGroupId, payload[\u0027label\u0027], userId)\n\tif msg is not None:\n\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t copy %s. %s\", self.session.props.locale)%(group.chkItemGroupName, msg)})\n\t\treturn\n\t\n\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027%s copied to %s\u0027, self.session.props.locale)%(group.chkItemGroupName, payload[\u0027label\u0027].strip())})\n\tif self.view.custom.info.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\tchange \u003d \"Group %s copied to %s\"%(group.chkItemGroupName, payload[\u0027label\u0027].strip())\n\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: self.view.custom.info.chkShtInfo.chkShtId, \u0027change\u0027: change}, userId)\n\t\tself.view.refreshBinding(\"custom.changeLog\")\n\t\n\tself.view.refreshBinding(\"custom.info.groups\")\n\tgroupIds \u003d [row[\u0027chkItemGroupId\u0027] for row in self.view.custom.info.groups]\n\tif chkItemGroupId in groupIds: self.view.custom.groupTabIndex \u003d groupIds.index(chkItemGroupId)\t#Show the new group\n\t\n\treturn",
           "sessionScope": false,
           "viewScope": false
         },

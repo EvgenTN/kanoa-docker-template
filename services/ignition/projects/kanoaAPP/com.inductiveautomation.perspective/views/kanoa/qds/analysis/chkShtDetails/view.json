@@ -420,6 +420,21 @@
                       "enabled": null,
                       "script": "\t\n\tsystem.perspective.sendMessage(\u0027clearMatrixTableData\u0027, {})"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Check Item Group...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -610,7 +625,7 @@
                   "tooltip": {
                     "enabled": true,
                     "location": "top",
-                    "text": "Shows the data items specification. If no specification set for control limits, LCL and UCL are cacluated from data values"
+                    "text": "Shows the specification. With no control limits set, LCL and UCL are calculated from the data."
                   }
                 },
                 "propConfig": {
@@ -973,7 +988,7 @@
                   }
                 },
                 "props": {
-                  "text": "Auto-Refresh"
+                  "text": "Auto refresh"
                 },
                 "type": "ia.input.checkbox"
               },
@@ -984,7 +999,7 @@
                   "tooltip": {
                     "enabled": true,
                     "location": "top",
-                    "text": "Automatically update table whenever a filter parameter changes. Saves pressing the \u0027Get Data\u0027 button (aka Bradley Mode)"
+                    "text": "Refreshes the table when a filter changes, so there\u0027s no need to press Get data."
                   }
                 },
                 "propConfig": {
@@ -1110,6 +1125,21 @@
                       "overlayOptOut": true,
                       "type": "property"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Asset Group\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -1117,7 +1147,7 @@
                     "classes": "kanoa/font/default"
                   },
                   "placeholder": {
-                    "text": "Select Asset Group..."
+                    "text": "Select Asset Group"
                   },
                   "showClearIcon": true,
                   "style": {

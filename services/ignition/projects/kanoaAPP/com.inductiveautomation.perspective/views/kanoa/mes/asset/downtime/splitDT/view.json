@@ -118,7 +118,7 @@
             "binding": {
               "transforms": [
                 {
-                  "code": "\treturn value or ''", 
+                  "code": "\treturn system.util.translate(value, self.session.props.locale) if value else ''", 
                   "type": "script"
                 }
               ], 
@@ -221,7 +221,7 @@
       "customMethods": [
         {
           "params": [], 
-          "script": "\n\tsi = dict(self.view.custom.stateEventInfo)\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\t\n\tduration = self.view.custom.splitInfo.duration\n\tif self.view.custom.splitInfo.units == 'Minutes': duration = duration * 60.0\n\n\tsi['note'] = si['note'] + \"\\n(Event split)\" if si['note'] else \"(Event split)\"\n\tsystem.kanoa.event.updateStateEvent(si, userId)\n\n\tsi['stateEventId'] = None\n\tsi['tStamp'] = system.date.addSeconds(si['tStamp'], int(duration))\n\tsi['note'] = 'Event split'\t\n\tstateEventId = system.kanoa.event.addStateEvent(si, userId)\n\tsystem.perspective.sendMessage(\"DTUpdated\", payload={})\t\t\t\n\tsystem.perspective.closePopup('')\n\treturn", 
+          "script": "\n\tsi = dict(self.view.custom.stateEventInfo)\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\t\n\tduration = self.view.custom.splitInfo.duration\n\tif self.view.custom.splitInfo.units == 'Minutes': duration = duration * 60.0\n\n\tsi['note'] = si['note'] + \"\\n(Event split)\" if si['note'] else \"(Event split)\"\n\tsystem.kanoa.event.updateStateEvent(si, userId)\n\n\tsi['stateEventId'] = None\n\t#From the start of the part the user selected (the table row), not necessarily the event's own start (868mxjp01)\n\tsi['tStamp'] = system.date.addSeconds(self.view.custom.splitInfo.startDate or si['tStamp'], int(duration))\n\tsi['note'] = 'Event split'\t\n\tstateEventId = system.kanoa.event.addStateEvent(si, userId)\n\tsystem.perspective.sendMessage(\"DTUpdated\", payload={})\t\t\t\n\tsystem.perspective.closePopup('')\n\treturn", 
           "name": "split"
         }
       ], 
@@ -233,7 +233,7 @@
       "binding": {
         "transforms": [
           {
-            "code": "\t\n\tif not value or self.params.values.stateEventId is None: return {'maxDuration': 0, 'duration':None, 'units':None}\n\t\t\n\tduration = system.date.secondsBetween(value['stateStart'], value['stateEnd'] or system.date.now())\n\tunits = 'Minutes' if duration > 300 else 'Seconds'\n\tif units == 'Minutes': duration = duration / 60.0\n\treturn {'maxDuration':round(duration,1), 'units':units, 'duration': round(duration/2.0,1)}", 
+            "code": "\t\n\tif not value or self.params.values.stateEventId is None: return {'maxDuration': 0, 'duration':None, 'units':None, 'startDate': None}\n\t\n\t#The table row's start and end when given (the event's part inside one production mode, 868mxjp01), else the whole event\n\tparams = self.params.values\n\ttry: start, end = params.startDate, params.endDate\n\texcept: start, end = None, None\n\tstart = start or value['stateStart']\n\tend = end or value['stateEnd'] or system.date.now()\n\tduration = system.date.secondsBetween(start, end)\n\tunits = 'Minutes' if duration > 300 else 'Seconds'\n\tif units == 'Minutes': duration = duration / 60.0\n\treturn {'maxDuration':round(duration,1), 'units':units, 'duration': round(duration/2.0,1), 'startDate': start}", 
             "type": "script"
           }
         ], 

@@ -1555,7 +1555,7 @@
         }, 
         {
           "params": [], 
-          "script": "\t\n\tdeleted, failed = [], []\n\tfor row in self.view.custom.itemUnits.selection.data:\n\t\tretVal, msg = system.kanoa.item.deleteItemUnit(row['itemUnitId'], self.view.custom.security.userId)\n\t\tif msg: failed.append('%s (%s)' % (row['itemUnitName'], msg))\n\t\telse: deleted.append(row['itemUnitName'])\n\t\t\t\n\tself.view.refreshBinding(\"custom.itemUnits.data\")\n\t\n\t#One toast for the whole selection (868mvvzbz)\n\tif failed:\n\t\tif deleted: message = \"Deleted %d of %d item units; %d couldn't be deleted: %s\" % (len(deleted), len(deleted) + len(failed), len(failed), ', '.join(failed))\n\t\telse: message = \"Couldn't delete %s\" % ', '.join(failed)\n\t\tself.toast({'type': 'warning' if deleted else 'error', 'message': message})\n\telif deleted:\n\t\tself.toast({'type': 'success', 'message': 'Item unit \"%s\" deleted' % deleted[0] if len(deleted) == 1 else 'Deleted %d item units' % len(deleted)})\n\t\n\treturn", 
+          "script": "\t\n\tdeleted, failed = [], []\n\tfor row in self.view.custom.itemUnits.selection.data:\n\t\tretVal, msg = system.kanoa.item.deleteItemUnit(row['itemUnitId'], self.view.custom.security.userId)\n\t\tif msg: failed.append('%s (%s)' % (row['itemUnitName'], msg))\n\t\telse: deleted.append(row['itemUnitName'])\n\t\t\t\n\tself.view.refreshBinding(\"custom.itemUnits.data\")\n\t\n\t#One toast for the whole selection (868mvvzbz)\n\tif failed:\n\t\tif deleted: message = \"Deleted %d of %d item units; %d couldn't be deleted: %s\" % (len(deleted), len(deleted) + len(failed), len(failed), ', '.join(failed))\n\t\telse: message = \"Couldn't delete %s\" % ', '.join(failed)\n\t\tself.toast({'type': 'warning' if deleted else 'error', 'message': message})\n\telif deleted:\n\t\tself.toast({'type': 'success', 'message': system.util.translate('Item unit \"%s\" deleted', self.session.props.locale) % deleted[0] if len(deleted) == 1 else system.util.translate('Deleted %d item units', self.session.props.locale) % len(deleted)})\n\t\n\treturn", 
           "name": "deleteItemUnits"
         }, 
         {
@@ -1616,7 +1616,7 @@
       "binding": {
         "transforms": [
           {
-            "code": "\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.item.getItemUnits({}))", 
+            "code": "\n\tdata = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.item.getItemUnits({}))\n\t#A unit's name in the session's language when it's a translation term (Kanoa's default units are); the stored name is unchanged\n\tlocale = self.session.props.locale\n\tfor row in data:\n\t\tif row['itemUnitName']: row['itemUnitName'] = system.util.translate(row['itemUnitName'], locale)\n\treturn data", 
             "type": "script"
           }
         ], 

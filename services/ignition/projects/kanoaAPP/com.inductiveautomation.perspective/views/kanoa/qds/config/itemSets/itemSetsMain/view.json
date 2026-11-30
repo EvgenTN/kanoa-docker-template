@@ -327,13 +327,7 @@
               {
                 "meta": {
                   "domId": "lblItemClasses",
-                  "name": "lblItemClasses",
-                  "tooltip": {
-                    "enabled": true,
-                    "location": "bottom-right",
-                    "tail": false,
-                    "text": "Select material itemsthat this check sheet is applicable for"
-                  }
+                  "name": "lblItemClasses"
                 },
                 "position": {
                   "shrink": 0
@@ -470,11 +464,7 @@
               {
                 "meta": {
                   "domId": "lblItemSets",
-                  "name": "lblItemSets",
-                  "tooltip": {
-                    "enabled": true,
-                    "text": "Select material itemsthat this check sheet is applicable for"
-                  }
+                  "name": "lblItemSets"
                 },
                 "position": {
                   "shrink": 0

@@ -277,6 +277,21 @@
                   ],
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Event Types...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -322,6 +337,21 @@
                   ],
                   "type": "expr"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Filter By Asset Type\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -330,7 +360,7 @@
               },
               "multiSelect": true,
               "placeholder": {
-                "text": "Filter By Asset Type..."
+                "text": "Filter By Asset Type"
               },
               "style": {
                 "classes": "kanoa/font/default",

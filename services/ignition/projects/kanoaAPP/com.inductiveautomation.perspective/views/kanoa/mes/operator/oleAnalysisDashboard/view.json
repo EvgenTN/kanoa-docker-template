@@ -244,6 +244,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Group by\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -269,7 +284,7 @@
                 }
               ],
               "placeholder": {
-                "text": "Group by..."
+                "text": "Group by"
               },
               "showClearIcon": true,
               "style": {
@@ -285,7 +300,7 @@
               "tooltip": {
                 "enabled": true,
                 "location": "bottom-left",
-                "text": "How output is split when more than one operator is logged into an asset at once: Even Split divides credit equally, Full Credit gives everyone the full number, Primary Only credits just the first-logged-in operator."
+                "text": "How output is credited when several operators are logged in: even split, full credit or primary only."
               }
             },
             "position": {
@@ -300,6 +315,21 @@
                     "path": "view.custom.filter.attributionMode"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

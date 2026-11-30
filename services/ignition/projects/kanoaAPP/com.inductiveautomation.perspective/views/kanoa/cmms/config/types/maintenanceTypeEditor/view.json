@@ -327,6 +327,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Type...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -350,7 +365,7 @@
           "tooltip": {
             "enabled": true,
             "location": "center-right",
-            "text": "Select a serialization to use when generating workorders of this type. Can leave blank to default to maintenaceWorkOrder"
+            "text": "Serial number for this type\u0027s work orders. Empty uses maintenanceWorkOrder (MWO00001, ...)."
           }
         },
         "position": {

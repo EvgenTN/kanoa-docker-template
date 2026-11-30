@@ -187,6 +187,22 @@
                   "basis": "80px",
                   "shrink": 0
                 },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Name\u0027, value) or \u0027Name\u0027) + \u0027:\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
                 "props": {
                   "text": "Name:"
                 },
@@ -341,6 +357,22 @@
                   "basis": "80px",
                   "shrink": 0
                 },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Description\u0027, value) or \u0027Description\u0027) + \u0027:\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
                 "props": {
                   "text": "Description:"
                 },
@@ -406,6 +438,22 @@
                 "position": {
                   "basis": "80px",
                   "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027View Path\u0027, value) or \u0027View Path\u0027) + \u0027:\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
                 },
                 "props": {
                   "text": "View Path:"
@@ -487,6 +535,22 @@
                 "position": {
                   "basis": "80px",
                   "shrink": 0
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027View Params\u0027, value) or \u0027View Params\u0027) + \u0027:\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
                 },
                 "props": {
                   "style": {

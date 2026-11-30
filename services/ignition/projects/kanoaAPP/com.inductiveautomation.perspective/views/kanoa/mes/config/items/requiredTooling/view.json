@@ -333,7 +333,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\n\trow = self.view.custom.selected\n\tif not row: return\n\tsystem.perspective.openPopup('requiredToolingDelete', 'kanoa/core/templates/inputs/confirm',\n\t\t{'text': 'Delete %s for %s?' % (row['tool'], row['itemName']), 'messageHandler': 'requiredToolingDelete', 'inputPayload': {'itemAssetToolingId': row['itemAssetToolingId']}},\n\t\ttitle='Delete required tooling', modal=True, overlayDismiss=True)\n\treturn"
+                        "script": "\n\trow = self.view.custom.selected\n\tif not row: return\n\tsystem.perspective.openPopup('requiredToolingDelete', 'kanoa/core/templates/inputs/confirm',\n\t\t{'text': system.util.translate('Delete %s for %s?', self.session.props.locale) % (row['tool'], row['itemName']), 'messageHandler': 'requiredToolingDelete', 'inputPayload': {'itemAssetToolingId': row['itemAssetToolingId']}},\n\t\ttitle='Delete required tooling', modal=True, overlayDismiss=True)\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"

@@ -543,7 +543,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\t\n\tmsg \u003d \"Confirm delete lot attribute: %s\"%self.view.custom.table.selection.data[0][\u0027lotAttributeName\u0027]\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteLotAttribute\u0027}, title\u003d\u0027Delete Lot Attribute\u0027, draggable\u003dTrue, overlayDismiss\u003dTrue, showCloseIcon\u003dTrue)\n\t\n\treturn"
+                    "script": "\t\n\tmsg \u003d system.util.translate(\"Confirm delete lot attribute: %s\", self.session.props.locale)%self.view.custom.table.selection.data[0][\u0027lotAttributeName\u0027]\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteLotAttribute\u0027}, title\u003d\u0027Delete Lot Attribute\u0027, draggable\u003dTrue, overlayDismiss\u003dTrue, showCloseIcon\u003dTrue)\n\t\n\treturn"
                   },
                   "scope": "G",
                   "type": "script"

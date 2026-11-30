@@ -290,7 +290,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\treturn [{\u0027value\u0027:row[\u0027engUnitId\u0027], \u0027label\u0027:row[\u0027engUnitName\u0027]} for row in system.kanoa.quality.config.getUnits({\u0027enabled\u0027: True})]",
+            "code": "\n\tlocale = self.session.props.locale\n\treturn [{\u0027value\u0027:row[\u0027engUnitId\u0027], \u0027label\u0027: system.util.translate(row[\u0027engUnitName\u0027], locale) if row[\u0027engUnitName\u0027] else row[\u0027engUnitName\u0027]}\n\t\t\tfor row in system.kanoa.quality.config.getUnits({\u0027enabled\u0027: True})]",
             "type": "script"
           }
         ],
@@ -411,11 +411,26 @@
               "enabled": null,
               "script": "\t\n#\tsystem.perspective.print(\"units changes origin %s value %s\"%(origin, currentValue.value))\n\timport time\n\tvalue \u003d currentValue.value or \u0027\u0027\n\tif origin \u003d\u003d \u0027Browser\u0027:\t\t\n\t\tif value !\u003d \u0027\u0027 and next((d for d in self.props.options if d.get(\u0027value\u0027) \u003d\u003d value), None) is None:\t#Doesn\u0027t exist, we\u0027ll create this entry\n\t\t\tsystem.perspective.print(\"%s\"%value)\n\t\t\tunitId, msg \u003d system.kanoa.quality.config.addUnit({\u0027engUnitName\u0027: value, \u0027enabled\u0027: True}, self.view.custom.security.userId)\n\t\t\tself.view.refreshBinding(\"custom.options\")\n\t\t\ttime.sleep(0.1)\n\t\t\tself.props.value \u003d unitId\n\t\n\treturn\n\n"
             }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Units\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {
           "placeholder": {
-            "text": "Select Units..."
+            "text": "Select Units"
           },
           "showClearIcon": true,
           "style": {

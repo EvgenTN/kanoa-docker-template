@@ -150,7 +150,7 @@
                   },
                   "transforms": [
                     {
-                      "code": "\n\treturn [{\u0027value\u0027: row[\u0027modeTypeId\u0027], \u0027label\u0027: row[\u0027modeTypeName\u0027]} for row in system.kanoa.asset.getModeTypes({\u0027enabled\u0027: True})]",
+                      "code": "\n\t#Labels in the session\u0027s language; the value is the id\n\tlocale \u003d self.session.props.locale\n\treturn [{\u0027value\u0027: row[\u0027modeTypeId\u0027], \u0027label\u0027: system.util.translate(row[\u0027modeTypeName\u0027], locale)} for row in system.kanoa.asset.getModeTypes({\u0027enabled\u0027: True})]",
                       "type": "script"
                     }
                   ],
@@ -164,6 +164,21 @@
                     "path": "view.custom.modeInfo.modeTypeId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

@@ -383,7 +383,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\titemUnits \u003d system.kanoa.utilities.convertDatasetToJSON(system.kanoa.item.getItemUnits({\u0027enabled\u0027:True}))\n\treturn [{\u0027label\u0027: row[\u0027itemUnitName\u0027], \u0027value\u0027: row[\u0027itemUnitId\u0027]} for row in itemUnits]",
+                          "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\titemUnits \u003d system.kanoa.utilities.convertDatasetToJSON(system.kanoa.item.getItemUnits({\u0027enabled\u0027:True}))\n\treturn [{\u0027label\u0027: trUnit(row[\u0027itemUnitName\u0027]), \u0027value\u0027: row[\u0027itemUnitId\u0027]} for row in itemUnits]",
                           "type": "script"
                         }
                       ],
@@ -399,6 +399,21 @@
                       "overlayOptOut": true,
                       "type": "property"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select units\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -406,7 +421,7 @@
                     "classes": "kanoa/font/default"
                   },
                   "placeholder": {
-                    "text": "Select units..."
+                    "text": "Select units"
                   },
                   "showClearIcon": true,
                   "style": {

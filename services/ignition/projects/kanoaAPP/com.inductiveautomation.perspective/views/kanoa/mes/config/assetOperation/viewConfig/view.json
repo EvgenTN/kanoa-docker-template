@@ -501,6 +501,21 @@
                       "enabled": null,
                       "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027: self.view.getChild(\"root\").panelChanged(\u0027left\u0027)\n\t\n\treturn"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -688,6 +703,21 @@
                     "onChange": {
                       "enabled": null,
                       "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027: self.view.getChild(\"root\").panelChanged(\u0027right\u0027)\n\t\n\treturn"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
                     }
                   }
                 },

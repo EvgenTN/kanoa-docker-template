@@ -23,7 +23,7 @@
           }, 
           "allowCustomOptions": true, 
           "placeholder": {
-            "text": "Select Work Order..."
+            "text": "Select Work Order"
           }
         }, 
         "meta": {
@@ -54,6 +54,21 @@
                 "bidirectional": true, 
                 "path": "view.params.value"
               }
+            }
+          }, 
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              }, 
+              "overlayOptOut": true, 
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session's language (Perspective shows the prop as it is)\n\treturn system.util.translate('Select Work Order', value)", 
+                  "type": "script"
+                }
+              ], 
+              "type": "property"
             }
           }
         }

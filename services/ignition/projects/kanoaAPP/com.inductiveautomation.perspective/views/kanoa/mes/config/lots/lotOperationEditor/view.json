@@ -44,7 +44,7 @@
   },
   "props": {
     "defaultSize": {
-      "height": 188,
+      "height": 223,
       "width": 350
     }
   },
@@ -257,6 +257,42 @@
               "text": "Allow input lots"
             },
             "type": "ia.input.checkbox"
+          }
+        ],
+        "meta": {
+          "domId": "flxLotOperationSource",
+          "name": "flxLotOperationSource"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "gap": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "domId": "lblOutputs",
+              "name": "lblOutputs"
+            },
+            "position": {
+              "basis": "80px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "classes": "kanoa/font/default",
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
           },
           {
             "meta": {
@@ -290,8 +326,8 @@
           }
         ],
         "meta": {
-          "domId": "flxLotOperationSource",
-          "name": "flxLotOperationSource"
+          "domId": "flxLotOperationOutputs",
+          "name": "flxLotOperationOutputs"
         },
         "position": {
           "basis": "30px",

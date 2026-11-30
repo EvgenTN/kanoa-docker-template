@@ -257,7 +257,7 @@
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\t\n\treqd \u003d \"{:} {} required. \".format(value[\u0027reqdQty\u0027] or 0.0, value[\u0027itemUnitName\u0027] or \u0027units\u0027)\n\tsched \u003d \"{:} {} scheduled. \".format(value[\u0027schedQty\u0027] or 0.0, value[\u0027itemUnitName\u0027] or \u0027units\u0027)\n\tactual \u003d \"{:} {} already produced\".format(value[\u0027actualQty\u0027] or 0.0, value[\u0027itemUnitName\u0027] or \u0027units\u0027)\n\t\n\treturn \"%s %s %s\"%(reqd, sched, actual)",
+                  "code": "\t\n\t# In the session\u0027s language: each line a translation term with placeholders\n\tt \u003d lambda s: system.util.translate(s, self.session.props.locale) or s\n\tunits \u003d t(value[\u0027itemUnitName\u0027] or \u0027units\u0027)\n\treqd \u003d t(\u0027%s %s required\u0027) % (value[\u0027reqdQty\u0027] or 0.0, units)\n\tsched \u003d t(\u0027%s %s scheduled\u0027) % (value[\u0027schedQty\u0027] or 0.0, units)\n\tactual \u003d t(\u0027%s %s already produced\u0027) % (value[\u0027actualQty\u0027] or 0.0, units)\n\t\n\treturn \u0027. \u0027.join([reqd, sched, actual])",
                   "type": "script"
                 }
               ],
@@ -292,7 +292,7 @@
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\t\n#\tsystem.perspective.print(\"getAssetItems() called with {\u0027assetId\u0027: %s, \u0027itemId\u0027: %s}\"%(value[\u0027assetInfo\u0027][\u0027assetId\u0027], value[\u0027woInfo\u0027][\u0027itemId\u0027]))\t\n\trateInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.item.getAssetItems({\u0027assetId\u0027: value[\u0027assetInfo\u0027][\u0027assetId\u0027], \u0027itemId\u0027: value[\u0027woInfo\u0027][\u0027itemId\u0027]}),0)\n\n\tif rateInfo[\u0027scheduleRate\u0027] is None and rateInfo[\u0027standardRate\u0027] is None: return \u0027No schedule rate set for this item on this asset\u0027\n\treturn \"Infeed Schedule Rate %s %s/%s. Package Count %s\"%(rateInfo[\u0027scheduleRate\u0027] or rateInfo[\u0027standardRate\u0027], rateInfo[\u0027infeedUnits\u0027] or \u0027units\u0027, rateInfo[\u0027itemPeriodName\u0027] or \u0027\u0027, rateInfo[\u0027packageCount\u0027])\n",
+                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\t\n#\tsystem.perspective.print(\"getAssetItems() called with {\u0027assetId\u0027: %s, \u0027itemId\u0027: %s}\"%(value[\u0027assetInfo\u0027][\u0027assetId\u0027], value[\u0027woInfo\u0027][\u0027itemId\u0027]))\t\n\trateInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.item.getAssetItems({\u0027assetId\u0027: value[\u0027assetInfo\u0027][\u0027assetId\u0027], \u0027itemId\u0027: value[\u0027woInfo\u0027][\u0027itemId\u0027]}),0)\n\n\tif rateInfo[\u0027scheduleRate\u0027] is None and rateInfo[\u0027standardRate\u0027] is None: return \u0027No schedule rate set for this item on this asset\u0027\n\treturn \"Infeed Schedule Rate %s %s/%s. Package Count %s\"%(rateInfo[\u0027scheduleRate\u0027] or rateInfo[\u0027standardRate\u0027], trUnit(rateInfo[\u0027infeedUnits\u0027] or \u0027units\u0027), rateInfo[\u0027itemPeriodName\u0027] or \u0027\u0027, rateInfo[\u0027packageCount\u0027])\n",
                   "type": "script"
                 }
               ],
@@ -464,7 +464,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t\n\treturn value[\u0027itemUnitName\u0027] or \u0027units\u0027",
+                      "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\t\n\treturn trUnit(value[\u0027itemUnitName\u0027] or \u0027units\u0027)",
                       "type": "script"
                     }
                   ],

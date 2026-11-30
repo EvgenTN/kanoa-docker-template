@@ -127,6 +127,21 @@
               "enabled": null,
               "script": "\t\n\tsystem.perspective.print(\"dateRangeSessionSelector ddDateRange changed by %s to %s\"%(origin, currentValue.value))\n\tif origin \u003d\u003d \u0027Browser\u0027: self.view.getChild(\"root\").setRange(currentValue.value, None, None)\n\t\n\treturn"
             }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {
@@ -274,6 +289,21 @@
               "enabled": null,
               "script": "\t\n#\tsystem.perspective.print(\"dpStartDate changed by %s\"%origin)\t\n\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.view.getChild(\"root\").setRange(\u0027Custom\u0027, self.props.value, self.view.custom.session.endDate)\t\n\t\n\treturn"
             }
+          },
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select From Date\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {
@@ -391,6 +421,21 @@
             "onChange": {
               "enabled": null,
               "script": "\n#\tsystem.perspective.print(\"dpStartDate changed by %s\"%origin)\t\n\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.view.getChild(\"root\").setRange(\u0027Custom\u0027, self.view.custom.session.startDate, self.props.value)\n\t\n\treturn"
+            }
+          },
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select To Date\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
             }
           }
         },

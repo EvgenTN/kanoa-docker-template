@@ -783,6 +783,21 @@
                           "enabled": null,
                           "script": "#\tif currentValue.value is None: self.props.text \u003d \u0027\u0027\n\tpass"
                         }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Enter Check Name...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -1061,6 +1076,21 @@
                           "enabled": null,
                           "script": "\n\tsystem.perspective.print(\"dataType change origin %s\"%origin)\n\tif origin \u003d\u003d \u0027Browser\u0027: #User has changed the datatype, we should clear the picklist selection\n\t\tself.view.custom.value.pickListType \u003d None\n\t\tself.view.custom.value.pickListValues \u003d \u0027\u0027\n\t\tself.view.custom.value.pickListId \u003d None\n\t\t\n\t\n\treturn"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Data Type...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -1206,7 +1236,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "A disabled check will not show up in a scheduled check sheet"
+                        "text": "Disabled checks are left off check sheets"
                       }
                     },
                     "position": {
@@ -1275,7 +1305,7 @@
                             "enabled": true,
                             "location": "center-right",
                             "sustain": 0,
-                            "text": "If required, check sheet cannot be submitted wthout a value being entered"
+                            "text": "The check sheet can\u0027t be submitted without a value"
                           }
                         },
                         "position": {
@@ -1668,6 +1698,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Aggregate...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -1716,7 +1761,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#number-of-measurements\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#number-of-measurements\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -1733,29 +1778,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "path": "view.custom.dataTypeName"
-                              },
-                              "overlayOptOut": true,
-                              "transforms": [
-                                {
-                                  "code": "\n\tif value \u003d\u003d \u0027Image\u0027: return \"# of images to be taken\"\n\t\n\treturn \"# of measurements to be taken for this check. Allows for \u0027within subgroup\u0027 variation analysis\"",
-                                  "type": "script"
-                                }
-                              ],
-                              "type": "property"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -1895,7 +1924,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#data-source-and-tolerance\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#data-source-and-tolerance\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -1911,22 +1940,13 @@
                             "style": {
                               "textAlign": "left",
                               "whiteSpace": "pre"
-                            }
+                            },
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"Attributes are used to associate a check with a tolerance spec and a data source tag path\" "
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -1996,7 +2016,7 @@
                               "dom": {
                                 "onClick": {
                                   "config": {
-                                    "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checksheets#data-source-and-tolerance\u0027, newTab\u003dTrue)\n\treturn\n\t"
+                                    "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#data-source-and-tolerance\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\treturn\n\t"
                                   },
                                   "scope": "G",
                                   "type": "script"
@@ -2012,22 +2032,13 @@
                                 "style": {
                                   "textAlign": "left",
                                   "whiteSpace": "pre"
-                                }
+                                },
+                                "text": "Open help in the docs"
                               }
                             },
                             "position": {
                               "basis": "24px",
                               "shrink": 0
-                            },
-                            "propConfig": {
-                              "meta.tooltip.text": {
-                                "binding": {
-                                  "config": {
-                                    "expression": "\"When enabled, this check item will only be shown when a valid tolerance can be found for the associated attribute. Usage is to prevent displaying checks that may not be valid for certain items (products/materials)\""
-                                  },
-                                  "type": "expr"
-                                }
-                              }
                             },
                             "props": {
                               "color": "--kcBlue-60",
@@ -2156,6 +2167,20 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "transforms": [
+                                {
+                                  "code": "\t#only \u0027e.g.\u0027 is translated: the tag path is the same in every language\n\treturn (system.util.translate(\u0027e.g.\u0027, value) or \u0027e.g.\u0027) + \u0027 [Kanoa]Line 1/Temperature\u0027",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -2276,7 +2301,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#data-source-and-tolerance\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#data-source-and-tolerance\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -2292,22 +2317,13 @@
                             "style": {
                               "textAlign": "left",
                               "whiteSpace": "pre"
-                            }
+                            },
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"A tag this check reads its value from when it is triggered, or on an auto check sheet, without an attribute.\\nA check gets its data source from either an attribute or a tag.\""
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -2506,7 +2522,7 @@
                           "basis": "150px"
                         },
                         "props": {
-                          "text": "Units",
+                          "text": "Unit",
                           "textStyle": {
                             "classes": "kanoa/font/labelMedium"
                           }
@@ -2556,7 +2572,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#units\u0027, newTab\u003dTrue)\n\t\n\treturn\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#units\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t\n\treturn\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -2573,23 +2589,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"Units to be displayed. Type the new of a new unit in the dropdown if it doesn\u0027t exist\""
-                              },
-                              "overlayOptOut": true,
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -2745,7 +2751,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.inductiveautomation.com/display/DOC81/Data+Type+Formatting+Reference\u0027, newTab\u003dTrue)\n\t\n\treturn\n\t"
+                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.inductiveautomation.com/docs/8.1/appendix/reference-pages/data-type-formatting-reference\u0027, newTab\u003dTrue)\n\t\n\treturn\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -2762,22 +2768,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"0 Specifies a required digit\\n\" +\r\n\"# Specifies an optional digit\\n\" +\r\n\", The grouping separator\\n\" +\r\n\". The decimal separator\\n\" +\r\n\"- A minus sign\\n\" +\r\n\"E Scientific notation\\n\" +\r\n\"; Used to separate positive and negative patterns. The negative subpattern will only be used to specify the prefix and suffix. The number of digits, , minimal digits, and other characteristics are all the same as the positive pattern.\\n\" +\r\n\"% Multiplies the value by 100 and shows as a percent\\n\" +\r\n\"\u0027 Used to quote special characters\""
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -2889,7 +2886,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#persistence\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#persistence\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -2906,22 +2903,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"When enabled, persistence will copy over the value entered the last time this check was taken\\n\" +\r\n\"If asset and/or item is required, it will use previous value for that asset/item.\""
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -2970,7 +2958,7 @@
                             "enabled": true,
                             "location": "top-left",
                             "tail": false,
-                            "text": "Check Item used to get trigger pulling tag value. use a Datetime check item for historical value or boolean for real-time."
+                            "text": "Datetime for a historical value, boolean for real-time"
                           }
                         },
                         "position": {
@@ -3005,6 +2993,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Check Trigger...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -3027,7 +3030,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#triggered-types\u0027, newTab\u003dTrue)\n\t\n\treturn\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#check-type\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t\n\treturn\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -3044,22 +3047,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"Any check that has been configured as a trigger can be used to force the data capture of this check item\\n\" +\r\n\"Only works if an attribute has been selected and that attribute has an associated data source tag path configured.\""
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -3275,6 +3269,21 @@
                               "enabled": null,
                               "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tif currentValue.value \u003d\u003d \u0027EVAL\u0027 or (previousValue is not None and previousValue.value \u003d\u003d \u0027EVAL\u0027): \n\t\t\tself.view.custom.calculation.info.formula \u003d \u0027\u0027"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Calculation...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -3400,6 +3409,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Script...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -3421,7 +3445,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#calculations\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#calculations\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -3437,22 +3461,13 @@
                             "style": {
                               "textAlign": "left",
                               "whiteSpace": "pre"
-                            }
+                            },
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"Select the fomula type\\n\" +\r\n\"min, mac, avg, stdDev, range\\n\" +\r\n\"EVAL - evaluates an expression such as (8 - 4/10)*5.6 \\n\" +\r\n\"SCRIPT - passes the selected check item names and values to a user defined script\" "
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -4522,6 +4537,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Tolerance type...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -4631,7 +4661,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#pick-list\u0027, newTab\u003dTrue)\n\t\n\treturn"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#specification\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t\n\treturn"
                               },
                               "scope": "G",
                               "type": "script"
@@ -4648,28 +4678,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "now(0)"
-                              },
-                              "transforms": [
-                                {
-                                  "code": "\treturn \"Set whether the check item value is evaluated against a set point, tolerance, range, regex, or an attribute tolerance\"",
-                                  "type": "script"
-                                }
-                              ],
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -6042,6 +6057,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -6526,7 +6556,7 @@
                               "name": "lbl",
                               "tooltip": {
                                 "enabled": true,
-                                "text": "Optional. A value outside the entry limits is rejected when it is entered, rather than saved as a FAIL"
+                                "text": "Values outside these are rejected on entry"
                               }
                             },
                             "position": {
@@ -6866,6 +6896,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027A value that matches, shown to the operator. e.g. AB12CD34\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "type": "ia.input.text-field",
@@ -7108,6 +7153,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Pick List...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -7217,7 +7277,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checkSheets#pick-list\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#pick-list\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -7234,7 +7294,8 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
@@ -7258,15 +7319,6 @@
                                 }
                               ],
                               "type": "expr-struct"
-                            }
-                          },
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "path": "this.custom.info"
-                              },
-                              "overlayOptOut": true,
-                              "type": "property"
                             }
                           }
                         },
@@ -7342,7 +7394,7 @@
                           "tooltip": {
                             "enabled": true,
                             "location": "bottom-left",
-                            "text": "When enabled, multiple options can be selected"
+                            "text": "Allow more than one option"
                           }
                         },
                         "position": {
@@ -8316,7 +8368,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checksheets#triggered-check\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#number-buttons\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -8333,22 +8385,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"Adds numerics buttons that evenly increment between the min and max values. If min and max are left blank, uel and lel values from tolerances are used.\""
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -8513,6 +8556,21 @@
                                 "path": "view.custom.pickListValues[\u0027Barcode Scanner\u0027].script"
                               },
                               "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Script...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
                               "type": "property"
                             }
                           }
@@ -8958,7 +9016,7 @@
                           "dom": {
                             "onClick": {
                               "config": {
-                                "script": "\n\tsystem.perspective.navigate(url \u003d \u0027https://docs.kanoa.ai/configuration/quality/checksheets#triggered-check\u0027, newTab\u003dTrue)\n\t"
+                                "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/kanoa-quality/checkSheets#number-buttons\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
                               },
                               "scope": "G",
                               "type": "script"
@@ -8975,22 +9033,13 @@
                               "textAlign": "left",
                               "whiteSpace": "pre"
                             },
-                            "sustain": 0
+                            "sustain": 0,
+                            "text": "Open help in the docs"
                           }
                         },
                         "position": {
                           "basis": "24px",
                           "shrink": 0
-                        },
-                        "propConfig": {
-                          "meta.tooltip.text": {
-                            "binding": {
-                              "config": {
-                                "expression": "\"Adds numerics buttons that evenly increment between the min and max values. If min and max are left blank, uel and lel values from tolerances are used.\""
-                              },
-                              "type": "expr"
-                            }
-                          }
                         },
                         "props": {
                           "color": "--kcBlue-60",
@@ -9455,7 +9504,7 @@
                           "component": {
                             "onActionPerformed": {
                               "config": {
-                                "script": "\t\n\tretVal, msg \u003d system.kanoa.quality.config.deleteChkItemImage(self.view.custom.images.selection.chkItemImageId, self.view.custom.security.userId)\n\tif msg is None: self.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \"Image deleted\"})\n\telse: self.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Failed to delete image. %s\"%msg})\n\t\n\tself.view.refreshBinding(\"custom.images.data\")\n\t\n\t\n\treturn"
+                                "script": "\t\n\tretVal, msg \u003d system.kanoa.quality.config.deleteChkItemImage(self.view.custom.images.selection.chkItemImageId, self.view.custom.security.userId)\n\tif msg is None: self.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \"Image deleted\"})\n\telse: self.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\u0027Failed to delete image. %s\u0027, self.session.props.locale)%msg})\n\t\n\tself.view.refreshBinding(\"custom.images.data\")\n\t\n\t\n\treturn"
                               },
                               "scope": "G",
                               "type": "script"
@@ -9879,7 +9928,7 @@
         {
           "name": "saveChkItem",
           "params": [],
-          "script": "\n\tsystem.perspective.print(\"saveChkItem() called\")\n\t\n\tuserId \u003d self.view.custom.security.userId\n\tchkItemInfo \u003d dict(self.view.custom.value)\n\tif self.view.custom.chkTypeName \u003d\u003d \u0027Calculated\u0027:\n\t\tcalcInfo \u003d self.view.custom.calculation.info\n\t\tchkItemInfo[\u0027calculation\u0027] \u003d system.util.jsonEncode({\"formulaType\":calcInfo.formulaType, \"script\":calcInfo.script, \"values\":calcInfo.formula})\t\n\n\t# sort out the chkItem specification\n\tspecInfo \u003d self.view.custom.specification.specInfo\n\tspecType \u003d specInfo[\u0027specType\u0027]\n\tif specType:\n\t\tspec \u003d {}\n\t\tspec[\u0027specType\u0027] \u003d specType\n\t\tspec[specType] \u003d dict(specInfo[specType])\n\t\tchkItemInfo[\u0027specification\u0027] \u003d system.util.jsonEncode(spec)\n\telse:\n\t\tchkItemInfo[\u0027specification\u0027] \u003d None\n\t\t\n\t# sort out the chkItem picklist values\n\tif self.view.custom.value.pickListId is not None:\n\t\tpickListValues \u003d self.view.custom.pickListValues\n\t\tpickListName \u003d self.view.custom.pickLists[str(self.view.custom.value.pickListId)][\u0027pickListName\u0027]\n\t\tsystem.perspective.print(\"pickListName %s\"%pickListName)\n\t\tif pickListName \u003d\u003d \u0027Tree\u0027:\n\t\t\t#Saved as a JSON list of option paths, however the options were typed\n\t\t\ttreeOptions \u003d list(system.kanoa.utilities.parseTreeOptions(pickListValues[pickListName]))\n\t\t\tpickListValue \u003d system.util.jsonEncode(treeOptions) if treeOptions else None\n\t\telse:\n\t\t\tpickListValue \u003d system.util.jsonEncode(pickListValues[pickListName])\n\t\tchkItemInfo[\u0027pickListValues\u0027] \u003d pickListValue if pickListName else None\n\t\n\tif self.view.custom.chkTypeName \u003d\u003d \u0027Trigger\u0027:\n\t\tchkItemInfo[\u0027measCount\u0027] \u003d 1\n\t\tchkItemInfo[\u0027required\u0027] \u003d False\n\n\tif chkItemInfo[\u0027chkItemId\u0027] is None: \n\t\tchkItemId \u003d system.kanoa.quality.config.addCheck(chkItemInfo, userId)\n\t\tif chkItemId is None:\n\t\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027Couldn\\\u0027t add check item \"%s\"\u0027 % chkItemInfo[\u0027chkItemName\u0027]})\n\t\t\treturn\n\t\t#The editor now shows the new item: the next Save updates it. Set on the form too, not only the params its binding\n\t\t#reads, so that doesn\u0027t depend on the binding re-running first (868j6zyqk)\n\t\tself.view.params.value.chkItemId \u003d chkItemId\n\t\tself.view.custom.value.chkItemId \u003d chkItemId\n\t\tdataSourceChanged, dataSourceMsg \u003d self.saveDataSource(chkItemId, chkItemInfo[\u0027attributeId\u0027])\n\t\tif dataSourceMsg: self.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027Check item \"%s\" added; couldn\\\u0027t save the data source tag. %s\u0027 % (chkItemInfo[\u0027chkItemName\u0027], dataSourceMsg)})\n\t\telse: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check item \"%s\" added\u0027 % chkItemInfo[\u0027chkItemName\u0027]})\n\n\t\tif self.view.custom.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\t\tchange \u003d \"Check Item %s added\"%(chkItemInfo[\u0027chkItemName\u0027])\n\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: chkItemInfo[\u0027chkShtId\u0027], \u0027change\u0027: change}, self.view.custom.security.userId)\n\telse:\n\t\tcompareInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.quality.config.getChecks({\u0027chkItemId\u0027: chkItemInfo[\u0027chkItemId\u0027]}), 0)\n\t\tcheckChanged \u003d not all((dict(chkItemInfo).get(k) \u003d\u003d v for k, v in dict(compareInfo).items()))\n\t\tupdated \u003d False\n\t\tif checkChanged:\n\t\t\tretVal \u003d system.kanoa.quality.config.updateCheck(chkItemInfo, userId)\n\t\t\tupdated \u003d retVal \u003e 0\n\t\t\tif updated: self.logChanges(compareInfo, chkItemInfo)\n\t\t\n\t\t#The data source tag isn\u0027t a check item column, so it\u0027s saved (and compared) on its own\n\t\tdataSourceChanged, dataSourceMsg \u003d self.saveDataSource(chkItemInfo[\u0027chkItemId\u0027], chkItemInfo[\u0027attributeId\u0027])\n\t\tif not checkChanged and not dataSourceChanged and not dataSourceMsg:\n\t\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"No changes found. No need to save\"})\n\t\t\treturn #Don\u0027t save if nothing has changed\n\t\t\n\t\t#One toast for the Save: the check item\u0027s, with the data source tag only if it couldn\u0027t be saved (868mvvzbz)\n\t\tfailures \u003d []\n\t\tif checkChanged and not updated: failures.append(\"couldn\u0027t update the check item\")\n\t\tif dataSourceMsg: failures.append(\"couldn\u0027t save the data source tag. %s\"%dataSourceMsg)\n\t\tsaved \u003d updated or dataSourceChanged\n\t\tif not failures: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Check item \"%s\" updated\u0027 % chkItemInfo[\u0027chkItemName\u0027]})\n\t\telif saved: self.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027Check item \"%s\" updated; %s\u0027 % (chkItemInfo[\u0027chkItemName\u0027], \u0027; \u0027.join(failures))})\n\t\telse:\n\t\t\tmessage \u003d \u0027; \u0027.join(failures)\n\t\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: message[0].upper() + message[1:]})\n\n\tsystem.perspective.sendMessage(\u0027refreshCheckItems\u0027, {\u0027chkShtId\u0027:self.view.params.value.chkShtId})\n\t\t\n\treturn"
+          "script": "\n\tsystem.perspective.print(\"saveChkItem() called\")\n\t\n\tuserId \u003d self.view.custom.security.userId\n\tchkItemInfo \u003d dict(self.view.custom.value)\n\tif self.view.custom.chkTypeName \u003d\u003d \u0027Calculated\u0027:\n\t\tcalcInfo \u003d self.view.custom.calculation.info\n\t\tchkItemInfo[\u0027calculation\u0027] \u003d system.util.jsonEncode({\"formulaType\":calcInfo.formulaType, \"script\":calcInfo.script, \"values\":calcInfo.formula})\t\n\n\t# sort out the chkItem specification\n\tspecInfo \u003d self.view.custom.specification.specInfo\n\tspecType \u003d specInfo[\u0027specType\u0027]\n\tif specType:\n\t\tspec \u003d {}\n\t\tspec[\u0027specType\u0027] \u003d specType\n\t\tspec[specType] \u003d dict(specInfo[specType])\n\t\tchkItemInfo[\u0027specification\u0027] \u003d system.util.jsonEncode(spec)\n\telse:\n\t\tchkItemInfo[\u0027specification\u0027] \u003d None\n\t\t\n\t# sort out the chkItem picklist values\n\tif self.view.custom.value.pickListId is not None:\n\t\tpickListValues \u003d self.view.custom.pickListValues\n\t\tpickListName \u003d self.view.custom.pickLists[str(self.view.custom.value.pickListId)][\u0027pickListName\u0027]\n\t\tsystem.perspective.print(\"pickListName %s\"%pickListName)\n\t\tif pickListName \u003d\u003d \u0027Tree\u0027:\n\t\t\t#Saved as a JSON list of option paths, however the options were typed\n\t\t\ttreeOptions \u003d list(system.kanoa.utilities.parseTreeOptions(pickListValues[pickListName]))\n\t\t\tpickListValue \u003d system.util.jsonEncode(treeOptions) if treeOptions else None\n\t\telse:\n\t\t\tpickListValue \u003d system.util.jsonEncode(pickListValues[pickListName])\n\t\tchkItemInfo[\u0027pickListValues\u0027] \u003d pickListValue if pickListName else None\n\t\n\tif self.view.custom.chkTypeName \u003d\u003d \u0027Trigger\u0027:\n\t\tchkItemInfo[\u0027measCount\u0027] \u003d 1\n\t\tchkItemInfo[\u0027required\u0027] \u003d False\n\n\tif chkItemInfo[\u0027chkItemId\u0027] is None: \n\t\tchkItemId \u003d system.kanoa.quality.config.addCheck(chkItemInfo, userId)\n\t\tif chkItemId is None:\n\t\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t add check item \\\"%s\\\"\", self.session.props.locale) % chkItemInfo[\u0027chkItemName\u0027]})\n\t\t\treturn\n\t\t#The editor now shows the new item: the next Save updates it. Set on the form too, not only the params its binding\n\t\t#reads, so that doesn\u0027t depend on the binding re-running first (868j6zyqk)\n\t\tself.view.params.value.chkItemId \u003d chkItemId\n\t\tself.view.custom.value.chkItemId \u003d chkItemId\n\t\tdataSourceChanged, dataSourceMsg \u003d self.saveDataSource(chkItemId, chkItemInfo[\u0027attributeId\u0027])\n\t\tif dataSourceMsg: self.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Check item \\\"%s\\\" added; couldn\u0027t save the data source tag. %s\", self.session.props.locale) % (chkItemInfo[\u0027chkItemName\u0027], dataSourceMsg)})\n\t\telse: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Check item \"%s\" added\u0027, self.session.props.locale) % chkItemInfo[\u0027chkItemName\u0027]})\n\n\t\tif self.view.custom.chkShtInfo.chkShtVersionStateName !\u003d \u0027Draft\u0027:\n\t\t\tchange \u003d \"Check Item %s added\"%(chkItemInfo[\u0027chkItemName\u0027])\n\t\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: chkItemInfo[\u0027chkShtId\u0027], \u0027change\u0027: change}, self.view.custom.security.userId)\n\telse:\n\t\tcompareInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.quality.config.getChecks({\u0027chkItemId\u0027: chkItemInfo[\u0027chkItemId\u0027]}), 0)\n\t\tcheckChanged \u003d not all((dict(chkItemInfo).get(k) \u003d\u003d v for k, v in dict(compareInfo).items()))\n\t\tupdated \u003d False\n\t\tif checkChanged:\n\t\t\tretVal \u003d system.kanoa.quality.config.updateCheck(chkItemInfo, userId)\n\t\t\tupdated \u003d retVal \u003e 0\n\t\t\tif updated: self.logChanges(compareInfo, chkItemInfo)\n\t\t\n\t\t#The data source tag isn\u0027t a check item column, so it\u0027s saved (and compared) on its own\n\t\tdataSourceChanged, dataSourceMsg \u003d self.saveDataSource(chkItemInfo[\u0027chkItemId\u0027], chkItemInfo[\u0027attributeId\u0027])\n\t\tif not checkChanged and not dataSourceChanged and not dataSourceMsg:\n\t\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"No changes found. No need to save\"})\n\t\t\treturn #Don\u0027t save if nothing has changed\n\t\t\n\t\t#One toast for the Save: the check item\u0027s, with the data source tag only if it couldn\u0027t be saved (868mvvzbz)\n\t\tfailures \u003d []\n\t\tif checkChanged and not updated: failures.append(system.util.translate(\"Couldn\u0027t update the check item\", self.session.props.locale))\n\t\tif dataSourceMsg: failures.append(system.util.translate(\"Couldn\u0027t save the data source tag. %s\", self.session.props.locale) % dataSourceMsg)\n\t\tsaved \u003d updated or dataSourceChanged\n\t\tif not failures: self.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: system.util.translate(\u0027Check item \"%s\" updated\u0027, self.session.props.locale) % chkItemInfo[\u0027chkItemName\u0027]})\n\t\telif saved: self.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\u0027Check item \"%s\" updated. %s\u0027, self.session.props.locale) % (chkItemInfo[\u0027chkItemName\u0027], \u0027. \u0027.join(failures))})\n\t\telse:\n\t\t\tmessage \u003d \u0027. \u0027.join(failures)\n\t\t\tself.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: message})\n\n\tsystem.perspective.sendMessage(\u0027refreshCheckItems\u0027, {\u0027chkShtId\u0027:self.view.params.value.chkShtId})\n\t\t\n\treturn"
         },
         {
           "name": "logChanges",

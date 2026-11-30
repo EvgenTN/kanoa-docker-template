@@ -432,6 +432,22 @@
                   "domId": "Label",
                   "name": "Label"
                 },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027State Type\u0027, value) or \u0027State Type\u0027) + \u0027:\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
                 "props": {
                   "text": "State Type:",
                   "textStyle": {
@@ -506,6 +522,22 @@
                   "domId": "Label-1",
                   "name": "Label"
                 },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Asset\u0027, value) or \u0027Asset\u0027) + \u0027:\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
                 "props": {
                   "text": "Asset: ",
                   "textStyle": {
@@ -579,6 +611,22 @@
                 "meta": {
                   "domId": "Label-2",
                   "name": "Label"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027State\u0027, value) or \u0027State\u0027) + \u0027:\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
                 },
                 "props": {
                   "text": "State: ",
@@ -1104,7 +1152,13 @@
                   "config": {
                     "path": "view.custom.analysis.table"
                   },
-                  "type": "property"
+                  "type": "property",
+                  "transforms": [
+                    {
+                      "code": "\t#The note column in the session\u0027s language\n\tlocale \u003d self.session.props.locale\n\t#Kanoa\u0027s own note lines (a split\u0027s \"Event split\" / \"(Event split)\") in the session\u0027s language; anything a person wrote stays\n\t#as written, even a line that happens to be a translation term\n\tkanoaNoteLines \u003d (\u0027Event split\u0027, \u0027(Event split)\u0027)\n\tdef noteLines(note):\n\t\tif not note: return note\n\t\treturn \u0027\\n\u0027.join([system.util.translate(l.strip(), locale) if l.strip() in kanoaNoteLines else l for l in note.split(\u0027\\n\u0027)])\n\tif value is None: return value\n\tif hasattr(value, \u0027getColumnNames\u0027):\n\t\tif \u0027note\u0027 not in list(value.getColumnNames()): return value\n\t\tfor r in range(value.getRowCount()):\n\t\t\tnote \u003d value.getValueAt(r, \u0027note\u0027)\n\t\t\ttext \u003d noteLines(note)\n\t\t\tif text !\u003d note: value \u003d system.dataset.setValue(value, r, \u0027note\u0027, text)\n\t\treturn value\n\trows \u003d []\n\tfor row in value:\n\t\trow \u003d dict(row)\n\t\tif row.get(\u0027note\u0027): row[\u0027note\u0027] \u003d noteLines(row[\u0027note\u0027])\n\t\trows.append(row)\n\treturn rows",
+                      "type": "script"
+                    }
+                  ]
                 }
               }
             },

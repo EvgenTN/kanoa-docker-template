@@ -1401,6 +1401,22 @@
             }, 
             "position": {
               "shrink": 0
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  }, 
+                  "transforms": [
+                    {
+                      "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate('Set Point', value) or 'Set Point') + ':'", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "property"
+                }
+              }
             }
           }, 
           {

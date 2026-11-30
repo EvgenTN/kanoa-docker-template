@@ -192,7 +192,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\treturn value if value is not None else \u0027\u0027",
+                      "code": "\treturn system.util.translate(value, self.session.props.locale) if value else \u0027\u0027",
                       "type": "script"
                     }
                   ],

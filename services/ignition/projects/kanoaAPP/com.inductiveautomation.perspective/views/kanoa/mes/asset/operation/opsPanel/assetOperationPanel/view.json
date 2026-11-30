@@ -524,11 +524,19 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t\n\treturn value.get(\u0027dashboardId\u0027,-1) or -1",
+                      "code": "\t# None until the asset is known: the viewer mounts only then (props.path), with its final dashboard. Mounted before,\n\t# it showed the Guest\u0027s primary dashboard and then -1 while the panel loaded, and a param pushed while it starts can be lost\n\tif value.get(\u0027assetId\u0027) is None:\n\t\treturn None\n\treturn value.get(\u0027dashboardId\u0027) or -1",
                       "type": "script"
                     }
                   ],
                   "type": "property"
+                }
+              },
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "expression": "if(isNull({this.props.params.value.dashboardId}), \u0027\u0027, \u0027kanoa/core/dbp/dashboards/dashboardViewer\u0027)"
+                  },
+                  "type": "expr"
                 }
               }
             },
@@ -538,7 +546,6 @@
                   "headless": true
                 }
               },
-              "path": "kanoa/core/dbp/dashboards/dashboardViewer",
               "style": {
                 "width": "100%"
               }

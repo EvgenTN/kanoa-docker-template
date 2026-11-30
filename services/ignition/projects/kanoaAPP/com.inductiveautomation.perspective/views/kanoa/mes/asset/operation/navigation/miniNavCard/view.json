@@ -160,6 +160,21 @@
                   },
                   "type": "property"
                 }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.value"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t# A nav item can have its own colour (Downtime and Run Control do); the theme\u0027s otherwise\n\tcolour \u003d value.get(\u0027color\u0027) if value is not None and hasattr(value, \u0027get\u0027) else None\n\treturn (colour.get(\u0027icon\u0027) if colour is not None else None) or \u0027--kcOnPrimaryContainer\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -178,6 +193,23 @@
         "position": {
           "basis": "80px",
           "shrink": 0
+        },
+        "propConfig": {
+          "props.style.background": {
+            "binding": {
+              "config": {
+                "path": "view.params.value"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t# A nav item can have its own colour (Downtime and Run Control do); the theme\u0027s otherwise\n\tcolour \u003d value.get(\u0027color\u0027) if value is not None and hasattr(value, \u0027get\u0027) else None\n\treturn (colour.get(\u0027background\u0027) if colour is not None else None) or \u0027--kcPrimaryContainer\u0027",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
         },
         "props": {
           "alignItems": "center",

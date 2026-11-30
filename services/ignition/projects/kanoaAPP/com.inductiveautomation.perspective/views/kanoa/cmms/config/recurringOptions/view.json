@@ -273,7 +273,7 @@
   },
   "props": {
     "defaultSize": {
-      "height": 176,
+      "height": 216,
       "width": 583
     }
   },
@@ -334,6 +334,21 @@
                     "path": "view.custom.values.startDate"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -458,7 +473,7 @@
           "tooltip": {
             "enabled": true,
             "location": "bottom-left",
-            "text": "Creates the Work Order this number of days ahead of when it is due to provide time to order parts etc."
+            "text": "Creates the work order this many days before it\u0027s due, to allow time to order parts."
           }
         },
         "position": {
@@ -594,7 +609,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tvalue \u003d int(value)\n\treturn [\n\t\t{\u0027label\u0027: \u0027Day\u0027 if value \u003d\u003d 1 else \u0027Days\u0027, \u0027value\u0027: \u0027DAILY\u0027},\n\t\t{\u0027label\u0027: \u0027Week\u0027 if value \u003d\u003d 1 else \u0027Weeks\u0027, \u0027value\u0027: \u0027WEEKLY\u0027},\n\t\t{\u0027label\u0027: \u0027Month\u0027 if value \u003d\u003d 1 else \u0027Months\u0027, \u0027value\u0027: \u0027MONTHLY\u0027},\n\t\t{\u0027label\u0027: \u0027Year\u0027 if value \u003d\u003d 1 else \u0027Years\u0027, \u0027value\u0027: \u0027YEARLY\u0027}\n\t]",
+                      "code": "\tvalue \u003d int(value)\n\tlocale \u003d self.session.props.locale\n\treturn [\n\t\t{\u0027label\u0027: system.util.translate(\u0027Day\u0027 if value \u003d\u003d 1 else \u0027Days\u0027, locale), \u0027value\u0027: \u0027DAILY\u0027},\n\t\t{\u0027label\u0027: system.util.translate(\u0027Week\u0027 if value \u003d\u003d 1 else \u0027Weeks\u0027, locale), \u0027value\u0027: \u0027WEEKLY\u0027},\n\t\t{\u0027label\u0027: system.util.translate(\u0027Month\u0027 if value \u003d\u003d 1 else \u0027Months\u0027, locale), \u0027value\u0027: \u0027MONTHLY\u0027},\n\t\t{\u0027label\u0027: system.util.translate(\u0027Year\u0027 if value \u003d\u003d 1 else \u0027Years\u0027, locale), \u0027value\u0027: \u0027YEARLY\u0027}\n\t]",
                       "type": "script"
                     }
                   ],
@@ -611,6 +626,21 @@
                   "type": "property"
                 },
                 "persistent": true
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -624,6 +654,142 @@
               "value": "WEEKLY"
             },
             "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "domId": "ddMonthly",
+              "name": "ddMonthly"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.rruleParams.FREQ"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\treturn value \u003d\u003d \u0027MONTHLY\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "startDate": "{view.custom.values.startDate}",
+                      "userAction": "{view.custom.userAction}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\n\treturn value[\u0027startDate\u0027] and value[\u0027userAction\u0027][\u0027canCreate\u0027]",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.values.startDate"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\n\tstartDate \u003d value or None\n\tif startDate is None: return []\n\t\n\t#startDate will be in UTC time. We need to convert this into client timezone, spo it shows the cofrrecrt day / day #\n\tstartDate \u003d system.date.addMinutes(startDate, int(self.session.props.device.timezone.utcOffset * 60.0))\n\tdayOfMonth \u003d system.date.getDayOfMonth(startDate)\n\t\n\tweekdayNames \u003d [\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"]\n\tdayOfWeek \u003d system.date.getDayOfWeek(startDate)\n\tweekdayName \u003d weekdayNames[dayOfWeek-1]\n\tlastDayOfMonth \u003d system.date.getDayOfMonth(system.date.addDays(system.date.addMonths(startDate, 1), -dayOfMonth - 1))\n\t\n\tweeksOfMonth \u003d [\u00271st\u0027, \u00272nd\u0027, \u00273rd\u0027, \u00274th\u0027, \u00275th\u0027]\n\tweekOfMonth \u003d dayOfMonth // 7\n\t\n\toptions \u003d []\n\toptions.append({\u0027label\u0027: \u0027Monthly on day %d\u0027 % dayOfMonth, \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth day of month\u0027, \u0027dayOfMonth\u0027: dayOfMonth})})\n\toptions.append({\u0027label\u0027: \u0027Monthly on the %s %s\u0027 % (weeksOfMonth[weekOfMonth], weekdayName), \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth weekday of month\u0027, \u0027weekOfMonth\u0027: weekOfMonth + 1, \u0027dayOfWeek\u0027: dayOfWeek})})\n\n\treturn options",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.rruleParams.monthly"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "classes": "kanoa/font/default"
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "kanoa/font/default",
+                "minWidth": "250px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "domId": "flxFrequency",
+          "name": "flxFrequency"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "kanoa/font/default",
+            "gap": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "flxIndent"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "type": "ia.container.flex",
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.display.lblBasis"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            }
           },
           {
             "children": [
@@ -711,13 +877,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "S",
+                  "text": "Sun",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -812,13 +981,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "M",
+                  "text": "Mon",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -913,13 +1085,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "T",
+                  "text": "Tue",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -1014,13 +1189,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "W",
+                  "text": "Wed",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -1115,13 +1293,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "T",
+                  "text": "Thu",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -1216,13 +1397,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "F",
+                  "text": "Fri",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -1317,13 +1501,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "S",
+                  "text": "Sat",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -1342,126 +1529,42 @@
             "position": {
               "shrink": 0
             },
-            "propConfig": {
-              "position.display": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.rruleParams.FREQ"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\treturn value \u003d\u003d \u0027WEEKLY\u0027",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              }
-            },
             "props": {
-              "justify": "center",
+              "justify": "flex-start",
               "style": {
                 "gap": "5px"
-              }
+              },
+              "wrap": "wrap"
             },
             "type": "ia.container.flex"
-          },
-          {
-            "meta": {
-              "domId": "ddMonthly",
-              "name": "ddMonthly"
-            },
-            "position": {
-              "shrink": 0
-            },
-            "propConfig": {
-              "position.display": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.rruleParams.FREQ"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\treturn value \u003d\u003d \u0027MONTHLY\u0027",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              },
-              "props.enabled": {
-                "binding": {
-                  "config": {
-                    "struct": {
-                      "startDate": "{view.custom.values.startDate}",
-                      "userAction": "{view.custom.userAction}"
-                    },
-                    "waitOnAll": true
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\n\treturn value[\u0027startDate\u0027] and value[\u0027userAction\u0027][\u0027canCreate\u0027]",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "expr-struct"
-                }
-              },
-              "props.options": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.values.startDate"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\n\tstartDate \u003d value or None\n\tif startDate is None: return []\n\t\n\t#startDate will be in UTC time. We need to convert this into client timezone, spo it shows the cofrrecrt day / day #\n\tstartDate \u003d system.date.addMinutes(startDate, int(self.session.props.device.timezone.utcOffset * 60.0))\n\tdayOfMonth \u003d system.date.getDayOfMonth(startDate)\n\t\n\tweekdayNames \u003d [\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"]\n\tdayOfWeek \u003d system.date.getDayOfWeek(startDate)\n\tweekdayName \u003d weekdayNames[dayOfWeek-1]\n\tlastDayOfMonth \u003d system.date.getDayOfMonth(system.date.addDays(system.date.addMonths(startDate, 1), -dayOfMonth - 1))\n\t\n\tweeksOfMonth \u003d [\u00271st\u0027, \u00272nd\u0027, \u00273rd\u0027, \u00274th\u0027, \u00275th\u0027]\n\tweekOfMonth \u003d dayOfMonth // 7\n\t\n\toptions \u003d []\n\toptions.append({\u0027label\u0027: \u0027Monthly on day %d\u0027 % dayOfMonth, \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth day of month\u0027, \u0027dayOfMonth\u0027: dayOfMonth})})\n\toptions.append({\u0027label\u0027: \u0027Monthly on the %s %s\u0027 % (weeksOfMonth[weekOfMonth], weekdayName), \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth weekday of month\u0027, \u0027weekOfMonth\u0027: weekOfMonth + 1, \u0027dayOfWeek\u0027: dayOfWeek})})\n\n\treturn options",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "path": "view.custom.rruleParams.monthly"
-                  },
-                  "overlayOptOut": true,
-                  "type": "property"
-                }
-              }
-            },
-            "props": {
-              "dropdownOptionStyle": {
-                "classes": "kanoa/font/default"
-              },
-              "showClearIcon": true,
-              "style": {
-                "classes": "kanoa/font/default",
-                "minWidth": "250px"
-              }
-            },
-            "type": "ia.input.dropdown"
           }
         ],
         "meta": {
-          "domId": "flxFrequency",
-          "name": "flxFrequency"
+          "name": "flxDays"
         },
         "position": {
-          "basis": "30px",
           "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.rruleParams.FREQ"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn value \u003d\u003d \u0027WEEKLY\u0027",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
         },
         "props": {
           "style": {
-            "classes": "kanoa/font/default",
-            "gap": 5,
-            "overflow": "hidden"
+            "gap": 5
           }
         },
         "type": "ia.container.flex"
@@ -1608,6 +1711,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -1720,7 +1838,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tlabels \u003d {\u0027DAILY\u0027: \u0027days\u0027, \u0027WEEKLY\u0027: \u0027weeks\u0027, \u0027MONTHLY\u0027: \u0027months\u0027, \u0027YEARLY\u0027: \u0027years\u0027}\n\treturn labels[value]",
+                      "code": "\tlabels \u003d {\u0027DAILY\u0027: \u0027days\u0027, \u0027WEEKLY\u0027: \u0027weeks\u0027, \u0027MONTHLY\u0027: \u0027months\u0027, \u0027YEARLY\u0027: \u0027years\u0027}\n\treturn system.util.translate(labels[value], self.session.props.locale)",
                       "type": "script"
                     }
                   ],

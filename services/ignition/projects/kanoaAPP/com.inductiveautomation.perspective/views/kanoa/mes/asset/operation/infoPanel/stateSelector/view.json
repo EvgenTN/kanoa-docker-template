@@ -60,7 +60,7 @@
               "type": "property",
               "transforms": [
                 {
-                  "code": "\treturn system.util.translate('Current state', self.session.props.locale) + ': %s' % (value or 'Unknown')",
+                  "code": "\t#The state name in the session's language too, like the tree below it\n\tlocale = self.session.props.locale\n\treturn system.util.translate('Current state', locale) + ': %s' % system.util.translate(value or 'Unknown', locale)",
                   "type": "script"
                 }
               ]
@@ -107,6 +107,7 @@
             "values": {
               "msgHandler": "assetStateSelected",
               "options": {
+                "translate": true,
                 "dragDrop": {
                   "enabled": false,
                   "msgHandler": ""
@@ -143,7 +144,7 @@
             "classes": "kanoa/font/default",
             "whiteSpace": "normal"
           },
-          "text": "No states can be set on this asset: link them, and make them selectable, in Configuration > Ops > States"
+          "text": "No states can be set on this asset. Link them in Configuration > Ops > States."
         },
         "type": "ia.display.label",
         "propConfig": {
@@ -286,7 +287,7 @@
           "params": [
             "state"
           ],
-          "script": "\n\t# The same state event the cell card's state buttons add; the OEE tags pick it up on the refresh\n\tif not state or state.get('stateCode') is None or state.get('stateName') == self.view.custom.currentState: return\n\tassetId = self.view.params.value.assetId\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tstateInfo = {'assetId': assetId, 'assetStateId': assetId, 'stateCode': state['stateCode'], 'tStamp': system.date.now(), 'note': None}\n\tstateEventId = system.kanoa.event.addStateEvent(stateInfo, userId)\n\tif stateEventId is None or isinstance(stateEventId, tuple):\n\t\tmsg = stateEventId[1] if stateEventId else None\n\t\tsystem.kanoa.toast.show({'type': 'error', 'message': 'Could not set the state to %s. %s' % (state['stateName'], msg or '')})\n\t\treturn\n\tsystem.kanoa.event.refreshOEETags(assetId)\n\tsystem.kanoa.toast.show({'type': 'success', 'message': 'State set to %s' % state['stateName']})\n\tsystem.perspective.closePopup('assetStateSelector')\n\treturn"
+          "script": "\n\t# The same state event the cell card's state buttons add; the OEE tags pick it up on the refresh\n\tif not state or state.get('stateCode') is None or state.get('stateName') == self.view.custom.currentState: return\n\tassetId = self.view.params.value.assetId\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tstateInfo = {'assetId': assetId, 'assetStateId': assetId, 'stateCode': state['stateCode'], 'tStamp': system.date.now(), 'note': None}\n\tstateEventId = system.kanoa.event.addStateEvent(stateInfo, userId)\n\tif stateEventId is None or isinstance(stateEventId, tuple):\n\t\tmsg = stateEventId[1] if stateEventId else None\n\t\tsystem.kanoa.toast.show({'type': 'error', 'message': 'Could not set the state to %s. %s' % (system.util.translate(state['stateName'], self.session.props.locale), msg or '')})\n\t\treturn\n\tsystem.kanoa.event.refreshOEETags(assetId)\n\tsystem.kanoa.toast.show({'type': 'success', 'message': 'State set to %s' % system.util.translate(state['stateName'], self.session.props.locale)})\n\tsystem.perspective.closePopup('assetStateSelector')\n\treturn"
         }
       ],
       "extensionFunctions": null,

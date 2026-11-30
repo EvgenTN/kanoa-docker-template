@@ -1171,7 +1171,6 @@
     "props": {
       "direction": "column",
       "style": {
-        "backgroundColor": "--kcGray-0",
         "classes": "kanoa/font/default",
         "gap": "5px",
         "overflow": "hidden",

@@ -260,7 +260,7 @@
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\n\tif value[\u0027filter\u0027][\u0027showSummary\u0027]: return value[\u0027data\u0027][\u0027summary\u0027]\n\treturn value[\u0027data\u0027][\u0027perfEvents\u0027]",
+                  "code": "\n\tif value[\u0027filter\u0027][\u0027showSummary\u0027]: return value[\u0027data\u0027][\u0027summary\u0027]\n\t#An automatic speed loss\u0027s note is stored in English (SpeedLossService): shown as its phrase in the session\u0027s language\n\timport re\n\tdef noteText(note):\n\t\tm \u003d re.match(r\u0027^Below ([0-9.]+)% of the standard rate$\u0027, note or \u0027\u0027)\n\t\tif not m: return note\n\t\treturn (system.util.translate(\u0027Below {pct}% of the standard rate\u0027, self.session.props.locale) or \u0027Below {pct}% of the standard rate\u0027).replace(\u0027{pct}\u0027, m.group(1))\n\trows \u003d []\n\tfor row in value[\u0027data\u0027][\u0027perfEvents\u0027] or []:\n\t\trow \u003d dict(row)\n\t\trow[\u0027note\u0027] \u003d noteText(row.get(\u0027note\u0027))\n\t\trows.append(row)\n\treturn rows",
                   "type": "script"
                 }
               ],

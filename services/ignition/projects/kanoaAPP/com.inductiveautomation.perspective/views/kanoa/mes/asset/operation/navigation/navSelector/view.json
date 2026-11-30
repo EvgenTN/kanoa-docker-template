@@ -106,6 +106,10 @@
     },
     "navItems": {
       "downtime": {
+        "color": {
+          "background": "var(--kcRed-30)",
+          "icon": "var(--kcRed-90)"
+        },
         "iconPath": "material/warning",
         "subTitle": "View and edit downtime states",
         "title": "Downtime",
@@ -130,6 +134,10 @@
         "viewPath": "kanoa/mes/analytics/runChart/runChartOverview"
       },
       "runControl": {
+        "color": {
+          "background": "var(--kcBlue-30)",
+          "icon": "var(--kcBlue-90)"
+        },
         "iconPath": "material/play_circle_outline",
         "subTitle": "Start and stop operations",
         "title": "Run Control",
@@ -154,205 +162,7 @@
         "viewPath": "kanoa/mes/asset/operation/tooling/mountPanel"
       }
     },
-    "security": {
-      "config": {
-        "allowGuest": "1",
-        "userSource": "default",
-        "userSources": "[\"default\"]"
-      },
-      "userCRUD": {
-        "approveMaintenanceWO": {
-          "assets": [],
-          "enabled": true
-        },
-        "approveQualityCheck": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "configureAssets": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "configureItems": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "configureLots": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "configureMaintenanceWO": {
-          "assets": [],
-          "enabled": true
-        },
-        "configureQuality": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "configureSecurity": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "editMaintenanceWO": {
-          "assets": [],
-          "enabled": true
-        },
-        "editOperations": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "enterQualityCheck": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "isGatewayAdmin": true,
-        "operateAssets": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "scheduleOperations": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        },
-        "scheduleShifts": {
-          "assets": [
-            "Chewters Chocolates",
-            "Enterprise 1",
-            "Enterprise 2",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 1\\Cell 1",
-            "Kanoa Box Co\\Box Plant\\Packaging\\Box Line 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 1",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 1\\cell 2",
-            "Kanoa Box Co\\Box Plant\\Processing\\Line 2",
-            "Kanoa Box Co\\Resin Plant",
-            "Kanoa Safety Inc",
-            "Link Snacks Inc"
-          ],
-          "enabled": true
-        }
-      },
-      "userId": 5
-    }
+    "security": null
   },
   "params": {
     "value": {
@@ -368,7 +178,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.asset.getAssets({\u0027assetPath\u0027: value or \u0027xxx\u0027}),0)",
+            "code": "\t# The same asset keeps the result: the filter is rewritten on every change to the page\u0027s params or the session\u0027s\n\t# selections, even when its asset hasn\u0027t changed\n\tcurrent \u003d self.custom.assetInfo\n\ttry:\n\t\tif current is not None and current[\u0027assetPath\u0027] \u003d\u003d value:\n\t\t\treturn current\n\texcept:\n\t\tpass\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.asset.getAssets({\u0027assetPath\u0027: value or \u0027xxx\u0027}),0)",
             "type": "script"
           }
         ],
@@ -544,20 +354,20 @@
       "binding": {
         "config": {
           "struct": {
-            "user": "{session.props.auth.user}"
+            "userName": "try({session.props.auth.user.userName}, null)"
           },
           "waitOnAll": false
         },
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tsecConfig \u003d system.kanoa.utilities.convertDatasetToDict(system.kanoa.security.getConfig({}), \u0027configName\u0027, \u0027configValue\u0027)\n\tuserId \u003d system.kanoa.security.getIDPUserId(value[\u0027user\u0027])\t\n\tuserCRUD \u003d system.kanoa.security.getUserAssetCRUD(userId)\n\t\n\treturn {\"userId\": userId, \"config\": secConfig, \"userCRUD\": userCRUD}",
+            "code": "\t# Only the user name is an input: session.props.auth.user is rewritten as the session starts, and every write re-runs\n\t# a binding even when nothing changed. The same user keeps the result (3 queries)\n\tuserName \u003d value[\u0027userName\u0027]\n\tcurrent \u003d self.custom.security\n\ttry:\n\t\tif current is not None and current[\u0027userName\u0027] \u003d\u003d userName and current[\u0027userId\u0027] is not None:\n\t\t\treturn current\n\texcept:\n\t\tpass\n\tsecConfig \u003d system.kanoa.utilities.convertDatasetToDict(system.kanoa.security.getConfig({}), \u0027configName\u0027, \u0027configValue\u0027)\n\tuserId \u003d system.kanoa.security.getIDPUserId({\u0027userName\u0027: userName or \u0027\u0027})\t\n\tuserCRUD \u003d system.kanoa.security.getUserAssetCRUD(userId)\n\t\n\treturn {\"userId\": userId, \"userName\": userName, \"config\": secConfig, \"userCRUD\": userCRUD}",
             "type": "script"
           }
         ],
         "type": "expr-struct"
       },
-      "persistent": true
+      "persistent": false
     },
     "params.value": {
       "paramDirection": "input",

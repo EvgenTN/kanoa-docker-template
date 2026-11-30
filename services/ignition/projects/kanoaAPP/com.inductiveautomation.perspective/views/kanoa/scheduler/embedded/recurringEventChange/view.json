@@ -179,7 +179,6 @@
                 }
               }, 
               "style": {
-                "backgroundColor": "--kcGray-0", 
                 "classes": "kanoa/button/outlined"
               }, 
               "text": "Cancel"

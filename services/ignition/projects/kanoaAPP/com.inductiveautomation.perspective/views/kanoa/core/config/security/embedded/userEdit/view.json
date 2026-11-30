@@ -1007,7 +1007,7 @@
                           "grow": 1
                         },
                         "props": {
-                          "text": "Enable a users roles for specific assets. If no asset is selected for a role, that role is not enabled. Role applies to selected asset and child assets.",
+                          "text": "Pick the assets each role applies to (with their children). A role with no assets is off.",
                           "textStyle": {
                             "overflowWrap": "break-word",
                             "whiteSpace": "pre-wrap"

@@ -1013,7 +1013,7 @@
               }
             },
             "props": {
-              "text": "Auto-Generate"
+              "text": "Auto generate"
             },
             "type": "ia.input.button"
           },
@@ -1073,6 +1073,21 @@
                 "onChange": {
                   "enabled": null,
                   "script": "\t\n\tself.view.custom.serialInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.serial.getSerialNumbers({\u0027serialId\u0027: currentValue.value or -1}), 0)\n\t\n\tif currentValue.value: \n\t\tsi \u003d self.view.custom.serialInfo\n\t\tlotName \u003d \"%s%s%s\"%(si[\u0027prefix\u0027] or \u0027\u0027, str(si[\u0027serialValue\u0027] + 1).zfill(si[\u0027zfill\u0027] or 0), si[\u0027suffix\u0027] or \u0027\u0027)\n\t\n\t\tself.view.custom.lotEventInfo.lotName \u003d lotName or \u0027\u0027\n\t\tself.view.custom.lotEventInfo.lotId \u003d None\n\t\n\treturn"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select serialization...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -1332,7 +1347,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\n\treturn [{\u0027label\u0027: row[\u0027itemUnitName\u0027], \u0027value\u0027: row[\u0027itemUnitId\u0027]} for row in system.dataset.toPyDataSet(value)]",
+                      "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\treturn [{\u0027label\u0027: trUnit(row[\u0027itemUnitName\u0027]), \u0027value\u0027: row[\u0027itemUnitId\u0027]} for row in system.dataset.toPyDataSet(value)]",
                       "type": "script"
                     }
                   ],
@@ -1351,6 +1366,21 @@
                 "onChange": {
                   "enabled": null,
                   "script": "\t\n\tif origin !\u003d \u0027Browser\u0027: return\n\tfor itemUnit in system.dataset.toPyDataSet(self.view.custom.itemUnits):\n\t\tif self.props.value \u003d\u003d itemUnit[\u0027itemUnitId\u0027]:\n\t\t\tself.view.custom.lotEventInfo[\u0027itemUnitName\u0027] \u003d itemUnit[\u0027itemUnitName\u0027]\n\t\t\tbreak\n\t\n\treturn"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -1398,7 +1428,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\treturn value or \u0027\u0027",
+                      "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn trUnit(value)",
                       "type": "script"
                     }
                   ],
@@ -1596,6 +1626,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -1669,6 +1714,21 @@
                         "path": "view.custom.lotEventInfo.lotStateReasonId"
                       },
                       "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }
@@ -1792,6 +1852,21 @@
                 "onChange": {
                   "enabled": null,
                   "script": "\n\tif currentValue.value is None: self.props.value \u003d system.date.now()\n\t\n\treturn"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },

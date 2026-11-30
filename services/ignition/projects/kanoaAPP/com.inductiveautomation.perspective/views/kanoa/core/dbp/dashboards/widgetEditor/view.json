@@ -1169,6 +1169,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -1900,6 +1915,7 @@
             "size": 12
           },
           "style": {
+            "classes": "kanoa/split",
             "padding": "5px"
           }
         },
@@ -1924,7 +1940,7 @@
         {
           "name": "saveWidget",
           "params": [],
-          "script": "\t\t\n\tuserId \u003d system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\twidgetInfo \u003d self.view.custom.widgetInfo\n\twidgetId \u003d widgetInfo[\u0027widgetId\u0027]\n\t\n\tif widgetId: \t# Save the widget\n\t\tsuccess, msg \u003d system.kanoa.dashboard.updateWidget(widgetInfo, userId)\n\t\tself.view.refreshBinding(\"custom.widgetInfo\")\n\telse:\n\t\tif system.kanoa.utilities.getFieldValue(\u0027widgetId\u0027, system.kanoa.dashboard.getWidgets({\u0027widgetName\u0027: widgetInfo[\u0027widgetName\u0027], \u0027widgetCategoryName\u0027: widgetInfo[\u0027widgetCategoryName\u0027]})) is not None:\n\t\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027A widget with this name already exists in this category. Please choose another name or category for this widget.\u0027})\n\t\t\treturn\n\t\t\t\n\t\twidgetId, msg \u003d system.kanoa.dashboard.addWidget(widgetInfo, userId)\n\t\tself.view.params.value.widgetId \u003d widgetId\n\n\tif msg:\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tself.view.refreshBinding(\"custom.widgets\")\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Widget parameter has been saved\u0027})\n\t\n\tsystem.perspective.sendMessage(\u0027widgetsUpdated\u0027, {})\t#Inform the dashboard editor that a widget has been added or updated\n\t\n\treturn widgetId, msg"
+          "script": "\t\t\n\tuserId \u003d system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\twidgetInfo \u003d self.view.custom.widgetInfo\n\twidgetId \u003d widgetInfo[\u0027widgetId\u0027]\n\t\n\tif widgetId: \t# Save the widget\n\t\tsuccess, msg \u003d system.kanoa.dashboard.updateWidget(widgetInfo, userId)\n\t\tself.view.refreshBinding(\"custom.widgetInfo\")\n\telse:\n\t\tif system.kanoa.utilities.getFieldValue(\u0027widgetId\u0027, system.kanoa.dashboard.getWidgets({\u0027widgetName\u0027: widgetInfo[\u0027widgetName\u0027], \u0027widgetCategoryName\u0027: widgetInfo[\u0027widgetCategoryName\u0027]})) is not None:\n\t\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027A widget with this name is already in this category. Choose another name or category.\u0027})\n\t\t\treturn\n\t\t\t\n\t\twidgetId, msg \u003d system.kanoa.dashboard.addWidget(widgetInfo, userId)\n\t\tself.view.params.value.widgetId \u003d widgetId\n\n\tif msg:\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tself.view.refreshBinding(\"custom.widgets\")\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Widget parameter has been saved\u0027})\n\t\n\tsystem.perspective.sendMessage(\u0027widgetsUpdated\u0027, {})\t#Inform the dashboard editor that a widget has been added or updated\n\t\n\treturn widgetId, msg"
         },
         {
           "name": "validateViewParams",

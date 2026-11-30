@@ -308,7 +308,7 @@
                   {
                     "type": "ia.display.label", 
                     "props": {
-                      "text": "Red"
+                      "text": "R"
                     }, 
                     "meta": {
                       "domId": "label", 
@@ -415,7 +415,7 @@
                   {
                     "type": "ia.display.label", 
                     "props": {
-                      "text": "Green"
+                      "text": "G"
                     }, 
                     "meta": {
                       "domId": "label-1", 
@@ -522,7 +522,7 @@
                   {
                     "type": "ia.display.label", 
                     "props": {
-                      "text": "Blue"
+                      "text": "B"
                     }, 
                     "meta": {
                       "domId": "label-2", 

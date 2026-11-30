@@ -407,6 +407,22 @@
               "basis": "75px",
               "shrink": 0
             },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Mode\u0027, value) or \u0027Mode\u0027) + \u0027:\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
             "props": {
               "text": "Mode:",
               "textStyle": {
@@ -541,12 +557,12 @@
                       "props.options.plotOptions.radialBar.dataLabels.value.color": {
                         "binding": {
                           "config": {
-                            "path": "this.props.series[0]"
+                            "path": "view.custom.oeeColors"
                           },
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\tif value \u003c 50:\n\t    return \u0027var(--kcBad)\u0027\n\telif value \u003c 75:\n\t    return \u0027var(--kcOK)\u0027\n\telse:\n\t    return \u0027var(--kcPrimary)\u0027",
+                              "code": "\t#The OEE\u0027s colour against the asset\u0027s thresholds, as the A, P and Q beside it (868mxutxx); grey with no target\n\treturn \u0027var(%s)\u0027 % ((value or {}).get(\u0027oee\u0027) or \u0027--kcGrey-10\u0027)",
                               "type": "script"
                             }
                           ],
@@ -572,6 +588,15 @@
                         "binding": {
                           "config": {
                             "path": "view.custom.asset.oee"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.options.colors[0]": {
+                        "binding": {
+                          "config": {
+                            "path": "this.props.options.plotOptions.radialBar.dataLabels.value.color"
                           },
                           "overlayOptOut": true,
                           "type": "property"
@@ -606,7 +631,7 @@
                           "width": 380
                         },
                         "colors": [
-                          "function({ value, seriesIndex, w }) { \n     if (value \u003c 50) return \u0027var(--kcBad)\u0027    // Red\n     else if (value \u003c 75) return \u0027var(--kcOK)\u0027; // Yellow\n     else return \u0027var(--kcPrimary)\u0027;                // Green\n  }"
+                          "var(--kcGrey-10)"
                         ],
                         "labels": [
                           "OEE"
@@ -1070,6 +1095,22 @@
                       "basis": "50px",
                       "shrink": 0
                     },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Mode\u0027, value) or \u0027Mode\u0027) + \u0027:\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
                     "props": {
                       "text": "Mode:",
                       "textStyle": {
@@ -1259,6 +1300,22 @@
                     "position": {
                       "basis": "50px",
                       "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027State\u0027, value) or \u0027State\u0027) + \u0027:\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
                     },
                     "props": {
                       "text": "State:",
@@ -1665,6 +1722,22 @@
                     "position": {
                       "shrink": 0
                     },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Production Order\u0027, value) or \u0027Production Order\u0027) + \u0027:\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
                     "props": {
                       "text": "Production Order:",
                       "textStyle": {
@@ -1821,6 +1894,22 @@
                     "position": {
                       "shrink": 0
                     },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Product\u0027, value) or \u0027Product\u0027) + \u0027:\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
                     "props": {
                       "text": "Product:",
                       "textStyle": {
@@ -1902,7 +1991,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n#\treturn \u0027Production: {:} of {:}\u0027.format(value[\u0027count\u0027], value[\u0027order\u0027])\n\treturn \u0027Produced: {:d} {}\u0027.format(int((value[\u0027outfeedCount\u0027] or 0.0)), value[\u0027outfeedUnits\u0027] or \u0027\u0027)",
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n#\treturn \u0027Production: {:} of {:}\u0027.format(value[\u0027count\u0027], value[\u0027order\u0027])\n\treturn \u0027Produced: {:d} {}\u0027.format(int((value[\u0027outfeedCount\u0027] or 0.0)), trUnit(value[\u0027outfeedUnits\u0027]))",
                               "type": "script"
                             }
                           ],
@@ -1953,7 +2042,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n\tremainingQty \u003d 0\n\tself.meta.tooltip.text \u003d \u0027\u0027\n\n\tif value[\u0027assetInfo\u0027][\u0027woActualQty\u0027]:\n\t\tif (value[\u0027assetInfo\u0027][\u0027reqdQty\u0027] or 0.0) \u003d\u003d 0.0: return 0\n\t\tremainingQty \u003d int(value[\u0027assetInfo\u0027][\u0027reqdQty\u0027]-value[\u0027assetInfo\u0027][\u0027woActualQty\u0027])\n\t\n\telif value[\u0027scheduleInfo\u0027][\u0027scheduleBlockId\u0027]:\t#Check if there is an actualQty\n\t\tscheduledQty \u003d value[\u0027scheduleInfo\u0027][\u0027scheduledQty\u0027] or 0.0\n\t\tif scheduledQty \u003d\u003d 0.0: return 0\n\t\tremainingQty \u003d int(scheduledQty-value[\u0027assetInfo\u0027][\u0027outfeedCount\u0027])\n\n\tif remainingQty \u003c 0: return 0\n\t\n\tself.meta.tooltip.text \u003d \u0027%s %s remaining\u0027%(remainingQty, value[\u0027assetInfo\u0027][\u0027outfeedUnits\u0027])\n\treturn int(remainingQty)",
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\tremainingQty \u003d 0\n\tself.meta.tooltip.text \u003d \u0027\u0027\n\n\tif value[\u0027assetInfo\u0027][\u0027woActualQty\u0027]:\n\t\tif (value[\u0027assetInfo\u0027][\u0027reqdQty\u0027] or 0.0) \u003d\u003d 0.0: return 0\n\t\tremainingQty \u003d int(value[\u0027assetInfo\u0027][\u0027reqdQty\u0027]-value[\u0027assetInfo\u0027][\u0027woActualQty\u0027])\n\t\n\telif value[\u0027scheduleInfo\u0027][\u0027scheduleBlockId\u0027]:\t#Check if there is an actualQty\n\t\tscheduledQty \u003d value[\u0027scheduleInfo\u0027][\u0027scheduledQty\u0027] or 0.0\n\t\tif scheduledQty \u003d\u003d 0.0: return 0\n\t\tremainingQty \u003d int(scheduledQty-value[\u0027assetInfo\u0027][\u0027outfeedCount\u0027])\n\n\tif remainingQty \u003c 0: return 0\n\t\n\tself.meta.tooltip.text \u003d \u0027%s %s remaining\u0027%(remainingQty, trUnit(value[\u0027assetInfo\u0027][\u0027outfeedUnits\u0027]))\n\treturn int(remainingQty)",
                               "type": "script"
                             }
                           ],
@@ -2011,7 +2100,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n\ttgtRate \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, value.infeedUnits or \u0027\u0027, value.period)\n\tinfeedUnits \u003d value.infeedUnits or \u0027\u0027\n\tperiod \u003d value.period or \u0027min\u0027\n\tactualRate \u003d \u0027%s %s per %s\u0027%(round((value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60),1), infeedUnits, period)\n\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRate, actualRate)",
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\ttgtRate \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, trUnit(value.infeedUnits), value.period)\n\tinfeedUnits \u003d trUnit(value.infeedUnits)\n\tperiod \u003d value.period or \u0027min\u0027\n\tactualRate \u003d \u0027%s %s per %s\u0027%(round((value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60),1), infeedUnits, period)\n\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRate, actualRate)",
                               "type": "script"
                             }
                           ],
@@ -2061,7 +2150,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n\ttgtRate \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, value.infeedUnits or \u0027\u0027, value.period)\n\tinfeedUnits \u003d value.infeedUnits or \u0027\u0027\n\tperiod \u003d value.period or \u0027min\u0027\n\tactualRate \u003d \u0027%s %s per %s\u0027%(round((value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60),1), infeedUnits, period)\n\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRate, actualRate)",
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\ttgtRate \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, trUnit(value.infeedUnits), value.period)\n\tinfeedUnits \u003d trUnit(value.infeedUnits)\n\tperiod \u003d value.period or \u0027min\u0027\n\tactualRate \u003d \u0027%s %s per %s\u0027%(round((value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60),1), infeedUnits, period)\n\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRate, actualRate)",
                               "type": "script"
                             }
                           ],
@@ -2114,7 +2203,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\ttgtRate \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, value.infeedUnits or \u0027\u0027, value.period)\n\tinfeedUnits \u003d value.infeedUnits or \u0027\u0027\n\tperiod \u003d value.period or \u0027min\u0027\n\tactualRate \u003d \u0027%s %s per %s\u0027%(round((value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60),1), infeedUnits, period)\n\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRate, actualRate)",
+                          "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\ttgtRate \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, trUnit(value.infeedUnits), value.period)\n\tinfeedUnits \u003d trUnit(value.infeedUnits)\n\tperiod \u003d value.period or \u0027min\u0027\n\tactualRate \u003d \u0027%s %s per %s\u0027%(round((value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60),1), infeedUnits, period)\n\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRate, actualRate)",
                           "type": "script"
                         }
                       ],
@@ -2170,7 +2259,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n\tremainingQty \u003d None\n\n\tif (value[\u0027assetInfo\u0027][\u0027reqdQty\u0027] or 0.0) \u003e 0: \n\t\treqdQty \u003d value[\u0027assetInfo\u0027][\u0027reqdQty\u0027]\n\telif value[\u0027scheduleInfo\u0027][\u0027scheduleBlockId\u0027]:\t#Check if there is an actualQty\n\t\treqdQty \u003d value[\u0027scheduleInfo\u0027][\u0027scheduledQty\u0027] or 0.0\n\telse:\n\t\treqdQty \u003d 0.0\n\n\tunits \u003d value[\u0027assetInfo\u0027][\u0027outfeedUnits\u0027] or \u0027\u0027\n\n\treturn \u0027Scheduled: {:,} {} | Produced: {:,} {}\u0027.format(int(reqdQty), units, int((value[\u0027assetInfo\u0027][\u0027outfeedCount\u0027] or 0.0)), units)",
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\tremainingQty \u003d None\n\n\tif (value[\u0027assetInfo\u0027][\u0027reqdQty\u0027] or 0.0) \u003e 0: \n\t\treqdQty \u003d value[\u0027assetInfo\u0027][\u0027reqdQty\u0027]\n\telif value[\u0027scheduleInfo\u0027][\u0027scheduleBlockId\u0027]:\t#Check if there is an actualQty\n\t\treqdQty \u003d value[\u0027scheduleInfo\u0027][\u0027scheduledQty\u0027] or 0.0\n\telse:\n\t\treqdQty \u003d 0.0\n\n\tunits \u003d trUnit(value[\u0027assetInfo\u0027][\u0027outfeedUnits\u0027])\n\n\treturn \u0027Scheduled: {:,} {} | Produced: {:,} {}\u0027.format(int(reqdQty), units, int((value[\u0027assetInfo\u0027][\u0027outfeedCount\u0027] or 0.0)), units)",
                               "type": "script"
                             }
                           ],
@@ -2270,7 +2359,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n\tcolor \u003d \u0027--kcOnSurfaceVariant\u0027\n\t\n\ttgtRate \u003d value.standardRate or 0.0\n\ttgtRateLabel \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, value.infeedUnits or \u0027\u0027, value.period)\n\tinfeedUnits \u003d value.infeedUnits or \u0027\u0027\n\tperiod \u003d value.period or \u0027min\u0027\n\t\n\tactualRate \u003d (value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60)\n\tactualRateLabel \u003d \u0027%s %s per %s\u0027%(round((actualRate),1), infeedUnits, period)\n\t\n\tself.props.textStyle.color \u003d \u0027--kcOnSurfaceVariant\u0027 if actualRate \u003e\u003d (tgtRate * 0.1) else \u0027--kcError\u0027\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRateLabel, actualRateLabel)",
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\tcolor \u003d \u0027--kcOnSurfaceVariant\u0027\n\t\n\ttgtRate \u003d value.standardRate or 0.0\n\ttgtRateLabel \u003d \u0027Not set\u0027 if value.standardRate is None or value.period is None else \u0027%s %s per %s\u0027%(value.standardRate, trUnit(value.infeedUnits), value.period)\n\tinfeedUnits \u003d trUnit(value.infeedUnits)\n\tperiod \u003d value.period or \u0027min\u0027\n\t\n\tactualRate \u003d (value.infeedRateSecs or 0.0) * (3600 if value.period \u003d\u003d \u0027Hour\u0027 else 60)\n\tactualRateLabel \u003d \u0027%s %s per %s\u0027%(round((actualRate),1), infeedUnits, period)\n\t\n\tself.props.textStyle.color \u003d \u0027--kcOnSurfaceVariant\u0027 if actualRate \u003e\u003d (tgtRate * 0.1) else \u0027--kcError\u0027\n\treturn system.util.translate(\"Target Rate\", self.session.props.locale) + \": %s | Actual Rate: %s\" %(tgtRateLabel, actualRateLabel)",
                               "type": "script"
                             }
                           ],

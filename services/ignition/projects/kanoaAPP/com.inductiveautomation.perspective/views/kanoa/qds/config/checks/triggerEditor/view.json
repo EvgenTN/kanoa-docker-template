@@ -157,6 +157,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Trigger...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -306,6 +321,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Counter name\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -444,6 +474,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Modifier...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -524,6 +569,21 @@
                     "path": "view.custom.info.shiftNameId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Shifts...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -680,6 +740,21 @@
                     "path": "view.custom.info.stateIds"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select States...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -853,6 +928,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027From Any Mode\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -920,6 +1010,21 @@
                     "path": "view.custom.info.modeId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Mode...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -1386,7 +1491,7 @@
                 "paddingLeft": "5px",
                 "whiteSpace": "normal"
               },
-              "text": "Shift and Mode are conditions: an occurrence is only scheduled while the asset is in that shift and mode. If it isn\u0027t by the time the check is due, that occurrence is skipped."
+              "text": "Only scheduled while the asset is in this shift and mode. If it isn\u0027t when due, that occurrence is skipped."
             },
             "type": "ia.display.label"
           },
@@ -1406,7 +1511,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t#convertRecurringRuleToText needs an Ops license; fall back to the raw rule without one\n\tif not value:\n\t\treturn \u0027\u0027\n\ttext \u003d system.kanoa.schedule.convertRecurringRuleToText(value)\n\treturn text if text and \u0027License Expired\u0027 not in text else value",
+                      "code": "\t#convertRecurringRuleToText needs an Ops license; fall back to the raw rule without one\n\tif not value:\n\t\treturn \u0027\u0027\n\ttext \u003d system.kanoa.schedule.convertRecurringRuleToText(value, self.session.props.locale)\n\treturn text if text and \u0027License Expired\u0027 not in text else value",
                       "type": "script"
                     }
                   ],
@@ -1665,7 +1770,7 @@
         {
           "name": "saveData",
           "params": [],
-          "script": "\t\n\tuserId \u003d system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\ttriggerInfo \u003d dict(self.view.custom.info)\n\tchkShtTriggerId \u003d self.view.custom.info.chkShtTriggerId\n\t\n\tif chkShtTriggerId is None: \n\t\tchkShtTriggerId \u003d system.kanoa.quality.config.addChkShtTrigger(triggerInfo, userId)\n\t\tself.view.params.values.chkShtTriggerId \u003d chkShtTriggerId\n\t\tretVal \u003d 1 if (chkShtTriggerId or None) is not None else 0\n\t\ttriggerTypeName \u003d system.kanoa.utilities.getFieldValue(\u0027triggerTypeName\u0027, system.kanoa.quality.config.getChkShtTriggers({\u0027chkShtTriggerId\u0027: chkShtTriggerId}))\n\t\tchange \u003d \"Trigger %s added\"%triggerTypeName\n\telse: \n\t\tretVal \u003d system.kanoa.quality.config.updateChkShtTrigger(triggerInfo, userId)\n\t\tchange \u003d \"Trigger %s modified\"%triggerInfo[\u0027triggerTypeName\u0027]\n\t\tself.view.refreshBinding(\"custom.info\")\n\t\n\tif self.view.custom.triggerTypeName \u003d\u003d \u0027Recurring\u0027 and triggerInfo.get(\u0027rruleStr\u0027):\n\t\truleText \u003d system.kanoa.schedule.convertRecurringRuleToText(triggerInfo[\u0027rruleStr\u0027])\n\t\tchange +\u003d \": %s\" % (ruleText if ruleText and \u0027License Expired\u0027 not in ruleText else triggerInfo[\u0027rruleStr\u0027])\n\n\tif system.kanoa.utilities.getFieldValue(\u0027chkShtVersionStateName\u0027, system.kanoa.quality.sheet.getSheets({\u0027chkShtId\u0027: self.view.custom.info.chkShtId})) !\u003d \u0027Draft\u0027: \n\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: self.view.custom.info.chkShtId, \u0027change\u0027: change}, userId)\n\t\t\n\tsystem.perspective.sendMessage(\u0027changeLogUpdated\u0027, {})\n\t\n\treturn retVal"
+          "script": "\t\n\tuserId \u003d system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\ttriggerInfo \u003d dict(self.view.custom.info)\n\tchkShtTriggerId \u003d self.view.custom.info.chkShtTriggerId\n\t\n\tif chkShtTriggerId is None: \n\t\tchkShtTriggerId \u003d system.kanoa.quality.config.addChkShtTrigger(triggerInfo, userId)\n\t\tself.view.params.values.chkShtTriggerId \u003d chkShtTriggerId\n\t\tretVal \u003d 1 if (chkShtTriggerId or None) is not None else 0\n\t\ttriggerTypeName \u003d system.kanoa.utilities.getFieldValue(\u0027triggerTypeName\u0027, system.kanoa.quality.config.getChkShtTriggers({\u0027chkShtTriggerId\u0027: chkShtTriggerId}))\n\t\tchange \u003d \"Trigger %s added\"%triggerTypeName\n\telse: \n\t\tretVal \u003d system.kanoa.quality.config.updateChkShtTrigger(triggerInfo, userId)\n\t\tchange \u003d \"Trigger %s modified\"%triggerInfo[\u0027triggerTypeName\u0027]\n\t\tself.view.refreshBinding(\"custom.info\")\n\t\n\tif self.view.custom.triggerTypeName \u003d\u003d \u0027Recurring\u0027 and triggerInfo.get(\u0027rruleStr\u0027):\n\t\truleText \u003d system.kanoa.schedule.convertRecurringRuleToText(triggerInfo[\u0027rruleStr\u0027], self.session.props.locale)\n\t\tchange +\u003d \": %s\" % (ruleText if ruleText and \u0027License Expired\u0027 not in ruleText else triggerInfo[\u0027rruleStr\u0027])\n\n\tif system.kanoa.utilities.getFieldValue(\u0027chkShtVersionStateName\u0027, system.kanoa.quality.sheet.getSheets({\u0027chkShtId\u0027: self.view.custom.info.chkShtId})) !\u003d \u0027Draft\u0027: \n\t\tsystem.kanoa.quality.sheet.addChangeLog({\u0027chkShtId\u0027: self.view.custom.info.chkShtId, \u0027change\u0027: change}, userId)\n\t\t\n\tsystem.perspective.sendMessage(\u0027changeLogUpdated\u0027, {})\n\t\n\treturn retVal"
         }
       ],
       "extensionFunctions": null,

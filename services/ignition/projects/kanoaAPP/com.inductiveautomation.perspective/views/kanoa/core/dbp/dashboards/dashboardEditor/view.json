@@ -705,6 +705,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -1842,6 +1857,20 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Icon\u0027, value) or \u0027Icon\u0027) + \u0027:\u0027",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -2135,6 +2164,21 @@
                             "path": "view.custom.dashboardInfo.dashboard.roles"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select roles...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }

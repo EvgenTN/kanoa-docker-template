@@ -11,12 +11,12 @@
   "attributes": {
     "lastModification": {
       "actor": "unknown",
-      "timestamp": "2026-11-17T17:15:09Z"
+      "timestamp": "2026-11-30T19:31:13Z"
     },
     "ignorePunctuation": false,
-    "caseInsensitive": false,
-    "lastModificationSignature": "7a86851c72ec6b8b3177b2086c252203ad6b1aa901f0f6e03a86f2f310ce76e9",
-    "ignoreWhitespace": false,
+    "caseInsensitive": true,
+    "lastModificationSignature": "27619d32008974006358f39e7516298b89dc96888f337c0c69f36ae284135bd2",
+    "ignoreWhitespace": true,
     "ignoreTags": false
   }
 }

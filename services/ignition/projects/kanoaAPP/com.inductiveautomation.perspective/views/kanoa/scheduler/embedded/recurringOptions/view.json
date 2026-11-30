@@ -163,7 +163,7 @@
   },
   "props": {
     "defaultSize": {
-      "height": 151,
+      "height": 191,
       "width": 571
     }
   },
@@ -234,7 +234,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tvalue \u003d int(value)\n\treturn [\n\t\t{\u0027label\u0027: \u0027Day\u0027 if value \u003d\u003d 1 else \u0027Days\u0027, \u0027value\u0027: \u0027DAILY\u0027},\n\t\t{\u0027label\u0027: \u0027Week\u0027 if value \u003d\u003d 1 else \u0027Weeks\u0027, \u0027value\u0027: \u0027WEEKLY\u0027},\n\t\t{\u0027label\u0027: \u0027Month\u0027 if value \u003d\u003d 1 else \u0027Months\u0027, \u0027value\u0027: \u0027MONTHLY\u0027},\n\t\t{\u0027label\u0027: \u0027Year\u0027 if value \u003d\u003d 1 else \u0027Years\u0027, \u0027value\u0027: \u0027YEARLY\u0027}\n\t]",
+                      "code": "\tvalue \u003d int(value)\n\tlocale \u003d self.session.props.locale\n\treturn [\n\t\t{\u0027label\u0027: system.util.translate(\u0027Day\u0027 if value \u003d\u003d 1 else \u0027Days\u0027, locale), \u0027value\u0027: \u0027DAILY\u0027},\n\t\t{\u0027label\u0027: system.util.translate(\u0027Week\u0027 if value \u003d\u003d 1 else \u0027Weeks\u0027, locale), \u0027value\u0027: \u0027WEEKLY\u0027},\n\t\t{\u0027label\u0027: system.util.translate(\u0027Month\u0027 if value \u003d\u003d 1 else \u0027Months\u0027, locale), \u0027value\u0027: \u0027MONTHLY\u0027},\n\t\t{\u0027label\u0027: system.util.translate(\u0027Year\u0027 if value \u003d\u003d 1 else \u0027Years\u0027, locale), \u0027value\u0027: \u0027YEARLY\u0027}\n\t]",
                       "type": "script"
                     }
                   ],
@@ -251,6 +251,21 @@
                   "type": "property"
                 },
                 "persistent": true
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -264,6 +279,113 @@
               "value": "WEEKLY"
             },
             "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "domId": "ddMonthly",
+              "name": "ddMonthly"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.values.FREQ"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\treturn value \u003d\u003d \u0027MONTHLY\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.values.startDate"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\n\tstartDate \u003d value or None\n\tif startDate is None: return []\n\t\n\tdayOfMonth \u003d system.date.getDayOfMonth(startDate)\n\t\n\tweekdayNames \u003d [\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"]\n\tdayOfWeek \u003d system.date.getDayOfWeek(startDate)\n\tweekdayName \u003d weekdayNames[dayOfWeek-1]\n\tlastDayOfMonth \u003d system.date.getDayOfMonth(system.date.addDays(system.date.addMonths(startDate, 1), -dayOfMonth - 1))\n\t\n\tweeksOfMonth \u003d [\u00271st\u0027, \u00272nd\u0027, \u00273rd\u0027, \u00274th\u0027, \u00275th\u0027]\n\tweekOfMonth \u003d dayOfMonth // 7\n\t\n\toptions \u003d []\n\toptions.append({\u0027label\u0027: \u0027Monthly on day %d\u0027 % dayOfMonth, \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth day of month\u0027, \u0027dayOfMonth\u0027: dayOfMonth})})\n\toptions.append({\u0027label\u0027: \u0027Monthly on the %s %s\u0027 % (weeksOfMonth[weekOfMonth], weekdayName), \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth weekday of month\u0027, \u0027weekOfMonth\u0027: weekOfMonth + 1, \u0027dayOfWeek\u0027: dayOfWeek})})\n\n\treturn options\n\n#\tisLastWeekOfMonth \u003d dayOfMonth \u003e lastDayOfMonth - 6\n#\tif weekOfMonth \u003c 4: \n#\t\toptions.append({\n#\t\t\t\u0027label\u0027: \u0027Monthly on the %s %s\u0027 % (weeksOfMonth[weekOfMonth], weekdayName), \n#\t\t\t\u0027value\u0027: {\u0027choice\u0027: \u0027nth weekday of month\u0027, \u0027weekOfMonth\u0027: weekOfMonth + 1, \u0027dayOfWeek\u0027: dayOfWeek}\n#\t\t})\n#\tif isLastWeekOfMonth: \n#\t\toptions.append({\n#\t\t\t\u0027label\u0027: \u0027Monthly on the last %s\u0027 % weekdayName, \n#\t\t\t\u0027value\u0027: {\u0027choice\u0027: \u0027last weekday of month\u0027, \u0027dayOfWeek\u0027: dayOfWeek}\n#\t\t})",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "path": "view.custom.values.monthly"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "dropdownOptionStyle": {
+                "classes": "kanoa/font/default"
+              },
+              "showClearIcon": true,
+              "style": {
+                "classes": "kanoa/font/default",
+                "minWidth": "250px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "domId": "flxFrequency",
+          "name": "flxFrequency"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "classes": "kanoa/font/default",
+            "gap": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "flxIndent"
+            },
+            "position": {
+              "shrink": 0,
+              "basis": "80px"
+            },
+            "type": "ia.container.flex"
           },
           {
             "children": [
@@ -332,13 +454,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "S",
+                  "text": "Sun",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -414,13 +539,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "M",
+                  "text": "Mon",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -496,13 +624,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "T",
+                  "text": "Tue",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -578,13 +709,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "W",
+                  "text": "Wed",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -660,13 +794,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "T",
+                  "text": "Thu",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -742,13 +879,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "F",
+                  "text": "Fri",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -824,13 +964,16 @@
                   },
                   "style": {
                     "borderRadius": 15,
+                    "boxSizing": "border-box",
                     "cursor": "pointer",
                     "fontWeight": "bold",
                     "height": 30,
-                    "padding": 15,
-                    "width": 30
+                    "justifyContent": "center",
+                    "minWidth": 30,
+                    "paddingLeft": 10,
+                    "paddingRight": 10
                   },
-                  "text": "S",
+                  "text": "Sat",
                   "textPosition": "left",
                   "uncheckedIcon": {
                     "path": "",
@@ -849,107 +992,42 @@
             "position": {
               "shrink": 0
             },
-            "propConfig": {
-              "position.display": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.values.FREQ"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\treturn value \u003d\u003d \u0027WEEKLY\u0027",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              }
-            },
             "props": {
-              "justify": "center",
+              "justify": "flex-start",
               "style": {
                 "gap": "5px"
-              }
+              },
+              "wrap": "wrap"
             },
             "type": "ia.container.flex"
-          },
-          {
-            "meta": {
-              "domId": "ddMonthly",
-              "name": "ddMonthly"
-            },
-            "position": {
-              "shrink": 0
-            },
-            "propConfig": {
-              "position.display": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.values.FREQ"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\treturn value \u003d\u003d \u0027MONTHLY\u0027",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              },
-              "props.options": {
-                "binding": {
-                  "config": {
-                    "path": "view.params.values.startDate"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\n\tstartDate \u003d value or None\n\tif startDate is None: return []\n\t\n\tdayOfMonth \u003d system.date.getDayOfMonth(startDate)\n\t\n\tweekdayNames \u003d [\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"]\n\tdayOfWeek \u003d system.date.getDayOfWeek(startDate)\n\tweekdayName \u003d weekdayNames[dayOfWeek-1]\n\tlastDayOfMonth \u003d system.date.getDayOfMonth(system.date.addDays(system.date.addMonths(startDate, 1), -dayOfMonth - 1))\n\t\n\tweeksOfMonth \u003d [\u00271st\u0027, \u00272nd\u0027, \u00273rd\u0027, \u00274th\u0027, \u00275th\u0027]\n\tweekOfMonth \u003d dayOfMonth // 7\n\t\n\toptions \u003d []\n\toptions.append({\u0027label\u0027: \u0027Monthly on day %d\u0027 % dayOfMonth, \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth day of month\u0027, \u0027dayOfMonth\u0027: dayOfMonth})})\n\toptions.append({\u0027label\u0027: \u0027Monthly on the %s %s\u0027 % (weeksOfMonth[weekOfMonth], weekdayName), \u0027value\u0027: system.util.jsonEncode({\u0027choice\u0027: \u0027nth weekday of month\u0027, \u0027weekOfMonth\u0027: weekOfMonth + 1, \u0027dayOfWeek\u0027: dayOfWeek})})\n\n\treturn options\n\n#\tisLastWeekOfMonth \u003d dayOfMonth \u003e lastDayOfMonth - 6\n#\tif weekOfMonth \u003c 4: \n#\t\toptions.append({\n#\t\t\t\u0027label\u0027: \u0027Monthly on the %s %s\u0027 % (weeksOfMonth[weekOfMonth], weekdayName), \n#\t\t\t\u0027value\u0027: {\u0027choice\u0027: \u0027nth weekday of month\u0027, \u0027weekOfMonth\u0027: weekOfMonth + 1, \u0027dayOfWeek\u0027: dayOfWeek}\n#\t\t})\n#\tif isLastWeekOfMonth: \n#\t\toptions.append({\n#\t\t\t\u0027label\u0027: \u0027Monthly on the last %s\u0027 % weekdayName, \n#\t\t\t\u0027value\u0027: {\u0027choice\u0027: \u0027last weekday of month\u0027, \u0027dayOfWeek\u0027: dayOfWeek}\n#\t\t})",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "path": "view.custom.values.monthly"
-                  },
-                  "overlayOptOut": true,
-                  "type": "property"
-                }
-              }
-            },
-            "props": {
-              "dropdownOptionStyle": {
-                "classes": "kanoa/font/default"
-              },
-              "showClearIcon": true,
-              "style": {
-                "classes": "kanoa/font/default",
-                "minWidth": "250px"
-              }
-            },
-            "type": "ia.input.dropdown"
           }
         ],
         "meta": {
-          "domId": "flxFrequency",
-          "name": "flxFrequency"
+          "name": "flxDays"
         },
         "position": {
-          "basis": "30px",
           "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.values.FREQ"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn value \u003d\u003d \u0027WEEKLY\u0027",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
         },
         "props": {
           "style": {
-            "classes": "kanoa/font/default",
-            "gap": 5,
-            "overflow": "hidden"
+            "gap": 5
           }
         },
         "type": "ia.container.flex"
@@ -1042,6 +1120,21 @@
                     "path": "view.custom.ends.cutoffDate"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -1137,7 +1230,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\tlabels \u003d {\u0027DAILY\u0027: \u0027days\u0027, \u0027WEEKLY\u0027: \u0027weeks\u0027, \u0027MONTHLY\u0027: \u0027months\u0027, \u0027YEARLY\u0027: \u0027years\u0027}\n\treturn labels[value]",
+                      "code": "\tlabels \u003d {\u0027DAILY\u0027: \u0027days\u0027, \u0027WEEKLY\u0027: \u0027weeks\u0027, \u0027MONTHLY\u0027: \u0027months\u0027, \u0027YEARLY\u0027: \u0027years\u0027}\n\treturn system.util.translate(labels[value], self.session.props.locale)",
                       "type": "script"
                     }
                   ],
@@ -1309,7 +1402,8 @@
           "alignItems": "flex-end",
           "justify": "center",
           "style": {
-            "gap": "5px"
+            "gap": "5px",
+            "marginTop": "auto"
           }
         },
         "type": "ia.container.flex"

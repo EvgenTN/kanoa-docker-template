@@ -1768,6 +1768,21 @@
                       "overlayOptOut": true,
                       "type": "property"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Tech...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -1876,6 +1891,21 @@
                         "path": "view.custom.workOrderInfo.requestedBy"
                       },
                       "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Requestor...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }
@@ -2001,6 +2031,21 @@
                     "path": "view.custom.workOrderInfo.maintenanceSubTypeId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Work Type...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -2218,6 +2263,21 @@
                     "path": "view.custom.workOrderInfo.procedureId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -2534,6 +2594,21 @@
                       "overlayOptOut": true,
                       "type": "property"
                     }
+                  },
+                  "props.placeholder": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select due date\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -2780,6 +2855,21 @@
                         "path": "view.custom.workOrderConditions.conditionId"
                       },
                       "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Condition...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }
@@ -3061,6 +3151,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select counter...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -3338,6 +3443,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select limit...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -3475,6 +3595,21 @@
                         "path": "view.custom.workOrderConditions.lastGeneratedDate"
                       },
                       "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }

@@ -79,7 +79,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tc \u003d value\n\tif not c: return []\n\tunit \u003d {\u0027cycles\u0027: \u0027cycles\u0027, \u0027runMinutes\u0027: \u0027run minutes\u0027, \u0027calendarDays\u0027: \u0027days\u0027}.get(c[\u0027lifeUnit\u0027], \u0027\u0027)\n\tdef used(key): return c.get(key)\n\treturn [\n\t\t{\u0027count\u0027: \u0027Lifetime\u0027, \u0027cycles\u0027: c[\u0027lifetimeCycles\u0027], \u0027runMinutes\u0027: c[\u0027lifetimeRunMinutes\u0027], \u0027used\u0027: c[\u0027lifetimeUsed\u0027], \u0027limit\u0027: c[\u0027lifetimeLimit\u0027], \u0027pct\u0027: c[\u0027lifetimePct\u0027], \u0027unit\u0027: unit, \u0027since\u0027: None},\n\t\t{\u0027count\u0027: \u0027Since PM\u0027, \u0027cycles\u0027: c[\u0027cyclesSincePm\u0027], \u0027runMinutes\u0027: c[\u0027runMinutesSincePm\u0027], \u0027used\u0027: c[\u0027pmUsed\u0027], \u0027limit\u0027: c[\u0027pmInterval\u0027], \u0027pct\u0027: c[\u0027pmPct\u0027], \u0027unit\u0027: unit, \u0027since\u0027: c[\u0027lastPmDate\u0027]},\n\t\t{\u0027count\u0027: \u0027Since refurbishment\u0027, \u0027cycles\u0027: c[\u0027cyclesSinceRefurb\u0027], \u0027runMinutes\u0027: c[\u0027runMinutesSinceRefurb\u0027], \u0027used\u0027: c[\u0027refurbUsed\u0027], \u0027limit\u0027: c[\u0027refurbInterval\u0027], \u0027pct\u0027: c[\u0027refurbPct\u0027], \u0027unit\u0027: unit, \u0027since\u0027: c[\u0027lastRefurbDate\u0027]},\n\t\t{\u0027count\u0027: \u0027Refurbishments\u0027, \u0027cycles\u0027: None, \u0027runMinutes\u0027: None, \u0027used\u0027: c[\u0027refurbCount\u0027], \u0027limit\u0027: c[\u0027refurbLimit\u0027], \u0027pct\u0027: c[\u0027refurbCountPct\u0027], \u0027unit\u0027: \u0027\u0027, \u0027since\u0027: None},\n\t\t{\u0027count\u0027: \u0027Calibration\u0027, \u0027cycles\u0027: None, \u0027runMinutes\u0027: None, \u0027used\u0027: None, \u0027limit\u0027: c[\u0027calibrationIntervalDays\u0027], \u0027pct\u0027: c[\u0027calibrationPct\u0027], \u0027unit\u0027: \u0027days\u0027, \u0027since\u0027: c[\u0027lastCalibrationDate\u0027]}]",
+            "code": "\n\tc \u003d value\n\tif not c: return []\n\tlocale \u003d self.session.props.locale\n\tunit \u003d {\u0027cycles\u0027: \u0027cycles\u0027, \u0027runMinutes\u0027: \u0027run minutes\u0027, \u0027calendarDays\u0027: \u0027days\u0027}.get(c[\u0027lifeUnit\u0027], \u0027\u0027)\n\tunit \u003d system.util.translate(unit, locale) if unit else unit\n\tdef used(key): return c.get(key)\n\treturn [\n\t\t{\u0027count\u0027: \u0027Lifetime\u0027, \u0027cycles\u0027: c[\u0027lifetimeCycles\u0027], \u0027runMinutes\u0027: c[\u0027lifetimeRunMinutes\u0027], \u0027used\u0027: c[\u0027lifetimeUsed\u0027], \u0027limit\u0027: c[\u0027lifetimeLimit\u0027], \u0027pct\u0027: c[\u0027lifetimePct\u0027], \u0027unit\u0027: unit, \u0027since\u0027: None},\n\t\t{\u0027count\u0027: \u0027Since PM\u0027, \u0027cycles\u0027: c[\u0027cyclesSincePm\u0027], \u0027runMinutes\u0027: c[\u0027runMinutesSincePm\u0027], \u0027used\u0027: c[\u0027pmUsed\u0027], \u0027limit\u0027: c[\u0027pmInterval\u0027], \u0027pct\u0027: c[\u0027pmPct\u0027], \u0027unit\u0027: unit, \u0027since\u0027: c[\u0027lastPmDate\u0027]},\n\t\t{\u0027count\u0027: \u0027Since refurbishment\u0027, \u0027cycles\u0027: c[\u0027cyclesSinceRefurb\u0027], \u0027runMinutes\u0027: c[\u0027runMinutesSinceRefurb\u0027], \u0027used\u0027: c[\u0027refurbUsed\u0027], \u0027limit\u0027: c[\u0027refurbInterval\u0027], \u0027pct\u0027: c[\u0027refurbPct\u0027], \u0027unit\u0027: unit, \u0027since\u0027: c[\u0027lastRefurbDate\u0027]},\n\t\t{\u0027count\u0027: \u0027Refurbishments\u0027, \u0027cycles\u0027: None, \u0027runMinutes\u0027: None, \u0027used\u0027: c[\u0027refurbCount\u0027], \u0027limit\u0027: c[\u0027refurbLimit\u0027], \u0027pct\u0027: c[\u0027refurbCountPct\u0027], \u0027unit\u0027: \u0027\u0027, \u0027since\u0027: None},\n\t\t{\u0027count\u0027: \u0027Calibration\u0027, \u0027cycles\u0027: None, \u0027runMinutes\u0027: None, \u0027used\u0027: None, \u0027limit\u0027: c[\u0027calibrationIntervalDays\u0027], \u0027pct\u0027: c[\u0027calibrationPct\u0027], \u0027unit\u0027: system.util.translate(\u0027days\u0027, locale), \u0027since\u0027: c[\u0027lastCalibrationDate\u0027]}]",
             "type": "script"
           }
         ],
@@ -1086,6 +1086,21 @@
                   ],
                   "type": "expr"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Count\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -1237,6 +1252,21 @@
                     }
                   ],
                   "type": "expr"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Status\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },

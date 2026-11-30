@@ -4848,7 +4848,7 @@
                                 "enabled": true,
                                 "location": "bottom-right",
                                 "tail": false,
-                                "text": "Select material items that this check sheet is applicable for"
+                                "text": "Items this tolerance applies to"
                               }
                             },
                             "position": {
@@ -4999,7 +4999,7 @@
                                 "enabled": true,
                                 "location": "bottom-right",
                                 "tail": false,
-                                "text": "Select material items Sets that this check sheet is applicable for"
+                                "text": "Item sets this tolerance applies to"
                               }
                             },
                             "position": {

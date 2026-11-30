@@ -611,6 +611,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -688,6 +703,21 @@
                             "path": "view.custom.filters.itemSourceId"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -827,6 +857,21 @@
                       },
                       "type": "property"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -895,6 +940,21 @@
                         "bidirectional": true,
                         "path": "view.custom.filters.workOrderName"
                       },
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }
@@ -1206,7 +1266,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\t\n\tlots \u003d self.view.custom.table.selection.data\n\tif len(lots) \u003d\u003d 1: \tmsg \u003d \"Are you sure you want to delete lot %s? This will also remove all lot events associated with this lot\"%lots[0][\u0027lotName\u0027]\n\telse: msg \u003d \"Are you sure you want to delete these lots? This will also remove all lot events associated with these lots\"\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteLotMsg\u0027}, title\u003d\u0027Delete Lot\u0027, draggable\u003dTrue, overlayDismiss\u003dTrue, showCloseIcon\u003dTrue)\n\n#\tself.view.getChild(\"root\").deleteLot()\n\t\n\treturn"
+                        "script": "\t\n\tlots \u003d self.view.custom.table.selection.data\n\tif len(lots) \u003d\u003d 1: \tmsg \u003d system.util.translate(\"Are you sure you want to delete lot %s? This will also remove all lot events associated with this lot\", self.session.props.locale)%lots[0][\u0027lotName\u0027]\n\telse: msg \u003d \"Are you sure you want to delete these lots? This will also remove all lot events associated with these lots\"\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteLotMsg\u0027}, title\u003d\u0027Delete Lot\u0027, draggable\u003dTrue, overlayDismiss\u003dTrue, showCloseIcon\u003dTrue)\n\n#\tself.view.getChild(\"root\").deleteLot()\n\t\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"
@@ -1573,7 +1633,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\n\t#We\u0027ll filter the returned data to only have one entry for a lot, unless they ave quantity at different locations. Should do this in the sp\n\tlotIdList \u003d []\n\tlotData \u003d []\n\tfor row in value:\n\t\tif row[\u0027lotId\u0027] in lotIdList and row[\u0027lotEventQty\u0027] \u003d\u003d 0: continue\n\t\tlotData.append(row)\n\t\tlotIdList.append(row[\u0027lotId\u0027])\n\n\treturn lotData",
+                                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms), each translated once; the stored names are unchanged\n\ttrUnit \u003d lambda s, cache\u003d{}: (cache[s] if s in cache else cache.setdefault(s, system.util.translate(s, self.session.props.locale))) if s else \u0027\u0027\n\n\t#We\u0027ll filter the returned data to only have one entry for a lot, unless they ave quantity at different locations. Should do this in the sp\n\tlotIdList \u003d []\n\tlotData \u003d []\n\tfor row in value:\n\t\tif row[\u0027lotId\u0027] in lotIdList and row[\u0027lotEventQty\u0027] \u003d\u003d 0: continue\n\t\trow \u003d dict(row)\n\t\trow[\u0027itemUnitName\u0027] \u003d trUnit(row[\u0027itemUnitName\u0027])\n\t\tlotData.append(row)\n\t\tlotIdList.append(row[\u0027lotId\u0027])\n\n\treturn lotData",
                                   "type": "script"
                                 }
                               ],
@@ -3486,6 +3546,7 @@
                 "size": 8
               },
               "style": {
+                "classes": "kanoa/splitVertical",
                 "backgroundColor": "--kcSurface"
               }
             },

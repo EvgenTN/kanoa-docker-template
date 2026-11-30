@@ -233,6 +233,21 @@
                 "path": "view.custom.date"
               }
             }
+          }, 
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              }, 
+              "overlayOptOut": true, 
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session's language (Perspective shows the prop as it is)\n\treturn system.util.translate('Select date', value)", 
+                  "type": "script"
+                }
+              ], 
+              "type": "property"
+            }
           }
         }
       }, 

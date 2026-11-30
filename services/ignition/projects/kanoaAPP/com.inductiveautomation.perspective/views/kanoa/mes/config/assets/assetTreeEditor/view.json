@@ -104,7 +104,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\t#Read the user and filters as they are now, not from value: opening the view runs this binding several times at once, one of them\n\t#with the user and filters still None, and the run Perspective keeps can be that one. It failed on the None filters, so the data\n\t#stayed None and the tree selector (lazy-mounted on non-null data) never appeared until Refresh\n\tuserId \u003d self.session.custom.kanoa.security.userId\n\tfilters \u003d self.view.custom.filters\n\tassetTypeName \u003d filters.assetTypeName if filters else None\n\tshowTools \u003d bool(filters.showTools) if filters else False\n\t\n\tparamsDict \u003d {\u0027userId\u0027: userId or -1}\n\tif assetTypeName: paramsDict[\u0027assetTypeName\u0027] \u003d assetTypeName\n\t\n\ttoastId \u003d self.view.custom.display.toastId\n\t\n\tif toastId: system.kanoa.toast.update({\u0027id\u0027: self.view.custom.display.toastId, \u0027type\u0027: \u0027info\u0027, \u0027message\u0027: \"Refreshing Assets...\"})\n\telse: toastId \u003d system.kanoa.toast.show({\u0027type\u0027: \u0027info\u0027, \u0027message\u0027: \"Refreshing Assets...\"})\n\n\tdata \u003d system.kanoa.asset.getAssets(paramsDict)\n\t#Lists leave tools out; with Tools ticked they\u0027re added under the locations they\u0027re kept in\n\tif showTools:\n\t\ttoolsParams \u003d dict(paramsDict)\n\t\ttoolsParams[\u0027isTooling\u0027] \u003d True\n\t\ttools \u003d system.kanoa.asset.getAssets(toolsParams)\n\t\tif tools is not None and len(tools) \u003e 0:\n\t\t\tdata \u003d system.dataset.appendDataset(system.dataset.toDataSet(data), system.dataset.toDataSet(tools))\n\n\tsystem.kanoa.toast.dismiss({\u0027id\u0027: toastId})\n\tself.view.custom.display.toastId \u003d None\n\t\n\t#Before the session has its user (just after startup) there\u0027s nothing to show yet: None keeps the tree selector, lazy-mounted on\n\t#non-null data, from being created on an empty list and then missing the real one. A guest session (no user) still gets its assets\n\tif userId is None and (data is None or data.getRowCount() \u003d\u003d 0): return None\n\t\n\treturn data",
+            "code": "\n\t#Read the user and filters as they are now, not from value: opening the view runs this binding several times at once, one of them\n\t#with the user and filters still None, and the run Perspective keeps can be that one. It failed on the None filters, so the data\n\t#stayed None and the tree selector (lazy-mounted on non-null data) never appeared until Refresh\n\tuserId \u003d self.session.custom.kanoa.security.userId\n\tfilters \u003d self.view.custom.filters\n\tassetTypeName \u003d filters.assetTypeName if filters else None\n\tshowTools \u003d bool(filters.showTools) if filters else False\n\t\n\tparamsDict \u003d {\u0027userId\u0027: userId or -1}\n\tif assetTypeName: paramsDict[\u0027assetTypeName\u0027] \u003d assetTypeName\n\t\n\t#No toast of its own: this runs several times as the view opens and twice after a delete, so each run\u0027s \"Refreshing\n\t#Assets...\" stacked up. Only the Refresh button\u0027s \"Rebuilding Assets...\" toast is closed here, once the data is read\n\ttoastId \u003d self.view.custom.display.toastId\n\n\tdata \u003d system.kanoa.asset.getAssets(paramsDict)\n\t#Lists leave tools out; with Tools ticked they\u0027re added under the locations they\u0027re kept in\n\tif showTools:\n\t\ttoolsParams \u003d dict(paramsDict)\n\t\ttoolsParams[\u0027isTooling\u0027] \u003d True\n\t\ttools \u003d system.kanoa.asset.getAssets(toolsParams)\n\t\tif tools is not None and len(tools) \u003e 0:\n\t\t\tdata \u003d system.dataset.appendDataset(system.dataset.toDataSet(data), system.dataset.toDataSet(tools))\n\n\tif toastId:\n\t\tsystem.kanoa.toast.dismiss({\u0027id\u0027: toastId})\n\t\tself.view.custom.display.toastId \u003d None\n\t\n\t#Before the session has its user (just after startup) there\u0027s nothing to show yet: None keeps the tree selector, lazy-mounted on\n\t#non-null data, from being created on an empty list and then missing the real one. A guest session (no user) still gets its assets\n\tif userId is None and (data is None or data.getRowCount() \u003d\u003d 0): return None\n\t\n\treturn data",
             "type": "script"
           }
         ],
@@ -611,7 +611,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\t\n\tassetName \u003d self.view.custom.assets.selectedAssetInfo.assetName\n\tmsg \u003d \"Are you sure you want to delete %s? This will permanently delete this assets configuration information as well as any assets beneath it\"%(assetName)\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteAssetMsg\u0027}, title\u003d\u0027Delete Asset\u0027, modal\u003dFalse, overlayDismiss\u003dTrue)\n\t\n\treturn"
+                        "script": "\t\n\tassetName \u003d self.view.custom.assets.selectedAssetInfo.assetName\n\tmsg \u003d system.util.translate(\"Are you sure you want to delete %s? This will permanently delete this assets configuration information as well as any assets beneath it\", self.session.props.locale)%(assetName)\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteAssetMsg\u0027}, title\u003d\u0027Delete Asset\u0027, modal\u003dFalse, overlayDismiss\u003dTrue)\n\t\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"
@@ -873,8 +873,8 @@
                       "name": "ddAssetType"
                     },
                     "position": {
-                      "grow": 1,
-                      "shrink": 0
+                      "basis": "0px",
+                      "grow": 1
                     },
                     "propConfig": {
                       "props.options": {
@@ -899,6 +899,21 @@
                             "path": "view.custom.filters.assetTypeName"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Filter By Asset Type\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -926,7 +941,6 @@
                       }
                     },
                     "position": {
-                      "basis": "80px",
                       "shrink": 0
                     },
                     "propConfig": {
@@ -1284,7 +1298,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\treturn \u0027Save\u0027 if value else \u0027An Asset Name and Asset Type is required to save. If asset type is site, then a timezone must be selected\u0027",
+                                  "code": "\treturn \u0027Save\u0027 if value else \u0027Asset name and type are required. A site also needs a time zone.\u0027",
                                   "type": "script"
                                 }
                               ],
@@ -1738,6 +1752,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Asset Type...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -1906,6 +1935,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -2031,6 +2075,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Asset Group\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -2038,7 +2097,7 @@
                                 "classes": "kanoa/font/default"
                               },
                               "placeholder": {
-                                "text": "Select Asset Group..."
+                                "text": "Select Asset Group"
                               },
                               "showClearIcon": true,
                               "style": {
@@ -2713,6 +2772,21 @@
                                       "overlayOptOut": true,
                                       "type": "property"
                                     }
+                                  },
+                                  "props.placeholder.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Process Type...\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
                                   }
                                 },
                                 "props": {
@@ -2851,7 +2925,7 @@
                           "tooltip": {
                             "enabled": true,
                             "location": "center-right",
-                            "text": "When enabled, an assetOEE tag UDT instance will be created and state and count information can be captured for this asset."
+                            "text": "Creates an assetOEE tag for this asset so its states and counts are captured."
                           }
                         },
                         "position": {
@@ -2997,7 +3071,7 @@
                                       "tooltip": {
                                         "enabled": true,
                                         "location": "bottom",
-                                        "text": "Sets the OEE indicator thresholds that determines how an assets OEE score is colored i.e. Good, Bad, Warning. A threshold can be set at any level of an enterprise and inherited or overridden by assets below."
+                                        "text": "Sets the OEE scores shown as good, warning or bad. Assets below inherit it unless they set their own."
                                       }
                                     },
                                     "position": {
@@ -3160,7 +3234,7 @@
                                         "enabled": true,
                                         "location": "bottom-right",
                                         "tail": false,
-                                        "text": "Target OEE tolerance i.e 0.1 from target. Determines if this actual value is displayed as a warning or an alarm"
+                                        "text": "Tolerance from the OEE target (e.g. 0.1) that decides warning or alarm."
                                       }
                                     },
                                     "position": {
@@ -3339,7 +3413,7 @@
                                         "enabled": true,
                                         "location": "bottom-right",
                                         "tail": false,
-                                        "text": "Target Availability tolerance i.e 0.1 from target. Determines if this actual value is displayed as a warning or an alarm"
+                                        "text": "Tolerance from the availability target (e.g. 0.1) that decides warning or alarm."
                                       }
                                     },
                                     "position": {
@@ -3518,7 +3592,7 @@
                                         "enabled": true,
                                         "location": "bottom-right",
                                         "tail": false,
-                                        "text": "Target Performance tolerance i.e 0.1 from target. Determines if this actual value is displayed as a warning or an alarm"
+                                        "text": "Tolerance from the performance target (e.g. 0.1) that decides warning or alarm."
                                       }
                                     },
                                     "position": {
@@ -3697,7 +3771,7 @@
                                         "enabled": true,
                                         "location": "bottom-right",
                                         "tail": false,
-                                        "text": "Target Quality tolerance i.e 0.1 from target. Determines if this actual value is displayed as a warning or an alarm"
+                                        "text": "Tolerance from the quality target (e.g. 0.1) that decides warning or alarm."
                                       }
                                     },
                                     "position": {
@@ -3903,7 +3977,7 @@
                                   "tooltip": {
                                     "enabled": true,
                                     "location": "bottom",
-                                    "text": "Records speed losses automatically while this asset runs below its standard rate, and shows them on its info panel. Turned off here, it\u0027s off for the assets under it too, unless they set their own."
+                                    "text": "Records speed losses while the asset runs below its standard rate. Assets below inherit it unless set."
                                   }
                                 },
                                 "position": {
@@ -4189,7 +4263,7 @@
                                   "tooltip": {
                                     "enabled": true,
                                     "location": "bottom",
-                                    "text": "Sets the start and end time of the production day. Used by the date selector. Format is 0000 to 2359 (HHmm)"
+                                    "text": "Start and end of the production day, used by the date selector. HHmm, 0000 to 2359."
                                   }
                                 },
                                 "position": {
@@ -4711,7 +4785,7 @@
                                   "tooltip": {
                                     "enabled": true,
                                     "location": "bottom",
-                                    "text": "When dragging a production order onto the scheduler calendar, toggles if quantity selection popup is shown."
+                                    "text": "Shows the quantity popup when an order is dropped on the scheduler calendar."
                                   }
                                 },
                                 "position": {
@@ -5092,6 +5166,21 @@
                                       "overlayOptOut": true,
                                       "type": "property"
                                     }
+                                  },
+                                  "props.placeholder.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select default...\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
                                   }
                                 },
                                 "props": {
@@ -5289,6 +5378,21 @@
                                         "path": "view.custom.assetAttributes._assetOEEStateDisplay.value"
                                       },
                                       "overlayOptOut": true,
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.placeholder.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
                                       "type": "property"
                                     }
                                   }
@@ -6039,14 +6143,14 @@
         {
           "name": "deleteAssets",
           "params": [],
-          "script": "\t\n\tassetInfo \u003d self.view.custom.assets.selectedAssetInfo\n\tassetId \u003d assetInfo[\u0027assetId\u0027]\n\tparentId \u003d assetInfo[\u0027parentId\u0027]\n\tassetPath \u003d assetInfo[\u0027assetPath\u0027] or \u0027None\u0027\t#Just to prevent us deleting all tags\n\tif assetId is None: return\t\n\t\n\tsystem.perspective.print(\"deleteAssets() called for %s\"%assetId)\t\n\tuserId \u003d self.session.custom.kanoa.security.userId\n\n\tassetTagPaths \u003d [row[\u0027tagPath\u0027] for row in system.kanoa.asset.getAssets({\u0027assetPath\u0027: assetPath + \u0027%\u0027, \u0027oeeEnabled\u0027: True}) if row[\u0027tagPath\u0027] is not None]\n\tretVal, msg \u003d system.kanoa.asset.deleteAssets(assetId, userId)\n\tif msg is None: \n\t\tself.deleteAssetTags(assetTagPaths)\t#We\u0027ll need to get all assets that were deleted and delete their tag structure\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Asset(s) have been deleted\u0027})\n\telse:\n\t\terror \u003d str(msg).split(\":\")[-1]\n\t\tenvironment \u003d system.kanoa.utilities.getFieldValue(\u0027configValue\u0027, system.kanoa.config.getConfig({\u0027configTypeName\u0027: \u0027application\u0027, \u0027configName\u0027: \u0027environment\u0027})) or \u0027\u0027\n\t\t\n\t\tif environment.lower() \u003d\u003d \u0027production\u0027:\n\t\t\tmsg \u003d \"%s We restrict the deletion of production assets with data in a production environment. You can disable the asset(s), or if you still want to delete them, switch this gateway configuration to \u0027development\u0027 environment, or execute the stored procedure mes.spDeleteAssetsWithForce directly on the database.\"%error\n\t\t\tsystem.perspective.openPopup(\u0027info\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, {\u0027text\u0027: msg}, title\u003d\u0027Warning\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\t\telse:\n\t\t\tmsg \u003d \"%s Deleting %s will also delete the historical data. This cannot be undone. Do you wish to continue?\"%(error, assetInfo[\u0027assetName\u0027])\n\t\t\tsystem.perspective.openPopup(\u0027userDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteAssetHistory\u0027, \u0027inputPayload\u0027: {\u0027assetId\u0027: assetId}}, title\u003d\u0027Warning\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\t\treturn\n\n\tself.selectAsset(None)\n\tself.view.refreshBinding(\"custom.assets.data\")\n\tsystem.perspective.sendMessage(\u0027clearTreeSelection\u0027, {})\n\n\tself.view.refreshBinding(\u0027custom.assets.data\u0027)\n\n\treturn"
+          "script": "\t\n\tassetInfo \u003d self.view.custom.assets.selectedAssetInfo\n\tassetId \u003d assetInfo[\u0027assetId\u0027]\n\tparentId \u003d assetInfo[\u0027parentId\u0027]\n\tassetPath \u003d assetInfo[\u0027assetPath\u0027] or \u0027None\u0027\t#Just to prevent us deleting all tags\n\tif assetId is None: return\t\n\t\n\tsystem.perspective.print(\"deleteAssets() called for %s\"%assetId)\t\n\tuserId \u003d self.session.custom.kanoa.security.userId\n\n\tassetTagPaths \u003d [row[\u0027tagPath\u0027] for row in system.kanoa.asset.getAssets({\u0027assetPath\u0027: assetPath + \u0027%\u0027, \u0027oeeEnabled\u0027: True}) if row[\u0027tagPath\u0027] is not None]\n\tretVal, msg \u003d system.kanoa.asset.deleteAssets(assetId, userId)\n\tif msg is None: \n\t\tself.deleteAssetTags(assetTagPaths)\t#We\u0027ll need to get all assets that were deleted and delete their tag structure\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Asset \"%s\" deleted\u0027 % assetInfo[\u0027assetName\u0027]})\n\telse:\n\t\terror \u003d str(msg).split(\":\")[-1]\n\t\tenvironment \u003d system.kanoa.utilities.getFieldValue(\u0027configValue\u0027, system.kanoa.config.getConfig({\u0027configTypeName\u0027: \u0027application\u0027, \u0027configName\u0027: \u0027environment\u0027})) or \u0027\u0027\n\t\t\n\t\tif environment.lower() \u003d\u003d \u0027production\u0027:\n\t\t\tmsg \u003d system.util.translate(\"%s We restrict the deletion of production assets with data in a production environment. You can disable the asset(s), or if you still want to delete them, switch this gateway configuration to \u0027development\u0027 environment, or execute the stored procedure mes.spDeleteAssetsWithForce directly on the database.\", self.session.props.locale)%error\n\t\t\tsystem.perspective.openPopup(\u0027info\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, {\u0027text\u0027: msg}, title\u003d\u0027Warning\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\t\telse:\n\t\t\tmsg \u003d system.util.translate(\"%s Deleting %s will also delete the historical data. This cannot be undone. Do you wish to continue?\", self.session.props.locale)%(error, assetInfo[\u0027assetName\u0027])\n\t\t\tsystem.perspective.openPopup(\u0027userDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteAssetHistory\u0027, \u0027inputPayload\u0027: {\u0027assetId\u0027: assetId}}, title\u003d\u0027Warning\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\t\treturn\n\n\tself.selectAsset(None)\n\tself.view.refreshBinding(\"custom.assets.data\")\t#once: a second refresh read the tree again\n\tsystem.perspective.sendMessage(\u0027clearTreeSelection\u0027, {})\n\n\treturn"
         },
         {
           "name": "deleteAssetsWithForce",
           "params": [
             "assetId"
           ],
-          "script": "\t\n\tsystem.perspective.print(\"deleteAssetsWithForce() called for %s\"%assetId)\n\tif assetId is None: return\t\n\tuserId \u003d self.session.custom.kanoa.security.userId\n\t\n\tassetPath \u003d system.kanoa.utilities.getFieldValue(\u0027assetPath\u0027, system.kanoa.asset.getAssets({\u0027assetId\u0027: assetId})) or \u0027none\u0027\t#Just to prevent us deleting all tags\n\tassetTagPaths \u003d [row[\u0027tagPath\u0027] for row in system.kanoa.asset.getAssets({\u0027assetPath\u0027: assetPath + \u0027%\u0027, \u0027oeeEnabled\u0027: True}) if row[\u0027tagPath\u0027] is not None]\n\n\tresult, msg \u003d system.kanoa.asset.deleteAssetsWithForce(assetId, userId)\n\tif not result:\n\t\tsystem.perspective.openPopup(\u0027msg\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, params\u003d{\u0027text\u0027: msg}, title\u003d\u0027Hmmm..\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\t\treturn\n\n\tself.deleteAssetTags(assetTagPaths)\t#We\u0027ll need to get all assets that were deleted and delete their tag structure\n\n\tself.view.refreshBinding(\"custom.assets.data\")\n\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Asset(s) have been deleted\u0027})\n\t\n\tself.selectAsset(None)\n\t\n\treturn"
+          "script": "\t\n\tsystem.perspective.print(\"deleteAssetsWithForce() called for %s\"%assetId)\n\tif assetId is None: return\t\n\tuserId \u003d self.session.custom.kanoa.security.userId\n\t\n\tasset \u003d system.kanoa.asset.getAssets({\u0027assetId\u0027: assetId})\n\tassetPath \u003d system.kanoa.utilities.getFieldValue(\u0027assetPath\u0027, asset) or \u0027none\u0027\t#Just to prevent us deleting all tags\n\tassetName \u003d system.kanoa.utilities.getFieldValue(\u0027assetName\u0027, asset)\t#read before the delete: the row is gone after it\n\tassetTagPaths \u003d [row[\u0027tagPath\u0027] for row in system.kanoa.asset.getAssets({\u0027assetPath\u0027: assetPath + \u0027%\u0027, \u0027oeeEnabled\u0027: True}) if row[\u0027tagPath\u0027] is not None]\n\n\tresult, msg \u003d system.kanoa.asset.deleteAssetsWithForce(assetId, userId)\n\tif not result:\n\t\tsystem.perspective.openPopup(\u0027msg\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, params\u003d{\u0027text\u0027: msg}, title\u003d\u0027Hmmm..\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\t\treturn\n\n\tself.deleteAssetTags(assetTagPaths)\t#We\u0027ll need to get all assets that were deleted and delete their tag structure\n\n\tself.view.refreshBinding(\"custom.assets.data\")\n\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Asset \"%s\" deleted\u0027 % assetName})\n\t\n\tself.selectAsset(None)\n\t\n\treturn"
         },
         {
           "name": "duplicateAsset",
@@ -6082,7 +6186,7 @@
         {
           "name": "deleteGroup",
           "params": [],
-          "script": "\t\n\tsuccess, msg \u003d system.kanoa.asset.deleteAssetGroup(self.view.custom.assets.selectedAssetInfo.assetGroupId, self.session.custom.kanoa.security.userId)\n\n\tif success: \n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Asset Group deleted\u0027})\n\t\tself.view.custom.assets.selectedAssetInfo.assetGroupId \u003d None\n\t\tself.view.custom.assets.selectedAssetInfo.assetGroupName \u003d None\t\n\telse:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t delete this asset group\"})\t\n\t\tif \u0027The DELETE statement conflicted with the REFERENCE constraint\u0027 in str(msg) or \u0027The DELETE statement conflicted with the SAME TABLE REFERENCE constraint\u0027 in str(msg):\n\t\t\tmsg \u003d \"This asset group is associated with an asset. Please clear any references to this asset group and then delete the asset group.\"\n\t\tsystem.perspective.openPopup(\u0027msg\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, params\u003d{\u0027text\u0027: msg}, title\u003d\u0027Hmmm..\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\n\tself.view.refreshBinding(\"custom.assetGroups\")\n\t\n\treturn"
+          "script": "\t\n\tsuccess, msg \u003d system.kanoa.asset.deleteAssetGroup(self.view.custom.assets.selectedAssetInfo.assetGroupId, self.session.custom.kanoa.security.userId)\n\n\tif success: \n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Asset Group deleted\u0027})\n\t\tself.view.custom.assets.selectedAssetInfo.assetGroupId \u003d None\n\t\tself.view.custom.assets.selectedAssetInfo.assetGroupName \u003d None\t\n\telse:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t delete this asset group\"})\t\n\t\tif \"It\u0027s used elsewhere, so it can\u0027t be deleted\" in str(msg) or \u0027It has others under it, so it can\\\u0027t be deleted\u0027 in str(msg):\n\t\t\tmsg \u003d \"This asset group is associated with an asset. Please clear any references to this asset group and then delete the asset group.\"\n\t\tsystem.perspective.openPopup(\u0027msg\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, params\u003d{\u0027text\u0027: msg}, title\u003d\u0027Hmmm..\u0027, draggable\u003dTrue, resizable\u003dTrue)\n\n\tself.view.refreshBinding(\"custom.assetGroups\")\n\t\n\treturn"
         },
         {
           "name": "updateAssetSortOrder",
@@ -6169,7 +6273,7 @@
         {
           "messageType": "assetDropped",
           "pageScope": true,
-          "script": "\n\t#The tree selector\u0027s drop: draggedItem is the asset dragged, droppedItem its new parent (None at the top level) and\n\t#siblingIds the new parent\u0027s children (asset paths) in their new order\n\tassetPath \u003d payload[\u0027draggedItem\u0027][\u0027assetPath\u0027]\n\tif assetPath is None: return\n\t\n\tif not self.view.custom.userAction.canCreate:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027User action not allowed\u0027})\n\t\tself.resetTree()\n\t\treturn\n\t\t\t\n\tdraggedItem \u003d payload[\u0027draggedItem\u0027]\n\tdroppedItem \u003d payload[\u0027droppedItem\u0027] if payload[\u0027droppedItem\u0027] is not None else {\u0027parentId\u0027: None, \u0027assetId\u0027: None, \u0027assetPath\u0027: \u0027root level\u0027}\n\t\n\tif draggedItem[\u0027parentId\u0027] \u003d\u003d droppedItem[\u0027assetId\u0027]:\n\t\t#Reordered under the same parent: save the order the tree shows\n\t\tself.updateAssetSortOrder(draggedItem[\u0027parentId\u0027], payload[\u0027siblingIds\u0027])\n\t\tself.view.refreshBinding(\u0027custom.assets.data\u0027)\n\t\tself.selectAsset(draggedItem[\u0027assetId\u0027])\n\telse:\n\t\t#A new parent, even a sibling of the same type (868mu1gtd: that was taken for a reorder, so nothing was saved)\n\t\tassetPath \u003d system.kanoa.utilities.formatPath(assetPath, {})\n\t\tparentPath \u003d system.kanoa.utilities.formatPath(droppedItem[\u0027assetPath\u0027], {})\n\t\tmsg \u003d \"Are you sure you want to move %s to %s\"%(assetPath, parentPath)\n\t\tsystem.perspective.openPopup(\u0027moveAsset\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027confirmMoveAsset\u0027, \u0027inputPayload\u0027: {\u0027draggedItem\u0027: draggedItem, \u0027droppedItem\u0027: droppedItem}}, title\u003d\u0027Move Asset?\u0027, draggable\u003dTrue)\n\t\n\treturn",
+          "script": "\n\t#The tree selector\u0027s drop: draggedItem is the asset dragged, droppedItem its new parent (None at the top level) and\n\t#siblingIds the new parent\u0027s children (asset paths) in their new order\n\tassetPath \u003d payload[\u0027draggedItem\u0027][\u0027assetPath\u0027]\n\tif assetPath is None: return\n\t\n\tif not self.view.custom.userAction.canCreate:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027User action not allowed\u0027})\n\t\tself.resetTree()\n\t\treturn\n\t\t\t\n\tdraggedItem \u003d payload[\u0027draggedItem\u0027]\n\tdroppedItem \u003d payload[\u0027droppedItem\u0027] if payload[\u0027droppedItem\u0027] is not None else {\u0027parentId\u0027: None, \u0027assetId\u0027: None, \u0027assetPath\u0027: \u0027root level\u0027}\n\t\n\tif draggedItem[\u0027parentId\u0027] \u003d\u003d droppedItem[\u0027assetId\u0027]:\n\t\t#Reordered under the same parent: save the order the tree shows\n\t\tself.updateAssetSortOrder(draggedItem[\u0027parentId\u0027], payload[\u0027siblingIds\u0027])\n\t\tself.view.refreshBinding(\u0027custom.assets.data\u0027)\n\t\tself.selectAsset(draggedItem[\u0027assetId\u0027])\n\telse:\n\t\t#A new parent, even a sibling of the same type (868mu1gtd: that was taken for a reorder, so nothing was saved)\n\t\tassetPath \u003d system.kanoa.utilities.formatPath(assetPath, {})\n\t\tparentPath \u003d system.kanoa.utilities.formatPath(droppedItem[\u0027assetPath\u0027], {})\n\t\tmsg \u003d system.util.translate(\"Are you sure you want to move %s to %s\", self.session.props.locale)%(assetPath, parentPath)\n\t\tsystem.perspective.openPopup(\u0027moveAsset\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027confirmMoveAsset\u0027, \u0027inputPayload\u0027: {\u0027draggedItem\u0027: draggedItem, \u0027droppedItem\u0027: droppedItem}}, title\u003d\u0027Move Asset?\u0027, draggable\u003dTrue)\n\t\n\treturn",
           "sessionScope": false,
           "viewScope": false
         },

@@ -97,7 +97,7 @@
         },
         "transforms": [
           {
-            "code": "\t\n\tif value is None or len(value)\u003c\u003d 0: return None\n\tdowntimeBy \u003d self.custom.filters.downtimeBy\n\tdata \u003d []\n\tdtData \u003d system.kanoa.utilities.convertDatasetToJSON(value)\n\trowStyle \u003d {\"borderBottomRightRadius\": \u00275px\u0027, \"borderTopLeftRadius\": \u00275px\u0027, \"borderTopRightRadius\": \u00275px\u0027, \"borderBottomLeftRadius\": \u00275px\u0027, \"margin\": \u00274px\u0027}\n\tfor row in dtData:\n\t\tentry \u003d dict(row)\n\t\tentry[\u0027durationMins\u0027] \u003d entry[\u0027durationSecs\u0027] / 60.0 if downtimeBy \u003d\u003d \"Summary\" else entry[\u0027stateDurationSecs\u0027] / 60.0\n\t\trowStyle[\u0027backgroundColor\u0027] \u003d row[\"stateColor\"] or row[\"stateTypeColor\"]\n\t\trowStyle[\u0027color\u0027] \u003d system.kanoa.utilities.getContrastingColor(row[\"stateColor\"] or row[\"stateTypeColor\"])\n\t\tentry[\u0027stateName\u0027] \u003d {\u0027value\u0027: row[\u0027stateName\u0027], \u0027style\u0027: dict(rowStyle)}\n\t\trowStyle[\u0027backgroundColor\u0027] \u003d row[\"stateTypeColor\"]\n\t\trowStyle[\u0027color\u0027] \u003d system.kanoa.utilities.getContrastingColor(row[\"stateTypeColor\"])\n\t\tentry[\u0027stateTypeName\u0027] \u003d {\u0027value\u0027: row[\u0027stateTypeName\u0027], \u0027style\u0027: dict(rowStyle)}\n\t\trowStyle[\u0027backgroundColor\u0027] \u003d None\n\t\trowStyle[\u0027color\u0027] \u003d None\n\t\tentry[\u0027stateCategoryName\u0027] \u003d {\u0027value\u0027: row[\u0027stateCategoryName\u0027], \u0027style\u0027: dict(rowStyle)}\t\t\n\t\tdata.append(entry)\n\t\t\n\treturn sorted(data, key\u003dlambda x: x[\u0027durationMins\u0027], reverse \u003d True) if downtimeBy \u003d\u003d \"Summary\" else sorted(data, key\u003dlambda x: x[\u0027startDate\u0027], reverse \u003d False)",
+            "code": "\t\n\tif value is None or len(value)\u003c\u003d 0: return None\n\tdowntimeBy \u003d self.custom.filters.downtimeBy\n\tdata \u003d []\n\tdtData \u003d system.kanoa.utilities.convertDatasetToJSON(value)\n\trowStyle \u003d {\"borderBottomRightRadius\": \u00275px\u0027, \"borderTopLeftRadius\": \u00275px\u0027, \"borderTopRightRadius\": \u00275px\u0027, \"borderBottomLeftRadius\": \u00275px\u0027, \"margin\": \u00274px\u0027}\n\t#Names in the session\u0027s language (the table doesn\u0027t translate its cells)\n\ttr \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else s\n\tfor row in dtData:\n\t\tentry \u003d dict(row)\n\t\tentry[\u0027durationMins\u0027] \u003d entry[\u0027durationSecs\u0027] / 60.0 if downtimeBy \u003d\u003d \"Summary\" else entry[\u0027stateDurationSecs\u0027] / 60.0\n\t\trowStyle[\u0027backgroundColor\u0027] \u003d row[\"stateColor\"] or row[\"stateTypeColor\"]\n\t\trowStyle[\u0027color\u0027] \u003d system.kanoa.utilities.getContrastingColor(row[\"stateColor\"] or row[\"stateTypeColor\"])\n\t\tentry[\u0027stateName\u0027] \u003d {\u0027value\u0027: tr(row[\u0027stateName\u0027]), \u0027style\u0027: dict(rowStyle)}\n\t\trowStyle[\u0027backgroundColor\u0027] \u003d row[\"stateTypeColor\"]\n\t\trowStyle[\u0027color\u0027] \u003d system.kanoa.utilities.getContrastingColor(row[\"stateTypeColor\"])\n\t\tentry[\u0027stateTypeName\u0027] \u003d {\u0027value\u0027: tr(row[\u0027stateTypeName\u0027]), \u0027style\u0027: dict(rowStyle)}\n\t\trowStyle[\u0027backgroundColor\u0027] \u003d None\n\t\trowStyle[\u0027color\u0027] \u003d None\n\t\tentry[\u0027stateCategoryName\u0027] \u003d {\u0027value\u0027: tr(row[\u0027stateCategoryName\u0027]), \u0027style\u0027: dict(rowStyle)}\t\t\n\t\tdata.append(entry)\n\t\t\n\treturn sorted(data, key\u003dlambda x: x[\u0027durationMins\u0027], reverse \u003d True) if downtimeBy \u003d\u003d \"Summary\" else sorted(data, key\u003dlambda x: x[\u0027startDate\u0027], reverse \u003d False)",
             "type": "script"
           }
         ],
@@ -192,6 +192,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -249,6 +264,21 @@
                     "path": "view.custom.filters.colorBy"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -364,7 +394,13 @@
                   "config": {
                     "path": "view.custom.table.data"
                   },
-                  "type": "property"
+                  "type": "property",
+                  "transforms": [
+                    {
+                      "code": "\t#The note column in the session\u0027s language\n\tlocale \u003d self.session.props.locale\n\t#Kanoa\u0027s own note lines (a split\u0027s \"Event split\" / \"(Event split)\") in the session\u0027s language; anything a person wrote stays\n\t#as written, even a line that happens to be a translation term\n\tkanoaNoteLines \u003d (\u0027Event split\u0027, \u0027(Event split)\u0027)\n\tdef noteLines(note):\n\t\tif not note: return note\n\t\treturn \u0027\\n\u0027.join([system.util.translate(l.strip(), locale) if l.strip() in kanoaNoteLines else l for l in note.split(\u0027\\n\u0027)])\n\tif value is None: return value\n\tif hasattr(value, \u0027getColumnNames\u0027):\n\t\tif \u0027note\u0027 not in list(value.getColumnNames()): return value\n\t\tfor r in range(value.getRowCount()):\n\t\t\tnote \u003d value.getValueAt(r, \u0027note\u0027)\n\t\t\ttext \u003d noteLines(note)\n\t\t\tif text !\u003d note: value \u003d system.dataset.setValue(value, r, \u0027note\u0027, text)\n\t\treturn value\n\trows \u003d []\n\tfor row in value:\n\t\trow \u003d dict(row)\n\t\tif row.get(\u0027note\u0027): row[\u0027note\u0027] \u003d noteLines(row[\u0027note\u0027])\n\t\trows.append(row)\n\treturn rows",
+                      "type": "script"
+                    }
+                  ]
                 }
               }
             },

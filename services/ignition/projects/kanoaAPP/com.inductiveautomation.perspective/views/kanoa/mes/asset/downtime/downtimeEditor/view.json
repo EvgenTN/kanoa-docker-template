@@ -186,6 +186,21 @@
                   "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.view.custom.stateEventInfo.stateName \u003d None\n\t\n\treturn"
                 },
                 "persistent": false
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Asset\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -194,7 +209,7 @@
                 "textAlign": "left"
               },
               "placeholder": {
-                "text": "Select Asset..."
+                "text": "Select Asset"
               },
               "showClearIcon": true,
               "style": {
@@ -253,7 +268,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t\n\t# The event read live: a run started before the event loaded would list no reasons (868mxnpkc). An event with no\n\t# state asset lists its own asset\u0027s states.\n\tinfo \u003d self.view.custom.stateEventInfo\n\tassetId \u003d info.assetStateId or info.assetId\n\treturn system.kanoa.asset.getAssetStates({\u0027assetId\u0027: assetId or -1, \u0027enabled\u0027: True, \u0027selectable\u0027: True})",
+                      "code": "\n\t# The states linked to the event\u0027s asset: the Asset dropdown\u0027s (assetStateId) or the event\u0027s once it has loaded, else\n\t# the popup\u0027s asset, known as it opens, so the list doesn\u0027t wait for the event (an early run with no asset left the\n\t# selector empty, 868mxtuf4). No asset at all yet: keep the list (no assetId would list every asset\u0027s states)\n\tinfo \u003d self.view.custom.stateEventInfo\n\tparams \u003d self.view.params.value\n\tassetId \u003d (info.assetStateId or info.assetId if info is not None else None) or (params.assetId if params is not None else None)\n\tif assetId is None:\n\t\ttry: return self.props.params.values.data\n\t\texcept: return None\n\treturn system.kanoa.asset.getAssetStates({\u0027assetId\u0027: assetId, \u0027enabled\u0027: True, \u0027selectable\u0027: True})",
                       "type": "script"
                     }
                   ],
@@ -275,6 +290,7 @@
                 "values": {
                   "msgHandler": "assetStateSelected",
                   "options": {
+                    "translate": true,
                     "dragDrop": false,
                     "expand": false,
                     "multiSelect": false,
@@ -312,7 +328,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t\n\treturn system.kanoa.utilities.formatPath(value[\u0027statePath\u0027], {})",
+                      "code": "\t\n\treturn system.kanoa.utilities.formatPath(value[\u0027statePath\u0027], {\u0027locale\u0027: self.session.props.locale})",
                       "type": "script"
                     }
                   ],

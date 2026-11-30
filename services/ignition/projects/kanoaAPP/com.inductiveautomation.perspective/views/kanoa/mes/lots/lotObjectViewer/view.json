@@ -511,7 +511,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\t\n\tlotOperationName \u003d self.view.custom.lotOperationEventInfo.selection.data[0].lotOperationName\n\tmsg \u003d \"Are you sure you want to delete lot operation %s? This will remove all lot events associated with this lot operation\"%lotOperationName\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteLotOperationMsg\u0027}, title\u003d\u0027Delete Lot\u0027, draggable\u003dTrue, overlayDismiss\u003dTrue, showCloseIcon\u003dTrue)\n\n#\tself.view.getChild(\"root\").deleteLotOperation()\n\t\n\treturn"
+                        "script": "\t\n\tlotOperationName \u003d self.view.custom.lotOperationEventInfo.selection.data[0].lotOperationName\n\tmsg \u003d system.util.translate(\"Are you sure you want to delete lot operation %s? This will remove all lot events associated with this lot operation\", self.session.props.locale)%lotOperationName\n\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027deleteLotOperationMsg\u0027}, title\u003d\u0027Delete Lot\u0027, draggable\u003dTrue, overlayDismiss\u003dTrue, showCloseIcon\u003dTrue)\n\n#\tself.view.getChild(\"root\").deleteLotOperation()\n\t\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"

@@ -153,6 +153,21 @@
               "enabled": null,
               "script": "\t\n\tsystem.perspective.print(\"dateRangeSelectorCompact ddDateRange binding change - %s\"%origin)\n\tselectedRange \u003d currentValue.value\n\tif selectedRange not in (\u0027Custom\u0027, \u0027\u0027) and selectedRange is not None:\t\n\t\tself.view.getChild(\"root\").setRange(selectedRange, None, None)"
             }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {
@@ -198,6 +213,21 @@
             "onChange": {
               "enabled": null,
               "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.getSibling(\"ddDateRange\").props.value \u003d None\n\t\n\treturn"
+            }
+          },
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
             }
           }
         },
@@ -252,6 +282,21 @@
             "onChange": {
               "enabled": null,
               "script": "\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.getSibling(\"ddDateRange\").props.value \u003d None\n\t\n\treturn"
+            }
+          },
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
             }
           }
         },
@@ -320,7 +365,7 @@
               "basis": "85px"
             },
             "props": {
-              "text": "Auto-Refresh"
+              "text": "Auto refresh"
             },
             "type": "ia.display.label"
           },
@@ -338,6 +383,21 @@
                   "config": {
                     "path": "../tglAutoRefresh.props.selected"
                   },
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

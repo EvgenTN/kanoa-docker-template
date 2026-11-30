@@ -690,6 +690,21 @@
                           "enabled": null,
                           "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tshiftNameId \u003d currentValue.value\n\t\tshiftId \u003d None\t\t\n\t\tif isinstance(shiftNameId, int): shiftId \u003d system.kanoa.utilities.getFieldValue(\u0027shiftId\u0027, system.kanoa.shift.getShifts({\u0027assetPath\u0027: self.view.custom.values.assetPath, \u0027shiftNameId\u0027: shiftNameId}))\n\t\t\n\treturn"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -949,6 +964,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -1055,6 +1085,21 @@
                             "path": "view.custom.values.endDate"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -1203,7 +1248,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\t\n\treturn system.kanoa.schedule.convertRecurringRuleToText(value)",
+                              "code": "\t\n\treturn system.kanoa.schedule.convertRecurringRuleToText(value, self.session.props.locale)",
                               "type": "script"
                             }
                           ],
@@ -1391,7 +1436,7 @@
                       "style": {
                         "classes": "kanoa/font/default"
                       },
-                      "text": "Creating shift for this asset will override inherited shifts.",
+                      "text": "Adding a shift to this asset replaces the shifts it inherits from its parent.",
                       "textStyle": {
                         "textAlign": "right"
                       }

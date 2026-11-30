@@ -262,7 +262,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "Where the tool is kept in the asset tree, such as a tool crib. Its site is where the name has to be unique."
+                        "text": "Where the tool is kept, e.g. a tool crib. Its name must be unique within its site."
                       }
                     },
                     "position": {
@@ -352,7 +352,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "Required. The kind of tool: Mold, Die, Gauge and so on. A new tool starts with its type\u0027s defaults for the settings below."
+                        "text": "Required. Mold, die, gauge and so on. A new tool starts with its type\u0027s defaults."
                       }
                     },
                     "position": {
@@ -403,11 +403,26 @@
                           ],
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
                       "placeholder": {
-                        "text": "Select..."
+                        "text": "Select"
                       },
                       "showClearIcon": true
                     },
@@ -580,7 +595,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "The tool has positions, such as cavities, stations or nests, that make parts. Set them up on the Positions tab."
+                        "text": "The tool\u0027s positions (cavities, stations, nests) are set up on the positions tab."
                       }
                     },
                     "position": {
@@ -718,7 +733,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "The machine counts this tool\u0027s cycles, not parts, so each cycle is multiplied by the parts per cycle from its positions. Shown when the tool has positions."
+                        "text": "The machine counts cycles, so each cycle is multiplied by the parts per cycle from the positions."
                       }
                     },
                     "position": {
@@ -970,7 +985,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "The unit the limits below are counted in: cycles, run minutes (time the machine is Running with the tool mounted) or calendar days."
+                        "text": "What the limits are counted in: cycles, run minutes (running with the tool mounted) or calendar days."
                       }
                     },
                     "position": {
@@ -1016,11 +1031,26 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n\treturn [{\u0027value\u0027: \u0027cycles\u0027, \u0027label\u0027: \u0027Cycles\u0027}, {\u0027value\u0027: \u0027runMinutes\u0027, \u0027label\u0027: \u0027Run minutes\u0027}, {\u0027value\u0027: \u0027calendarDays\u0027, \u0027label\u0027: \u0027Calendar days\u0027}]",
+                              "code": "\n\tlocale = self.session.props.locale\n\treturn [{\u0027value\u0027: \u0027cycles\u0027, \u0027label\u0027: system.util.translate(\u0027Cycles\u0027, locale)}, {\u0027value\u0027: \u0027runMinutes\u0027, \u0027label\u0027: system.util.translate(\u0027Run minutes\u0027, locale)},\n\t\t\t{\u0027value\u0027: \u0027calendarDays\u0027, \u0027label\u0027: system.util.translate(\u0027Calendar days\u0027, locale)}]",
                               "type": "script"
                             }
                           ],
                           "type": "expr"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027No limits\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
                         }
                       }
                     },
@@ -1056,7 +1086,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "Total life before the tool is worn out, in the life unit. Shown when Life measured in is set. Leave it empty for no limit."
+                        "text": "Total life before the tool is worn out, in the life unit. Empty for no limit."
                       }
                     },
                     "position": {
@@ -1134,7 +1164,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "Life between preventive maintenance, in the life unit. The count starts over when a PM is logged. Shown when Life measured in is set. Leave it empty for no limit."
+                        "text": "Life between PMs, in the life unit. Resets when a PM is logged. Empty for no limit."
                       }
                     },
                     "position": {
@@ -1212,7 +1242,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "Life between refurbishments, in the life unit. The count starts over when a refurbishment is logged. Shown when Life measured in is set. Leave it empty for no limit."
+                        "text": "Life between refurbishments, in the life unit. Resets when a refurbishment is logged. Empty for no limit."
                       }
                     },
                     "position": {
@@ -1290,7 +1320,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "How many refurbishments the tool can have before it\u0027s worn out. It counts the refurbishments logged, so it doesn\u0027t need a life unit. Leave it empty for no limit."
+                        "text": "Refurbishments allowed before the tool is worn out. Empty for no limit."
                       }
                     },
                     "position": {
@@ -1357,7 +1387,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "How far through a limit, in percent, the tool shows as Due. Past 100% it shows as Over limit. Shown when a life unit, Max refurbishments or Calibrate every is set."
+                        "text": "Percent of a limit at which the tool shows as due. Past 100% it shows as over limit."
                       }
                     },
                     "position": {
@@ -1435,7 +1465,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "Days between calibrations. Logging a calibration moves the due date on by this many days. Leave it empty if the tool isn\u0027t calibrated."
+                        "text": "Days between calibrations. Logging one moves the due date on. Empty if the tool isn\u0027t calibrated."
                       }
                     },
                     "position": {
@@ -1506,7 +1536,7 @@
                       "tooltip": {
                         "enabled": true,
                         "location": "center-right",
-                        "text": "When the next calibration is due. Logging a calibration updates it. Shown when Calibrate every is set."
+                        "text": "When the next calibration is due. Logging a calibration updates it."
                       }
                     },
                     "position": {
@@ -1530,6 +1560,30 @@
                       "grow": 1
                     },
                     "propConfig": {
+                       "props.locale": {
+                         "binding": {
+                           "config": {
+                             "path": "session.props.locale"
+                           },
+                           "overlayOptOut": true,
+                           "type": "property"
+                         }
+                       },
+                       "props.placeholder": {
+                         "binding": {
+                           "config": {
+                             "path": "session.props.locale"
+                           },
+                           "overlayOptOut": true,
+                           "transforms": [
+                             {
+                               "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                               "type": "script"
+                             }
+                           ],
+                           "type": "property"
+                         }
+                       },
                       "props.value": {
                         "binding": {
                           "config": {
@@ -1587,7 +1641,7 @@
                     "fontSize": "12px",
                     "paddingLeft": "5px"
                   },
-                  "text": "Limits are in the life unit; leave one empty for no limit. Due at the warn %, Over limit past the limit."
+                  "text": "Limits are in the life unit; empty means no limit. Due at the warn %, over limit past 100%."
                 },
                 "type": "ia.display.label"
               }

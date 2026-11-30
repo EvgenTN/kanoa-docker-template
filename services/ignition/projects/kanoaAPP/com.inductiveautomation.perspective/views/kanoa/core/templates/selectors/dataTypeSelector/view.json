@@ -151,6 +151,21 @@
                 "path": "view.params.selectedValue"
               }
             }
+          }, 
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              }, 
+              "overlayOptOut": true, 
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session's language (Perspective shows the prop as it is)\n\treturn system.util.translate('Select Data Type...', value)", 
+                  "type": "script"
+                }
+              ], 
+              "type": "property"
+            }
           }
         }
       }

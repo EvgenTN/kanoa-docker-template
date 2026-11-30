@@ -1,0 +1,55 @@
+{
+  "custom": {},
+  "params": {
+    "url": "https://docs.kanoa.ai/"
+  },
+  "propConfig": {
+    "params.url": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 750,
+      "width": 1000
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ifrDocs"
+        },
+        "position": {
+          "basis": "0px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.src": {
+            "binding": {
+              "config": {
+                "path": "view.params.url"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "src": "https://docs.kanoa.ai/",
+          "style": {
+            "border": "none"
+          }
+        },
+        "type": "ia.display.iframe"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

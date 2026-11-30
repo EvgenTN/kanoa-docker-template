@@ -559,6 +559,60 @@
               }
             },
             "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "evTooling"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.params.value": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.value"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#Only the event this panel shows\n\treturn {\u0027lotOperationEventId\u0027: value.get(\u0027lotOperationEventId\u0027) if value else None}",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "value": {
+                      "lotOperationEventId": null
+                    }
+                  },
+                  "path": "kanoa/mes/lots/lotTraceTooling",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "flxTooling"
+            },
+            "position": {
+              "tabIndex": 2
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "kanoa/border"
+              }
+            },
+            "type": "ia.container.flex"
           }
         ],
         "meta": {
@@ -583,7 +637,8 @@
           },
           "tabs": [
             "Input Lot Events",
-            "Output Lot Events"
+            "Output Lot Events",
+            "Tooling"
           ]
         },
         "type": "ia.container.tab"

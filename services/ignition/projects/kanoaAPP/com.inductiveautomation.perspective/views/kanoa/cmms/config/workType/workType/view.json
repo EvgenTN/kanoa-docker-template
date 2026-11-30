@@ -992,7 +992,7 @@
         {
           "name": "deleteWorkType",
           "params": [],
-          "script": "\n\t\n\tworkTypeInfo = self.view.custom.workType.selectedData[0]\n\tif workTypeInfo and workTypeInfo.has_key('workTypeId'):\n\t\tretVal, msg = system.kanoa.cmms.deleteWorkType(workTypeInfo['workTypeId'], self.view.custom.security.userId)\n\t\tif retVal:\n\t\t\tsystem.kanoa.toast.show({'type': 'success', 'message': 'Work Type has been deleted'})\n\t\telse:\n\t\t\tif 'The DELETE statement conflicted with the REFERENCE constraint' in str(msg) or 'The DELETE statement conflicted with the SAME TABLE REFERENCE constraint' in str(msg):\n\t\t\t\tmsg = 'This work type has been used and cannot be deleted. Please disable it.'\n\t\t\tsystem.kanoa.toast.show({'type': 'error', 'message': msg})\n\t\n\t\tself.view.refreshBinding(\"custom.workType.data\")\n\t\n\treturn"
+          "script": "\n\t\n\tworkTypeInfo = self.view.custom.workType.selectedData[0]\n\tif workTypeInfo and workTypeInfo.has_key('workTypeId'):\n\t\tretVal, msg = system.kanoa.cmms.deleteWorkType(workTypeInfo['workTypeId'], self.view.custom.security.userId)\n\t\tif retVal:\n\t\t\tsystem.kanoa.toast.show({'type': 'success', 'message': 'Work Type has been deleted'})\n\t\telse:\n\t\t\tif \"It's used elsewhere, so it can't be deleted\" in str(msg) or 'It has others under it, so it can\\'t be deleted' in str(msg):\n\t\t\t\tmsg = 'This work type has been used and cannot be deleted. Please disable it.'\n\t\t\tsystem.kanoa.toast.show({'type': 'error', 'message': msg})\n\t\n\t\tself.view.refreshBinding(\"custom.workType.data\")\n\t\n\treturn"
         }
       ],
       "extensionFunctions": null,

@@ -489,7 +489,7 @@
                   "tabs": [
                     "Time Series",
                     "Histogram",
-                    "Bar",
+                    "Bar Chart",
                     "Table"
                   ]
                 },
@@ -981,6 +981,22 @@
                                   "basis": "90px",
                                   "shrink": 0
                                 },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "transforms": [
+                                        {
+                                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate(\u0027Rule Violations\u0027, value) or \u0027Rule Violations\u0027) + \u0027:\u0027",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
+                                  }
+                                },
                                 "props": {
                                   "style": {
                                     "classes": "kanoa/font/default",
@@ -1136,6 +1152,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Rules...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -1240,6 +1271,21 @@
                                 "onChange": {
                                   "enabled": null,
                                   "script": "\t\n\tif currentValue.value is None: \n\t\tself.view.custom.timeSeries.series \u003d []\n\t\tself.view.custom.timeSeries.plots \u003d []\n\t\tself.view.refreshBinding(\"custom.timeSeries.series\")\n\t\tself.view.refreshBinding(\"custom.timeSeries.plots\")\t\t\n\t\tself.parent.getChild(\"FlexCntInfo\").getChild(\"msiViolationSelector\").props.states \u003d []\n\n\treturn\n"
+                                }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Control Rules...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
                                 }
                               }
                             },

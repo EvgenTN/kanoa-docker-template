@@ -220,7 +220,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\treturn system.kanoa.utilities.convertDatasetToDict(system.kanoa.quality.config.getUnits({\u0027enabled\u0027: True}), \u0027engUnitId\u0027, \u0027engUnitName\u0027)",
+            "code": "\n\tunits = system.kanoa.utilities.convertDatasetToDict(system.kanoa.quality.config.getUnits({\u0027enabled\u0027: True}), \u0027engUnitId\u0027, \u0027engUnitName\u0027)\n\t#Shown only (the Units dropdown): names in the session\u0027s language, keys stay the ids\n\tlocale = self.session.props.locale\n\treturn dict((k, system.util.translate(v, locale) if v else v) for k, v in units.items())",
             "type": "script"
           }
         ],
@@ -730,6 +730,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Data Type...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -800,6 +815,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select units\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -807,7 +837,7 @@
                             "classes": "kanoa/font/default"
                           },
                           "placeholder": {
-                            "text": "Select units..."
+                            "text": "Select units"
                           },
                           "style": {
                             "classes": "kanoa/font/default",
@@ -918,7 +948,8 @@
                 "gap": "10px",
                 "minHeight": "25px",
                 "overflow": "hidden"
-              }
+              },
+              "wrap": "wrap"
             },
             "type": "ia.container.flex"
           },
@@ -1156,6 +1187,21 @@
                                     "path": "view.custom.checkConfig.specInfo.specType"
                                   },
                                   "overlayOptOut": true,
+                                  "type": "property"
+                                }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Tolerance Type...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
                                   "type": "property"
                                 }
                               }
@@ -2678,6 +2724,21 @@
                                       "overlayOptOut": true,
                                       "type": "property"
                                     }
+                                  },
+                                  "props.placeholder.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
+                                      "type": "property"
+                                    }
                                   }
                                 },
                                 "props": {
@@ -3452,6 +3513,21 @@
                                     "path": "view.custom.checkConfig.pickListInfo.pickListId"
                                   },
                                   "overlayOptOut": true,
+                                  "type": "property"
+                                }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Pick List...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
                                   "type": "property"
                                 }
                               }
@@ -4695,7 +4771,7 @@
                               "meta.tooltip.text": {
                                 "binding": {
                                   "config": {
-                                    "expression": "\"Adds numerics buttons that evenly increment between the min and max values. If min and max are left blank, uel and lel values from tolerances are used.\""
+                                    "expression": "\"Buttons spaced evenly from Min to Max. If both are empty, the entry limits are used.\""
                                   },
                                   "type": "expr"
                                 }
@@ -4869,6 +4945,21 @@
                                     "path": "view.custom.checkConfig.pickListInfo.pickListValues[\u0027Barcode Scanner\u0027].script"
                                   },
                                   "overlayOptOut": true,
+                                  "type": "property"
+                                }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Script...\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
                                   "type": "property"
                                 }
                               }
@@ -5380,7 +5471,7 @@
                               "meta.tooltip.text": {
                                 "binding": {
                                   "config": {
-                                    "expression": "\"Adds numerics buttons that evenly increment between the min and max values. If min and max are left blank, uel and lel values from tolerances are used.\""
+                                    "expression": "\"Buttons spaced evenly from Min to Max. If both are empty, the entry limits are used.\""
                                   },
                                   "type": "expr"
                                 }
@@ -6115,7 +6206,7 @@
         {
           "name": "updateStepCheck",
           "params": [],
-          "script": "\n\tsystem.perspective.print(\u0027updateStepCheck() called\u0027)\n\n\tuserId \u003d self.view.custom.security.userId\n\tprocedureStepCheckInfo \u003d dict(self.view.custom.procedureStepCheckInfo)\n\t\n#\tcheckConfig \u003d system.util.jsonEncode(self.view.custom.checkConfig)\n#\tpickListId \u003d checkConfig[\u0027pickListInfo\u0027][\u0027pickListId\u0027]\n#\tif pickListId:\n#\t\tpickListName \u003d self.view.custom.config.pickLists[str(pickListId)].pickListName\n#\t\tpickListValues \u003d checkConfig[\u0027pickListInfo\u0027][\u0027pickListValues\u0027][pickListName]\n#\t\t\n#\tprocedureStepCheckInfo[\u0027checkConfig\u0027] \u003d {\n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027dataTypeId\u0027: checkConfig[\u0027dataTypeId\u0027], \n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027engUnitId\u0027: checkConfig[\u0027engUnitId\u0027], \n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027pickListId\u0027: pickListId, \n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027pickListValues\u0027: pickListValues\n#\t\t\t\t\t\t\t\t\t\t\t}\n\t\n\tprocedureStepCheckInfo[\u0027checkConfig\u0027] \u003d system.util.jsonEncode(self.view.custom.checkConfig)\n\tprocedureStepCheckId \u003d procedureStepCheckInfo[\u0027procedureStepCheckId\u0027]\n\tprocedureStepCheckInfo[\u0027checkName\u0027] \u003d procedureStepCheckInfo[\u0027checkName\u0027] or None\n\tif procedureStepCheckId is None: \n\t\tprocedureStepCheckId, msg \u003d system.kanoa.cmms.addProcedureStepCheck(procedureStepCheckInfo, userId)\n\t\tself.view.params.values.procedureStepCheckId \u003d procedureStepCheckId\n\t\tsystem.perspective.print(\u0027addProcedureStepCheck() returned %s %s\u0027%(procedureStepCheckId, msg))\n\telse:\n\t\tretVal, msg \u003d system.kanoa.cmms.updateProcedureStepCheck(procedureStepCheckInfo, userId)\n\t\tsystem.perspective.print(\u0027updateProcedureStepCheck() returned %s %s\u0027%(retVal, msg))\n\t\tself.view.refreshBinding(\"custom.procedureStepCheckInfo\")\t\t\n\t\n\tif msg: system.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t update this check. %s\"%msg})\n\telse: system.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \"Check has been updated\"})\n\t\n#\tself.view.refreshBinding(\"custom.checkConfig\")\n\tsystem.perspective.sendMessage(\u0027stepCheckUpdated\u0027, {})\n\t\n\treturn"
+          "script": "\n\tsystem.perspective.print(\u0027updateStepCheck() called\u0027)\n\n\tuserId \u003d self.view.custom.security.userId\n\tprocedureStepCheckInfo \u003d dict(self.view.custom.procedureStepCheckInfo)\n\t\n#\tcheckConfig \u003d system.util.jsonEncode(self.view.custom.checkConfig)\n#\tpickListId \u003d checkConfig[\u0027pickListInfo\u0027][\u0027pickListId\u0027]\n#\tif pickListId:\n#\t\tpickListName \u003d self.view.custom.config.pickLists[str(pickListId)].pickListName\n#\t\tpickListValues \u003d checkConfig[\u0027pickListInfo\u0027][\u0027pickListValues\u0027][pickListName]\n#\t\t\n#\tprocedureStepCheckInfo[\u0027checkConfig\u0027] \u003d {\n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027dataTypeId\u0027: checkConfig[\u0027dataTypeId\u0027], \n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027engUnitId\u0027: checkConfig[\u0027engUnitId\u0027], \n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027pickListId\u0027: pickListId, \n#\t\t\t\t\t\t\t\t\t\t\t\t\u0027pickListValues\u0027: pickListValues\n#\t\t\t\t\t\t\t\t\t\t\t}\n\t\n\tprocedureStepCheckInfo[\u0027checkConfig\u0027] \u003d system.util.jsonEncode(self.view.custom.checkConfig)\n\tprocedureStepCheckId \u003d procedureStepCheckInfo[\u0027procedureStepCheckId\u0027]\n\tprocedureStepCheckInfo[\u0027checkName\u0027] \u003d procedureStepCheckInfo[\u0027checkName\u0027] or None\n\tif procedureStepCheckId is None: \n\t\tprocedureStepCheckId, msg \u003d system.kanoa.cmms.addProcedureStepCheck(procedureStepCheckInfo, userId)\n\t\tself.view.params.values.procedureStepCheckId \u003d procedureStepCheckId\n\t\tsystem.perspective.print(\u0027addProcedureStepCheck() returned %s %s\u0027%(procedureStepCheckId, msg))\n\telse:\n\t\tretVal, msg \u003d system.kanoa.cmms.updateProcedureStepCheck(procedureStepCheckInfo, userId)\n\t\tsystem.perspective.print(\u0027updateProcedureStepCheck() returned %s %s\u0027%(retVal, msg))\n\t\tself.view.refreshBinding(\"custom.procedureStepCheckInfo\")\t\t\n\t\n\t#Saved as each field changes: only a warning (replacing the last), no toast for every save\n\tif msg:\n\t\tsystem.kanoa.toast.dismiss({\u0027id\u0027: \u0027procedureCheckConfig\u0027})\n\t\tsystem.kanoa.toast.show({\u0027id\u0027: \u0027procedureCheckConfig\u0027, \u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t update this check. %s\"%msg})\n\t\n#\tself.view.refreshBinding(\"custom.checkConfig\")\n\tsystem.perspective.sendMessage(\u0027stepCheckUpdated\u0027, {})\n\t\n\treturn"
         }
       ],
       "extensionFunctions": null,

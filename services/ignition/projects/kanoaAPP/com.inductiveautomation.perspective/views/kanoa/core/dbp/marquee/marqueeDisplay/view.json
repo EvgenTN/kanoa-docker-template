@@ -72,7 +72,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\tself.custom.current.index \u003d 0\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.dashboard.getMarqueeDashboards({\u0027marqueeId\u0027: int(value or -1)}))",
+            "code": "\t\n\tself.custom.current.index \u003d 0\n\t#Only the marquee\u0027s enabled dashboards rotate (868mxutxz)\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.dashboard.getMarqueeDashboards({\u0027marqueeId\u0027: int(value or -1), \u0027enabled\u0027: True}))",
             "type": "script"
           }
         ],

@@ -104,7 +104,8 @@
       "intervalMin": 1
     },
     "zoomLast": 0,
-    "zoomStack": []
+    "zoomStack": [],
+    "defaultChecked": false
   },
   "events": {
     "system": {
@@ -139,6 +140,7 @@
     },
     "value": {
       "assetPath": "xxx",
+      "defaultRange": null,
       "display": {
         "autoRefreshHidden": false,
         "persistent": false,
@@ -252,7 +254,7 @@
       },
       "onChange": {
         "enabled": null,
-        "script": "\t\t\n\tif self.custom.session is None: return\n\tif not self.custom.session.has_key(\u0027dateRange\u0027): return\n\t\n\tdateParams \u003d self.custom.session.dateRange\n\t\n\tif dateParams[\u0027startDate\u0027] is None and dateParams[\u0027endDate\u0027] is None: self.getChild(\"root\").setRange(dateParams[\u0027selectedRange\u0027], dateParams[\u0027startDate\u0027], dateParams[\u0027endDate\u0027])\n\telse: self.params.dates \u003d {\u0027startDate\u0027: dateParams[\u0027startDate\u0027], \u0027endDate\u0027: dateParams[\u0027endDate\u0027], \u0027selectedRange\u0027: dateParams[\u0027selectedRange\u0027]}\n\t\n\treturn"
+        "script": "\t\t\n\tif self.custom.session is None: return\n\tif not self.custom.session.has_key(\u0027dateRange\u0027): return\n\t\n\tdateParams \u003d self.custom.session.dateRange\n\t\n\t# A dashboard\u0027s default range (viewParams.defaultRange, e.g. \u0027Current Shift\u0027), checked once as the selector opens: used\n\t# unless a range was picked by hand in this page. A range only stored by default (a selector opening, or another\n\t# dashboard\u0027s default) isn\u0027t a pick, so the default replaces it (868mxuty0)\n\tif not self.custom.defaultChecked:\n\t\tself.custom.defaultChecked \u003d True\n\t\tvalue \u003d self.params.value\n\t\tdefaultRange \u003d value[\u0027defaultRange\u0027] if value is not None and value.has_key(\u0027defaultRange\u0027) else None\n\t\tif defaultRange and defaultRange !\u003d dateParams[\u0027selectedRange\u0027] and not self.getChild(\"root\").rangePicked(dateParams):\n\t\t\tself.getChild(\"root\").setRange(defaultRange, None, None)\n\t\t\tself.getChild(\"root\").markDefaultRange()\n\t\t\treturn\n\t\n\tif dateParams[\u0027startDate\u0027] is None and dateParams[\u0027endDate\u0027] is None:\n\t\tself.getChild(\"root\").setRange(dateParams[\u0027selectedRange\u0027], dateParams[\u0027startDate\u0027], dateParams[\u0027endDate\u0027])\n\t\tself.getChild(\"root\").markDefaultRange()\n\telse: self.params.dates \u003d {\u0027startDate\u0027: dateParams[\u0027startDate\u0027], \u0027endDate\u0027: dateParams[\u0027endDate\u0027], \u0027selectedRange\u0027: dateParams[\u0027selectedRange\u0027]}\n\t\n\treturn"
       },
       "persistent": true
     },
@@ -300,6 +302,9 @@
     "params.value": {
       "paramDirection": "input",
       "persistent": true
+    },
+    "custom.defaultChecked": {
+      "persistent": false
     }
   },
   "props": {
@@ -358,6 +363,21 @@
             "onChange": {
               "enabled": null,
               "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.view.custom.zoomStack \u003d []\n\t\tself.view.getChild(\"root\").setRange(currentValue.value, None, None)\n\t\n\treturn"
+            }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
             }
           }
         },
@@ -476,6 +496,21 @@
             "onChange": {
               "enabled": null,
               "script": "\t\n#\tsystem.perspective.print(\"dpStartDate changed by %s\"%origin)\t\n\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.view.getChild(\"root\").setRange(\u0027Custom\u0027, self.props.value, self.view.custom.session.dateRange.endDate)\t\n\t\n\treturn"
+            }
+          },
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select From Date\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
             }
           }
         },
@@ -600,6 +635,21 @@
               "enabled": null,
               "script": "\n#\tsystem.perspective.print(\"dpStartDate changed by %s\"%origin)\t\n\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tself.view.getChild(\"root\").setRange(\u0027Custom\u0027, self.view.custom.session.dateRange.startDate, self.props.value)\n\t\n\treturn"
             }
+          },
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select To Date\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {
@@ -701,6 +751,21 @@
                     "path": "view.custom.period"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -900,7 +965,7 @@
               "shrink": 0
             },
             "props": {
-              "text": "Auto Refresh"
+              "text": "Auto refresh"
             },
             "type": "ia.display.label"
           },
@@ -929,6 +994,21 @@
                     "path": "view.custom.timer.intervalMin"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -995,7 +1075,8 @@
           "justify": "flex-end",
           "style": {
             "height": "25px",
-            "overflow": "hidden"
+            "overflow": "hidden",
+            "gap": "6px"
           }
         },
         "type": "ia.container.flex"
@@ -1028,7 +1109,7 @@
             "startDate",
             "endDate"
           ],
-          "script": "\n#\tsystem.perspective.print(\"setRange() called with %s %s %s\" %(selectedRange, startDate, endDate))\t\n\n\tif selectedRange !\u003d \u0027Custom\u0027:\n\t\tassetPath \u003d self.view.custom.session[\u0027assetPath\u0027] if self.view.custom.session.has_key(\u0027assetPath\u0027) else None\n\t\tparamsDict \u003d {\u0027assetPath\u0027: assetPath, \u0027selectedDateRange\u0027: selectedRange, \u0027clientTZ\u0027: self.session.props.device.timezone.id}\n\t\tstartDate, endDate \u003d system.kanoa.date.getDateRange(paramsDict)\n#\t\tsystem.perspective.print(\"getDateRange() called with %s returned %s %s\"%(paramsDict, startDate, endDate))\n\t\n\tif self.view.params.value.display.has_key(\u0027persistent\u0027) and not self.view.params.value.display[\u0027persistent\u0027]:\n#\t\tsystem.perspective.print(\"Setting local dates to %s %s as this is not persistent\"%(startDate, endDate))\n\t\t# selectedRange too, so the dropdown shows Custom for a picked date (868mwak13)\n\t\tself.view.custom.session.dateRange \u003d {\u0027startDate\u0027: startDate, \u0027endDate\u0027: endDate, \u0027selectedRange\u0027: selectedRange, \u0027local\u0027: self.session.props.id}\n\telse:\n#\t\tsystem.perspective.print(\"storeDateRangeSelection() called with %s %s\"%(startDate, endDate))\n\t\tsystem.kanoa.utilities.storeDateRangeSelection(self, startDate, endDate, selectedRange)\n\t\tself.view.refreshBinding(\"custom.session\")\n\t\tsystem.perspective.sendMessage(\"dateRangeSessionChanged\", {})\n\t\tsystem.perspective.sendMessage(\u0027dateSelectorUpdate\u0027, {})\n\t\n\treturn"
+          "script": "\n#\tsystem.perspective.print(\"setRange() called with %s %s %s\" %(selectedRange, startDate, endDate))\t\n\n\tif selectedRange !\u003d \u0027Custom\u0027:\n\t\tassetPath \u003d self.view.custom.session[\u0027assetPath\u0027] if self.view.custom.session.has_key(\u0027assetPath\u0027) else None\n\t\tparamsDict \u003d {\u0027assetPath\u0027: assetPath, \u0027selectedDateRange\u0027: selectedRange, \u0027clientTZ\u0027: self.session.props.device.timezone.id}\n\t\tstartDate, endDate \u003d system.kanoa.date.getDateRange(paramsDict)\n#\t\tsystem.perspective.print(\"getDateRange() called with %s returned %s %s\"%(paramsDict, startDate, endDate))\n\t\n\tif self.view.params.value.display.has_key(\u0027persistent\u0027) and not self.view.params.value.display[\u0027persistent\u0027]:\n#\t\tsystem.perspective.print(\"Setting local dates to %s %s as this is not persistent\"%(startDate, endDate))\n\t\t# selectedRange too, so the dropdown shows Custom for a picked date (868mwak13)\n\t\tself.view.custom.session.dateRange \u003d {\u0027startDate\u0027: startDate, \u0027endDate\u0027: endDate, \u0027selectedRange\u0027: selectedRange, \u0027local\u0027: self.session.props.id}\n\telse:\n#\t\tsystem.perspective.print(\"storeDateRangeSelection() called with %s %s\"%(startDate, endDate))\n\t\t# The auto refresh re-stores the same range: a range set by default stays one (markDefaultRange)\n\t\tstored \u003d self.view.custom.session[\u0027dateRange\u0027] if self.view.custom.session is not None and self.view.custom.session.has_key(\u0027dateRange\u0027) else None\n\t\tkeepDefault \u003d stored is not None and stored.has_key(\u0027byDefault\u0027) and stored[\u0027byDefault\u0027] and stored[\u0027selectedRange\u0027] \u003d\u003d selectedRange\n\t\tsystem.kanoa.utilities.storeDateRangeSelection(self, startDate, endDate, selectedRange)\n\t\tif keepDefault: self.markDefaultRange()\n\t\tself.view.refreshBinding(\"custom.session\")\n\t\tsystem.perspective.sendMessage(\"dateRangeSessionChanged\", {})\n\t\tsystem.perspective.sendMessage(\u0027dateSelectorUpdate\u0027, {})\n\t\n\treturn"
         },
         {
           "name": "incrementRange",
@@ -1036,6 +1117,18 @@
             "increment"
           ],
           "script": "\n\tif increment !\u003d 0:\n\t\tperiod \u003d self.view.custom.period\n\t\tstartDate \u003d self.view.custom.session.dateRange.startDate\n\t\tendDate \u003d self.view.custom.session.dateRange.endDate\n\t\t\n\t\tif period \u003d\u003d \u0027Day\u0027:\n\t\t\tstartDate \u003d system.date.addDays(startDate, increment)\n\t\t\tendDate \u003d system.date.addDays(endDate, increment)\n\t\telif period \u003d\u003d \u0027Week\u0027:\n\t\t\tstartDate \u003d system.date.addWeeks(startDate, increment)\n\t\t\tendDate \u003d system.date.addWeeks(endDate, increment)\n\t\telif period \u003d\u003d \u0027Month\u0027:\n\t\t\tstartDate \u003d system.date.addMonths(startDate, increment)\n\t\t\tendDate \u003d system.date.addMonths(endDate, increment)\n\t\telif period \u003d\u003d \u0027Year\u0027:\n\t\t\tstartDate \u003d system.date.addYears(startDate, increment)\n\t\t\tendDate \u003d system.date.addYears(endDate, increment)\n\t\t\t\t\t\t\n\t# Not persistent: the range is this selector\u0027s own, as in setRange (868mwak13)\n\tif self.view.params.value.display.has_key(\u0027persistent\u0027) and not self.view.params.value.display[\u0027persistent\u0027]:\n\t\tself.view.custom.session.dateRange \u003d {\u0027startDate\u0027: startDate, \u0027endDate\u0027: endDate, \u0027selectedRange\u0027: \u0027Custom\u0027, \u0027local\u0027: self.session.props.id}\n\t\treturn\n\t\n#\tsystem.perspective.print(\"calling storeDateRangeSelection() with %s %s %s\"%(startDate, endDate, selectedRange))\n\tsystem.kanoa.utilities.storeDateRangeSelection(self, startDate, endDate, \u0027Custom\u0027)\n\tself.view.refreshBinding(\"custom.session\")\n\tsystem.perspective.sendMessage(\"dateRangeSessionChanged\", {})\n\t\t\n\treturn"
+        },
+        {
+          "name": "rangePicked",
+          "params": [
+            "dateParams"
+          ],
+          "script": "\t# Whether the range was picked by hand (868mxuty0). Not persistent: a range this selector set in this session (\u0027local\u0027).\n\t# Persistent: a stored range that markDefaultRange didn\u0027t mark as set by default\n\tif dateParams is None: return False\n\tdisplay \u003d self.view.params.value.display\n\tif display.has_key(\u0027persistent\u0027) and not display[\u0027persistent\u0027]:\n\t\treturn dateParams.has_key(\u0027local\u0027) and dateParams[\u0027local\u0027] \u003d\u003d self.session.props.id\n\tif dateParams[\u0027startDate\u0027] is None and dateParams[\u0027endDate\u0027] is None: return False\n\treturn not (dateParams.has_key(\u0027byDefault\u0027) and dateParams[\u0027byDefault\u0027])"
+        },
+        {
+          "name": "markDefaultRange",
+          "params": [],
+          "script": "\t# Marks the page\u0027s stored range as set by default rather than picked (rangePicked), so a dashboard\u0027s default range can\n\t# replace it (868mxuty0). Not persistent: the range is this selector\u0027s own, so there\u0027s nothing to mark\n\tdisplay \u003d self.view.params.value.display\n\tif display.has_key(\u0027persistent\u0027) and not display[\u0027persistent\u0027]: return\n\tpageId \u003d self.page.props.pageId\n\tif \u0027/\u0027 in pageId or pageId \u003d\u003d \u0027session-props\u0027: pageId \u003d \u0027designer\u0027\n\ttry:\n\t\tself.session.custom.kanoa[pageId][\u0027selectors\u0027][\u0027dateRange\u0027][\u0027byDefault\u0027] \u003d True\n\texcept:\n\t\timport sys\n\t\tsystem.util.getLogger(\u0027kanoa.dateSelector\u0027).warn(\u0027Marking the default range failed: %s\u0027 % sys.exc_info()[1])"
         }
       ],
       "extensionFunctions": null,

@@ -690,6 +690,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Status...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -752,6 +767,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Type...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -812,6 +842,21 @@
                             "path": "view.custom.filter.scheduleTypeIdList"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Schedule Type...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -877,6 +922,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Priority...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -937,6 +997,21 @@
                             "path": "view.custom.filter.assignedTo"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Technician...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -1001,6 +1076,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Requestor...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -1049,6 +1139,21 @@
                             "path": "view.custom.filter.title"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Search by Title...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -1478,7 +1583,7 @@
                       "component": {
                         "onActionPerformed": {
                           "config": {
-                            "script": "\n\tworkOrderId \u003d self.view.custom.workOrders.selectedWorkOrderId\n\tif workOrderId is None: return\n\t\n\tdata, msg \u003d system.kanoa.cmms.exportWorkOrderTemplates({\u0027workOrderIdList\u0027: [workOrderId]})\n\tif msg:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027Export failed. %s\u0027 % msg})\n\t\treturn\n\t\n\ttemplates \u003d data[\u0027data\u0027][\u0027templates\u0027]\n\tlabel \u003d templates[0][\u0027title\u0027] if templates and templates[0][\u0027title\u0027] else \u0027Work Order Template\u0027\n\tfor character in \u0027\\\\/:*?\"\u003c\u003e|\u0027:\n\t\tlabel \u003d label.replace(character, \u0027-\u0027)\n\tfileName \u003d \u0027%s (%s).json\u0027 % (label, system.date.format(system.date.now(), \u0027yyyy-MM-dd HH:mm:ss\u0027))\n\tsystem.perspective.download(fileName, system.util.jsonEncode(data))\n\t\n\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Work order template exported\u0027})\n\treturn"
+                            "script": "\n\tworkOrderId \u003d self.view.custom.workOrders.selectedWorkOrderId\n\tif workOrderId is None: return\n\t\n\tdata, msg \u003d system.kanoa.cmms.exportWorkOrderTemplates({\u0027workOrderIdList\u0027: [workOrderId]})\n\tif msg:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\u0027Export failed. %s\u0027, self.session.props.locale) % msg})\n\t\treturn\n\t\n\ttemplates \u003d data[\u0027data\u0027][\u0027templates\u0027]\n\tlabel \u003d templates[0][\u0027title\u0027] if templates and templates[0][\u0027title\u0027] else \u0027Work Order Template\u0027\n\tfor character in \u0027\\\\/:*?\"\u003c\u003e|\u0027:\n\t\tlabel \u003d label.replace(character, \u0027-\u0027)\n\tfileName \u003d \u0027%s (%s).json\u0027 % (label, system.date.format(system.date.now(), \u0027yyyy-MM-dd HH:mm:ss\u0027))\n\tsystem.perspective.download(fileName, system.util.jsonEncode(data))\n\t\n\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Work order template exported\u0027})\n\treturn"
                           },
                           "scope": "G",
                           "type": "script"
@@ -1797,7 +1902,7 @@
         {
           "name": "deleteWorkOrder",
           "params": [],
-          "script": "\t\t\n\tuserId \u003d self.view.custom.security.userId\n\tworkOrderId \u003d self.view.custom.workOrders.selectedWorkOrderId\n\t\n\tif workOrderId is None: return\n\tsystem.perspective.print(\"deleteWorkOrder() called with %s\"%workOrderId)\n\tretVal, msg \u003d system.kanoa.cmms.deleteWorkOrder(workOrderId, userId)\n\t\t\n\tif msg: \n\t\tsystem.perspective.print(\"%s\"%msg)\n\t\tif \u0027REFERENCE constraint\u0027 in str(msg):\n\t\t\t\tmsg \u003d \"There are actual work orders using this template. Deleting this template will also delete them. Do you still wish to delete?\"\n\t\t\t\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027userResponseDeleteAll\u0027}, title\u003d\u0027Delete Work Order\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\telse:\n\t\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t delete this work order. %s\"%msg})\n\telse: \n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Work order has been deleted\u0027})\n\t\tself.view.custom.workOrders.selectedWorkOrderId \u003d None\n\t\t\n\tsystem.perspective.sendMessage(\"refreshWorkOrders\", {})\n\t\n\treturn"
+          "script": "\t\t\n\tuserId \u003d self.view.custom.security.userId\n\tworkOrderId \u003d self.view.custom.workOrders.selectedWorkOrderId\n\t\n\tif workOrderId is None: return\n\tsystem.perspective.print(\"deleteWorkOrder() called with %s\"%workOrderId)\n\tretVal, msg \u003d system.kanoa.cmms.deleteWorkOrder(workOrderId, userId)\n\t\t\n\tif msg: \n\t\tsystem.perspective.print(\"%s\"%msg)\n\t\tif \"It\u0027s used elsewhere, so it can\u0027t be deleted\" in str(msg):\n\t\t\t\tmsg \u003d \"There are actual work orders using this template. Deleting this template will also delete them. Do you still wish to delete?\"\n\t\t\t\tsystem.perspective.openPopup(\"UserConfirmPopup\", \"kanoa/core/templates/inputs/confirm\",  {\u0027text\u0027:msg, \u0027messageHandler\u0027:\u0027userResponseDeleteAll\u0027}, title\u003d\u0027Delete Work Order\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\telse:\n\t\t\tself.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t delete this work order. %s\", self.session.props.locale)%msg})\n\telse: \n\t\tself.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Work order has been deleted\u0027})\n\t\tself.view.custom.workOrders.selectedWorkOrderId \u003d None\n\t\t\n\tsystem.perspective.sendMessage(\"refreshWorkOrders\", {})\n\t\n\treturn"
         },
         {
           "name": "getFilteredWorkOrders",

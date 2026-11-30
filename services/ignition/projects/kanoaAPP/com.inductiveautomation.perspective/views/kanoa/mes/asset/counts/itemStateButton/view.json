@@ -88,7 +88,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t#The state\u0027s class path (its category), e.g. Quality > Coating\n\treturn (value[\u0027itemStateClassPath\u0027] or \u0027\u0027).replace(\u0027\\\\\u0027, \u0027 > \u0027)",
+                      "code": "\t#The state\u0027s class path (its category), e.g. Quality > Coating, a section at a time in the session\u0027s language\n\treturn system.kanoa.utilities.formatPath(value[\u0027itemStateClassPath\u0027], {\u0027locale\u0027: self.session.props.locale}) if value[\u0027itemStateClassPath\u0027] else \u0027\u0027",
                       "type": "script"
                     }
                   ],
@@ -242,7 +242,7 @@
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\tcategory \u003d (value[\u0027itemStateClassPath\u0027] or \u0027\u0027).replace(\u0027\\\\\u0027, \u0027 > \u0027)\n\treturn \u0027%s > %s\u0027 % (category, value[\u0027itemStateName\u0027]) if category else (value[\u0027itemStateName\u0027] or \u0027\u0027)",
+                  "code": "\tlocale \u003d self.session.props.locale\n\tcategory \u003d system.kanoa.utilities.formatPath(value[\u0027itemStateClassPath\u0027], {\u0027locale\u0027: locale}) if value[\u0027itemStateClassPath\u0027] else \u0027\u0027\n\tname \u003d system.util.translate(value[\u0027itemStateName\u0027], locale) if value[\u0027itemStateName\u0027] else \u0027\u0027\n\treturn \u0027%s > %s\u0027 % (category, name) if category else name",
                   "type": "script"
                 }
               ],

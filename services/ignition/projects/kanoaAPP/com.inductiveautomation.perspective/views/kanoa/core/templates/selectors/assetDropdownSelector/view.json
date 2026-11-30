@@ -66,7 +66,7 @@
             "classes": "kanoa/font/default"
           }, 
           "placeholder": {
-            "text": "Select Asset..."
+            "text": "Select Asset"
           }
         }, 
         "meta": {
@@ -94,6 +94,21 @@
                 "bidirectional": true, 
                 "path": "view.params.selectedPath"
               }
+            }
+          }, 
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              }, 
+              "overlayOptOut": true, 
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session's language (Perspective shows the prop as it is)\n\treturn system.util.translate('Select Asset', value)", 
+                  "type": "script"
+                }
+              ], 
+              "type": "property"
             }
           }
         }

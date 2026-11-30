@@ -671,7 +671,7 @@
                     "enabled": true,
                     "location": "bottom-left",
                     "sustain": 0,
-                    "text": "Shows Checks that are currently active. When enabled, this screen will be automatically updated whenever the active status of a check changes"
+                    "text": "Shows active checks only, and updates when a check\u0027s active status changes."
                   }
                 },
                 "position": {
@@ -836,6 +836,21 @@
                         "path": "view.custom.filters.assetGroupName"
                       },
                       "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }

@@ -583,7 +583,7 @@
                           "tooltip": {
                             "enabled": true,
                             "location": "center-left",
-                            "text": "ProcedureId"
+                            "text": "Procedure ID"
                           }
                         },
                         "position": {

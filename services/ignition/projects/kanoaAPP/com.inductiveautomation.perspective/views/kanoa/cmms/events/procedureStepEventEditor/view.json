@@ -343,7 +343,7 @@
       },
       "onChange": {
         "enabled": null,
-        "script": "\t\n\tif origin \u003d\u003d \u0027BindingWriteback\u0027:\n\t\tinfo \u003d dict(self.custom.procedureStepEventInfo)\n\t\t\n\t\tkeysToKeep \u003d {\u0027workOrderEventId\u0027, \u0027procedureStepEventId\u0027, \u0027procedureStepId\u0027, \u0027actualMinutes\u0027, \u0027completed\u0027, \u0027comment\u0027}\n\t\tprocedureStepEventInfo \u003d {k: info[k] for k in keysToKeep if k in info}\n\t\t\n\t\tif procedureStepEventInfo[\u0027procedureStepEventId\u0027] is None: retVal, msg \u003d system.kanoa.cmms.addProcedureStepEvent(procedureStepEventInfo, self.custom.security.userId)\n\t\telse: retVal, msg \u003d system.kanoa.cmms.updateProcedureStepEvent(procedureStepEventInfo, self.custom.security.userId)\n\t\t\n\t\tif msg: system.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t update this step. %s\"%msg})\n\t\telse: system.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \"Step has been updated\"})\n\t\tsystem.perspective.sendMessage(\u0027procedureStepUpdate\u0027, {})\n\t\t\n\treturn"
+        "script": "\t\n\t#Another step: start on its first check (the check tab index used to carry over from the last step)\n\tdef stepId(qv):\n\t\ttry: return qv.value[\u0027procedureStepId\u0027]\n\t\texcept: return None\n\tif origin \u003d\u003d \u0027Binding\u0027 and stepId(previousValue) !\u003d stepId(currentValue):\n\t\tself.custom.tabs.tabIndex \u003d 0\n\t\n\tif origin \u003d\u003d \u0027BindingWriteback\u0027:\n\t\tinfo \u003d dict(self.custom.procedureStepEventInfo)\n\t\t\n\t\tkeysToKeep \u003d {\u0027workOrderEventId\u0027, \u0027procedureStepEventId\u0027, \u0027procedureStepId\u0027, \u0027actualMinutes\u0027, \u0027completed\u0027, \u0027comment\u0027}\n\t\tprocedureStepEventInfo \u003d {k: info[k] for k in keysToKeep if k in info}\n\t\t\n\t\t#The step\u0027s event for this work order: there can be only one (a unique key on workOrderEventId and procedureStepId), so use the\n\t\t#one an earlier check or a stale screen already made before adding it\n\t\tdef stepEventId(workOrderEventId, procedureStepId):\n\t\t\treturn system.kanoa.utilities.getFieldValue(\u0027procedureStepEventId\u0027, system.kanoa.cmms.getProcedureStepEvents({\u0027workOrderEventId\u0027: workOrderEventId, \u0027procedureStepId\u0027: procedureStepId}))\n\t\tif procedureStepEventInfo[\u0027procedureStepEventId\u0027] is None:\n\t\t\tprocedureStepEventInfo[\u0027procedureStepEventId\u0027] \u003d stepEventId(procedureStepEventInfo[\u0027workOrderEventId\u0027], procedureStepEventInfo[\u0027procedureStepId\u0027])\n\t\tif procedureStepEventInfo[\u0027procedureStepEventId\u0027] is None:\n\t\t\tretVal, msg \u003d system.kanoa.cmms.addProcedureStepEvent(procedureStepEventInfo, self.custom.security.userId)\n\t\t\t#Keep the new id, so the next change updates it instead of adding it again\n\t\t\tif retVal is not None: self.custom.procedureStepEventInfo.procedureStepEventId \u003d retVal\n\t\telse:\n\t\t\tretVal, msg \u003d system.kanoa.cmms.updateProcedureStepEvent(procedureStepEventInfo, self.custom.security.userId)\n\t\t\tif info.get(\u0027procedureStepEventId\u0027) is None: self.custom.procedureStepEventInfo.procedureStepEventId \u003d procedureStepEventInfo[\u0027procedureStepEventId\u0027]\n\t\t\n\t\t#Only warnings and errors, each replacing the last\n\t\tif msg:\n\t\t\tsystem.kanoa.toast.dismiss({\u0027id\u0027: \u0027procedureStep\u0027})\n\t\t\tsystem.kanoa.toast.show({\u0027id\u0027: \u0027procedureStep\u0027, \u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t update this step. %s\"%msg})\n\t\tsystem.perspective.sendMessage(\u0027procedureStepUpdate\u0027, {})\n\t\t\n\treturn"
       },
       "persistent": true
     },
@@ -445,12 +445,66 @@
   "root": {
     "children": [
       {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\t\n\tself.view.custom.display.showDetail \u003d not self.view.custom.display.showDetail\n\t\n\treturn"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "btnExpand"
+        },
+        "position": {
+          "basis": "30px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.image.icon.path": {
+            "binding": {
+              "config": {
+                "path": "view.custom.display.showDetail"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\treturn \u0027material/keyboard_arrow_up\u0027 if value else \u0027material/keyboard_arrow_down\u0027",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "image": {
+            "icon": {},
+            "width": 35
+          },
+          "style": {
+            "classes": "kanoa/button/flatIcon",
+            "height": "30px",
+            "position": "absolute",
+            "right": "0px",
+            "top": "0px",
+            "zIndex": 1
+          },
+          "text": ""
+        },
+        "type": "ia.input.button"
+      },
+      {
         "children": [
           {
             "meta": {
               "name": "lblStepName"
             },
             "position": {
+              "display": false,
               "grow": 1
             },
             "propConfig": {
@@ -557,6 +611,7 @@
             },
             "position": {
               "basis": "25px",
+              "display": false,
               "shrink": 0
             },
             "propConfig": {
@@ -597,6 +652,7 @@
             },
             "position": {
               "basis": "25px",
+              "display": false,
               "shrink": 0
             },
             "propConfig": {
@@ -625,55 +681,6 @@
               }
             },
             "type": "ia.display.label"
-          },
-          {
-            "events": {
-              "component": {
-                "onActionPerformed": {
-                  "config": {
-                    "script": "\t\n\tself.view.custom.display.showDetail \u003d not self.view.custom.display.showDetail\n\t\n\treturn"
-                  },
-                  "scope": "G",
-                  "type": "script"
-                }
-              }
-            },
-            "meta": {
-              "name": "btnExpand"
-            },
-            "position": {
-              "basis": "30px",
-              "shrink": 0
-            },
-            "propConfig": {
-              "props.image.icon.path": {
-                "binding": {
-                  "config": {
-                    "path": "view.custom.display.showDetail"
-                  },
-                  "overlayOptOut": true,
-                  "transforms": [
-                    {
-                      "code": "\treturn \u0027material/keyboard_arrow_up\u0027 if value else \u0027material/keyboard_arrow_down\u0027",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property"
-                }
-              }
-            },
-            "props": {
-              "image": {
-                "icon": {},
-                "width": 35
-              },
-              "style": {
-                "classes": "kanoa/button/flatIcon",
-                "height": "30px"
-              },
-              "text": ""
-            },
-            "type": "ia.input.button"
           }
         ],
         "meta": {
@@ -682,8 +689,26 @@
         "position": {
           "shrink": 0
         },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.checks"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#Only for a step with no checks, for its Completed checkbox; a step with checks completes through them\n\treturn len(value or []) \u003d\u003d 0",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
         "props": {
           "alignItems": "center",
+          "justify": "flex-start",
           "style": {
             "gap": "10px",
             "padding": "5px"
@@ -697,12 +722,31 @@
             "children": [
               {
                 "meta": {
-                  "name": "mdDescription"
+                  "name": "mdDescription",
+                  "tooltip": {
+                    "enabled": true,
+                    "location": "bottom"
+                  }
                 },
                 "position": {
                   "grow": 1
                 },
                 "propConfig": {
+                  "meta.tooltip.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.procedureStepEventInfo"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The ids the line no longer shows as boxes\n\tif not value: return \u0027\u0027\n\treturn u\u0027 \\u00b7 \u0027.join(\u0027%s %s\u0027 % (k, value[k]) for k in [\u0027procedureStepEventId\u0027, \u0027procedureStepId\u0027] if value[k] is not None)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
                   "props.source": {
                     "binding": {
                       "config": {
@@ -1172,7 +1216,8 @@
       "direction": "column",
       "style": {
         "classes": "kanoa/font/default",
-        "margin": "5px"
+        "margin": "5px",
+        "position": "relative"
       }
     },
     "scripts": {

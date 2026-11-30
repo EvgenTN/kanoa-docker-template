@@ -551,7 +551,7 @@
         {
           "messageType": "stepCheckEventUpdated",
           "pageScope": true,
-          "script": "\t\n\tsystem.perspective.print(\"stepCheckEventUpdated() msg rcvd with %s\"%payload)\n\tself.view.refreshBinding(\"custom.checks\")\n\t\n\treturn",
+          "script": "\t\n\tsystem.perspective.print(\"stepCheckEventUpdated() msg rcvd with %s\"%payload)\n\tself.view.refreshBinding(\"custom.checks\")\n\t#The check may have made its step\u0027s event: the steps again too, so the step editor isn\u0027t handed the step without its id\n\tself.view.refreshBinding(\"custom.procedureStepEvents\")\n\t\n\treturn",
           "sessionScope": false,
           "viewScope": false
         },

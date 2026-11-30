@@ -5,22 +5,8 @@
     },
     "filter": {
       "assetId": null,
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1763920357776
-        ],
-        "$ts": 1763893902000
-      },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1763920345601
-        ],
-        "$ts": 1763838869000
-      }
+      "endDate": null,
+      "startDate": null
     },
     "oeeThresholds": {
       "a": 0.8,
@@ -36,22 +22,8 @@
   "params": {
     "data": {
       "assetId": null,
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1763920357776
-        ],
-        "$ts": 1763893902000
-      },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1763920345601
-        ],
-        "$ts": 1763838869000
-      }
+      "endDate": null,
+      "startDate": null
     }
   },
   "propConfig": {
@@ -65,7 +37,7 @@
         },
         "transforms": [
           {
-            "code": "\t\n\tnumHours \u003d system.date.hoursBetween(value[\u0027startDate\u0027], value[\u0027endDate\u0027])\n\tself.custom.data.interval \u003d \u0027Hour\u0027 if numHours \u003c\u003d 60 else \u0027Day\u0027\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getOEEDataByInterval(value[\u0027assetId\u0027], value[\u0027startDate\u0027], value[\u0027endDate\u0027], self.custom.data.interval))",
+            "code": "\t# The view opens before the screen has passed the asset and range (and saves none), so wait for them: a run\n\t# on missing values errored and flashed the chart\u0027s red overlay\n\tif value is None or value[\u0027assetId\u0027] is None or value[\u0027startDate\u0027] is None or value[\u0027endDate\u0027] is None: return []\n\tnumHours \u003d system.date.hoursBetween(value[\u0027startDate\u0027], value[\u0027endDate\u0027])\n\tself.custom.data.interval \u003d \u0027Hour\u0027 if numHours \u003c\u003d 60 else \u0027Day\u0027\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getOEEDataByInterval(value[\u0027assetId\u0027], value[\u0027startDate\u0027], value[\u0027endDate\u0027], self.custom.data.interval))",
             "type": "script"
           }
         ],
@@ -79,7 +51,7 @@
         },
         "transforms": [
           {
-            "code": "\t\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getOEESummary({\u0027assetId\u0027:value.assetId or -1, \u0027startDate\u0027: value.startDate, \u0027endDate\u0027: value.endDate}),0)",
+            "code": "\t# The view opens before the screen has passed the asset and range (and saves none), so wait for them: a run\n\t# on missing values errored and flashed the chart\u0027s red overlay\n\tif value is None or value[\u0027startDate\u0027] is None or value[\u0027endDate\u0027] is None: return {}\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getOEESummary({\u0027assetId\u0027:value.assetId or -1, \u0027startDate\u0027: value.startDate, \u0027endDate\u0027: value.endDate}),0)",
             "type": "script"
           }
         ],
@@ -104,7 +76,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\treturn system.kanoa.asset.getAssetOEEThresholds({\u0027assetId\u0027: value})",
+            "code": "\tif value is None: return self.custom.oeeThresholds\n\treturn system.kanoa.asset.getAssetOEEThresholds({\u0027assetId\u0027: value})",
             "type": "script"
           }
         ],
@@ -206,7 +178,8 @@
               "toolbar": {
                 "show": true
               },
-              "type": "bar"
+              "type": "bar",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif"
             },
             "dataLabels": {
               "enabled": false
@@ -241,12 +214,17 @@
               "max": 100,
               "min": 0,
               "title": {
-                "text": "OEE %"
+                "text": "OEE %",
+                "style": {
+                  "fontSize": "12px",
+                  "fontWeight": 500
+                }
               }
             }
           },
           "style": {
-            "classes": "kanoa/container"
+            "classes": "kanoa/container",
+            "borderStyle": "none"
           },
           "type": "bar"
         },

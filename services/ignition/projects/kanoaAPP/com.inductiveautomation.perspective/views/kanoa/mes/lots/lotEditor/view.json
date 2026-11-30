@@ -377,7 +377,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\n\tdata \u003d system.kanoa.item.getItemUnits({\u0027enabled\u0027:True})\n\treturn [{\u0027label\u0027: row[\u0027itemUnitName\u0027], \u0027value\u0027: row[\u0027itemUnitId\u0027]} for row in system.dataset.toPyDataSet(data)]",
+                      "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\n\tdata \u003d system.kanoa.item.getItemUnits({\u0027enabled\u0027:True})\n\treturn [{\u0027label\u0027: trUnit(row[\u0027itemUnitName\u0027]), \u0027value\u0027: row[\u0027itemUnitId\u0027]} for row in system.dataset.toPyDataSet(data)]",
                       "type": "script"
                     }
                   ],
@@ -396,6 +396,21 @@
                 "onChange": {
                   "enabled": null,
                   "script": "\t\n\treturn"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -502,6 +517,21 @@
                       },
                       "type": "property"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -594,6 +624,12 @@
                       "config": {
                         "expression": "coalesce({view.params.stock.itemUnitName}, \u0027\u0027) + \u0027 (\u0027 + coalesce({view.params.stock.lotStateName}, \u0027\u0027) + if(isNull({view.params.stock.lotStateReasonName}), \u0027\u0027, \u0027 / \u0027 + {view.params.stock.lotStateReasonName}) + \u0027)\u0027"
                       },
+                      "transforms": [
+                        {
+                          "code": "\t#The unit\u0027s name in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored name is unchanged\n\ttry: unit \u003d self.view.params.stock.itemUnitName\n\texcept: unit \u003d None\n\tif unit and value.startswith(unit): return system.util.translate(unit, self.session.props.locale) + value[len(unit):]\n\treturn value",
+                          "type": "script"
+                        }
+                      ],
                       "type": "expr"
                     }
                   }
@@ -652,6 +688,21 @@
                         "bidirectional": true,
                         "path": "view.custom.stock.comment"
                       },
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Why the quantity or location changed (optional)\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }
@@ -903,7 +954,7 @@
         {
           "name": "save",
           "params": [],
-          "script": "\t# Save the lot, then any change to its stock: a new quantity as an Adjust operation, a new location as a Transfer\n\tuserId \u003d system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tdef toast(kind, message):\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: kind, \u0027message\u0027: message})\n\n\tlotInfo \u003d self.view.custom.lotInfo\n\tlotChanged \u003d self.view.custom.lotChanged\n\tmsg \u003d None\n\tif not lotInfo[\u0027lotId\u0027]:\n\t\tlotId, msg \u003d system.kanoa.lot.addLot(lotInfo, userId)\n\telif lotChanged:\n\t\tretVal, msg \u003d system.kanoa.lot.updateLot(lotInfo, userId)\n\tif msg:\n\t\ttoast(\u0027warning\u0027, \u0027Lot was not saved. %s\u0027 % msg)\n\t\treturn False\n\n\tmsg, adjusted, selectLot \u003d self.adjustStock(userId)\n\tsystem.perspective.sendMessage(\u0027lotUpdate\u0027, {\u0027selectLot\u0027: selectLot})\n\tif msg:\n\t\ttoast(\u0027warning\u0027, \u0027The lot was saved, but its stock was not fully updated. %s\u0027 % msg)\n\t\treturn False\n\tif lotChanged and adjusted:\n\t\ttoast(\u0027success\u0027, \u0027Lot has been saved, and its stock updated\u0027)\n\telif adjusted:\n\t\ttoast(\u0027success\u0027, \u0027Stock has been updated\u0027)\n\telif lotChanged or not lotInfo[\u0027lotId\u0027]:\n\t\ttoast(\u0027success\u0027, \u0027Lot has been saved\u0027)\n\telse:\n\t\ttoast(\u0027info\u0027, \u0027Nothing changed\u0027)\n\treturn True"
+          "script": "\t# Save the lot, then any change to its stock: a new quantity as an Adjust operation, a new location as a Transfer\n\tuserId \u003d system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tdef toast(kind, message):\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: kind, \u0027message\u0027: message})\n\n\tlotInfo \u003d self.view.custom.lotInfo\n\tlotChanged \u003d self.view.custom.lotChanged\n\tmsg \u003d None\n\tif not lotInfo[\u0027lotId\u0027]:\n\t\tlotId, msg \u003d system.kanoa.lot.addLot(lotInfo, userId)\n\telif lotChanged:\n\t\tretVal, msg \u003d system.kanoa.lot.updateLot(lotInfo, userId)\n\tif msg:\n\t\ttoast(\u0027warning\u0027, system.util.translate(\u0027Lot was not saved. %s\u0027, self.session.props.locale) % msg)\n\t\treturn False\n\n\tmsg, adjusted, selectLot \u003d self.adjustStock(userId)\n\tsystem.perspective.sendMessage(\u0027lotUpdate\u0027, {\u0027selectLot\u0027: selectLot})\n\tif msg:\n\t\ttoast(\u0027warning\u0027, system.util.translate(\u0027The lot was saved, but its stock was not fully updated. %s\u0027, self.session.props.locale) % msg)\n\t\treturn False\n\tif lotChanged and adjusted:\n\t\ttoast(\u0027success\u0027, \u0027Lot has been saved, and its stock updated\u0027)\n\telif adjusted:\n\t\ttoast(\u0027success\u0027, \u0027Stock has been updated\u0027)\n\telif lotChanged or not lotInfo[\u0027lotId\u0027]:\n\t\ttoast(\u0027success\u0027, \u0027Lot has been saved\u0027)\n\telse:\n\t\ttoast(\u0027info\u0027, \u0027Nothing changed\u0027)\n\treturn True"
         },
         {
           "name": "adjustStock",

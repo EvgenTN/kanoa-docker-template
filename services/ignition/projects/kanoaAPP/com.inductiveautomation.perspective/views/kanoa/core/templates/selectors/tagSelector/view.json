@@ -44,7 +44,24 @@
               },
               "deferUpdates": false
             },
-            "type": "ia.input.text-field"
+            "type": "ia.input.text-field",
+            "propConfig": {
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Filter tags by name...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            }
           },
           {
             "meta": {
@@ -295,7 +312,7 @@
                 "tail": false,
                 "enabled": true,
                 "location": "top-left",
-                "text": "Seelct Tag"
+                "text": "Select tag"
               },
               "domId": "btnSelect",
               "name": "btnSelect"
@@ -384,7 +401,7 @@
           "params": [
             "path"
           ],
-          "script": "\t# One level of the tag tree: the folders (and UDT instances) under path, then its tags, each by name. A folder gets a\n\t# placeholder child, so it can be opened; opening it reads its contents (the tree\u0027s onToggle). path \u0027\u0027 lists the providers.\n\t# Only the levels opened are ever read: the selector used to read every tag in every provider up front, which on a big\n\t# gateway took gigabytes of the gateway\u0027s memory once the tree was expanded (ClickUp 868mw4ex6)\n\texcluded \u003d [\u0027[system]\u0027, \u0027[kanoames]\u0027, \u0027[default]\u0027, \u0027[kanoa]kanoa\u0027]\t# lower case\n\tresults \u003d system.tag.browse(path, {\u0027maxResults\u0027: 1000}).getResults() or []\n\t# The folders with a tag that can be picked below them (custom.tagIndex); others would open empty\n\twithTags \u003d set([str(f) for f in (self.view.custom.tagIndex.folders or [])])\n\tfolders, tags \u003d [], []\n\tfor r in results:\n\t\tname \u003d str(r[\u0027name\u0027])\n\t\tfull \u003d (\u0027[%s]\u0027 % name) if path \u003d\u003d \u0027\u0027 else str(r[\u0027fullPath\u0027])\n\t\tif name \u003d\u003d \u0027_types_\u0027 or full.lower() in excluded: continue\n\t\t# Our own assetOEE instances (each asset\u0027s Line) aren\u0027t for picking\n\t\tif str(r.get(\u0027typeId\u0027) or \u0027\u0027).lower() \u003d\u003d \u0027kanoa/assetoee\u0027: continue\n\t\t# Only atomic tags can be picked; folders and UDT instances open; anything else (an empty folder too, which the browse\n\t\t# reports with no children) is left out\n\t\ttagType \u003d str(r[\u0027tagType\u0027])\n\t\tif path \u003d\u003d \u0027\u0027 or tagType in (\u0027Folder\u0027, \u0027UdtInstance\u0027, \u0027Provider\u0027):\n\t\t\tif full.lower() not in withTags: continue\n\t\t\tfolders.append({\u0027id\u0027: full, \u0027label\u0027: name, \u0027expanded\u0027: False, \u0027data\u0027: {\u0027folder\u0027: full, \u0027loaded\u0027: False},\n\t\t\t\t\u0027children\u0027: [{\u0027id\u0027: full + \u0027/~loading\u0027, \u0027label\u0027: \u0027Loading...\u0027, \u0027disabled\u0027: True, \u0027children\u0027: None, \u0027data\u0027: {}}]})\n\t\telif tagType \u003d\u003d \u0027AtomicTag\u0027:\n\t\t\ttags.append({\u0027id\u0027: full, \u0027label\u0027: name, \u0027children\u0027: None, \u0027icon\u0027: {\u0027path\u0027: \u0027material/local_offer\u0027}, \u0027data\u0027: {\u0027tagPath\u0027: full}})\n\tkey \u003d lambda n: n[\u0027label\u0027].lower()\n\treturn sorted(folders, key\u003dkey) + sorted(tags, key\u003dkey)"
+          "script": "\t# One level of the tag tree: the folders (and UDT instances) under path, then its tags, each by name. A folder gets a\n\t# placeholder child, so it can be opened; opening it reads its contents (the tree\u0027s onToggle). path \u0027\u0027 lists the providers.\n\t# Only the levels opened are ever read: the selector used to read every tag in every provider up front, which on a big\n\t# gateway took gigabytes of the gateway\u0027s memory once the tree was expanded (ClickUp 868mw4ex6)\n\texcluded \u003d [\u0027[system]\u0027, \u0027[kanoames]\u0027, \u0027[default]\u0027, \u0027[kanoa]kanoa\u0027]\t# lower case\n\tresults \u003d system.tag.browse(path, {\u0027maxResults\u0027: 1000}).getResults() or []\n\t# The folders with a tag that can be picked below them (custom.tagIndex); others would open empty\n\twithTags \u003d set([str(f) for f in (self.view.custom.tagIndex.folders or [])])\n\tfolders, tags \u003d [], []\n\tfor r in results:\n\t\tname \u003d str(r[\u0027name\u0027])\n\t\tfull \u003d (\u0027[%s]\u0027 % name) if path \u003d\u003d \u0027\u0027 else str(r[\u0027fullPath\u0027])\n\t\tif name \u003d\u003d \u0027_types_\u0027 or full.lower() in excluded: continue\n\t\t# Our own assetOEE instances (each asset\u0027s Line) aren\u0027t for picking\n\t\tif str(r.get(\u0027typeId\u0027) or \u0027\u0027).lower() \u003d\u003d \u0027kanoa/assetoee\u0027: continue\n\t\t# Only atomic tags can be picked; folders and UDT instances open; anything else (an empty folder too, which the browse\n\t\t# reports with no children) is left out\n\t\ttagType \u003d str(r[\u0027tagType\u0027])\n\t\tif path \u003d\u003d \u0027\u0027 or tagType in (\u0027Folder\u0027, \u0027UdtInstance\u0027, \u0027Provider\u0027):\n\t\t\tif full.lower() not in withTags: continue\n\t\t\tfolders.append({\u0027id\u0027: full, \u0027label\u0027: name, \u0027expanded\u0027: False, \u0027data\u0027: {\u0027folder\u0027: full, \u0027loaded\u0027: False},\n\t\t\t\t\u0027children\u0027: [{\u0027id\u0027: full + \u0027/~loading\u0027, \u0027label\u0027: \u0027Loading\u0027, \u0027disabled\u0027: True, \u0027children\u0027: None, \u0027data\u0027: {}}]})\n\t\telif tagType \u003d\u003d \u0027AtomicTag\u0027:\n\t\t\ttags.append({\u0027id\u0027: full, \u0027label\u0027: name, \u0027children\u0027: None, \u0027icon\u0027: {\u0027path\u0027: \u0027material/local_offer\u0027}, \u0027data\u0027: {\u0027tagPath\u0027: full}})\n\tkey \u003d lambda n: n[\u0027label\u0027].lower()\n\treturn sorted(folders, key\u003dkey) + sorted(tags, key\u003dkey)"
         },
         {
           "name": "plain",

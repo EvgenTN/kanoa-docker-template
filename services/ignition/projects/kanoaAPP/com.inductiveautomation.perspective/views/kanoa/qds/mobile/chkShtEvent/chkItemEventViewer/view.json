@@ -277,7 +277,7 @@
                 "binding": {
                   "transforms": [
                     {
-                      "code": "\treturn value if value is not None else ''", 
+                      "code": "\treturn system.util.translate(value, self.session.props.locale) if value else ''", 
                       "type": "script"
                     }
                   ], 
@@ -371,6 +371,22 @@
                 }, 
                 "position": {
                   "shrink": 0
+                }, 
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      }, 
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate('min', value) or 'min') + ':'", 
+                          "type": "script"
+                        }
+                      ], 
+                      "type": "property"
+                    }
+                  }
                 }
               }, 
               {
@@ -428,6 +444,22 @@
                 }, 
                 "position": {
                   "shrink": 0
+                }, 
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      }, 
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate('max', value) or 'max') + ':'", 
+                          "type": "script"
+                        }
+                      ], 
+                      "type": "property"
+                    }
+                  }
                 }
               }, 
               {
@@ -485,6 +517,22 @@
                 }, 
                 "position": {
                   "shrink": 0
+                }, 
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      }, 
+                      "transforms": [
+                        {
+                          "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate('mean', value) or 'mean') + ':'", 
+                          "type": "script"
+                        }
+                      ], 
+                      "type": "property"
+                    }
+                  }
                 }
               }, 
               {

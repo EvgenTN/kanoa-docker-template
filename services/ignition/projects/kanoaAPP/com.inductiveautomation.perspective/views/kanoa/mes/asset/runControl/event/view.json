@@ -275,7 +275,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\t\n\tname \u003d value[\u0027params\u0027].scheduleBlockName or \u0027\u0027\n\teventType \u003d value[\u0027params\u0027].modeName or \u0027\u0027\n\treturn eventType + \" - \" + str(name) if name !\u003d \u0027\u0027 else eventType",
+                          "code": "\t\n\tname \u003d value[\u0027params\u0027].scheduleBlockName or \u0027\u0027\n\teventType \u003d value[\u0027params\u0027].modeName or \u0027\u0027\n\treturn eventType + \" - \" + unicode(name) if name !\u003d \u0027\u0027 else eventType",
                           "type": "script"
                         }
                       ],
@@ -350,7 +350,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\tproductInfo \u003d \u0027\u0027\n\t\n\tif value[\u0027modeName\u0027] \u003d\u003d \u0027Production\u0027 and value[\u0027itemName\u0027] is not None:\n\t\tproductInfo \u003d \u0027{:s}\u0027.format(str(value[\u0027itemName\u0027]))\n\t\tif value[\u0027workOrderId\u0027]: return \"%s - %s (%s)\"%(value[\u0027workOrderName\u0027], productInfo, value[\u0027workOrderStatusName\u0027])\n\treturn productInfo\t",
+                          "code": "\n\tproductInfo \u003d \u0027\u0027\n\t\n\tif value[\u0027modeName\u0027] \u003d\u003d \u0027Production\u0027 and value[\u0027itemName\u0027] is not None:\n\t\t#unicode, not str(): the gateway\u0027s default encoding is UTF-8, so str() turned a name\u0027s non-ASCII characters into\n\t\t#their bytes (a degree sign showed as A-circumflex and a degree sign)\n\t\tproductInfo \u003d unicode(value[\u0027itemName\u0027])\n\t\t#The item\u0027s description after its name (an item code alone doesn\u0027t say what\u0027s being made), unless it has none\n\t\tdescription \u003d (value[\u0027itemDescription\u0027] or \u0027\u0027).strip() if value.has_key(\u0027itemDescription\u0027) else \u0027\u0027\n\t\tif description and description !\u003d productInfo: productInfo \u003d \u0027%s | %s\u0027 % (productInfo, description)\n\t\tif value[\u0027workOrderId\u0027]: return \"%s - %s (%s)\"%(value[\u0027workOrderName\u0027], productInfo, value[\u0027workOrderStatusName\u0027])\n\treturn productInfo\t",
                           "type": "script"
                         }
                       ],
@@ -597,7 +597,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\treturn value or \u0027\u0027",
+                                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn trUnit(value)",
                                   "type": "script"
                                 }
                               ],
@@ -704,7 +704,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\treturn value or \u0027\u0027",
+                                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn trUnit(value)",
                                   "type": "script"
                                 }
                               ],
@@ -808,7 +808,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\treturn value or \u0027\u0027",
+                                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn trUnit(value)",
                                   "type": "script"
                                 }
                               ],
@@ -913,7 +913,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\treturn value or \u0027\u0027",
+                                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn trUnit(value)",
                                   "type": "script"
                                 }
                               ],

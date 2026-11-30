@@ -130,7 +130,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\t\n\titem \u003d \"%s - %s\"%(value[\u0027workOrderTitle\u0027], value[\u0027itemName\u0027]) if value[\u0027workOrderTitle\u0027] is not None else value[\u0027itemName\u0027] or \u0027\u0027\n\tqty \u003d \"%s %s\"%(value[\u0027schedQty\u0027] or \u0027\u0027, value[\u0027itemUnitName\u0027] or \u0027units\u0027) if value[\u0027schedQty\u0027] is not None else \u0027\u0027\n\treturn \"%s %s\"%(item, qty)",
+                          "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\t\n\titem \u003d \"%s - %s\"%(value[\u0027workOrderTitle\u0027], value[\u0027itemName\u0027]) if value[\u0027workOrderTitle\u0027] is not None else value[\u0027itemName\u0027] or \u0027\u0027\n\tqty \u003d \"%s %s\"%(value[\u0027schedQty\u0027] or \u0027\u0027, trUnit(value[\u0027itemUnitName\u0027] or \u0027units\u0027)) if value[\u0027schedQty\u0027] is not None else \u0027\u0027\n\treturn \"%s %s\"%(item, qty)",
                           "type": "script"
                         }
                       ],
@@ -319,7 +319,7 @@
                   },
                   "transforms": [
                     {
-                      "code": "\tstartDate \u003d dict(value).get(\u0027startDate\u0027)\n\tif not startDate:\n\t\treturn \u0027\u0027\n\tfrom java.text import SimpleDateFormat\n\tfrom java.util import TimeZone\n\tfmt \u003d SimpleDateFormat(system.kanoa.date.localizeDateFormat(\"MM-dd-yy hh:mma\", self.session.props.locale))\n\tfmt.setTimeZone(TimeZone.getTimeZone(self.session.props.device.timezone.id))\n\treturn \"Start %s\" % fmt.format(startDate)",
+                      "code": "\tstartDate \u003d dict(value).get(\u0027startDate\u0027)\n\tif not startDate:\n\t\treturn \u0027\u0027\n\tfrom java.text import SimpleDateFormat\n\tfrom java.util import TimeZone, Locale\n\t#In the session\u0027s language: the phrase, and AM/PM\n\tfmt \u003d SimpleDateFormat(system.kanoa.date.localizeDateFormat(\"MM-dd-yy hh:mma\", self.session.props.locale), Locale.forLanguageTag(str(self.session.props.locale or \u0027en-US\u0027).replace(\u0027_\u0027, \u0027-\u0027)))\n\tfmt.setTimeZone(TimeZone.getTimeZone(self.session.props.device.timezone.id))\n\treturn (system.util.translate(\u0027Start {time}\u0027, self.session.props.locale) or \u0027Start {time}\u0027).replace(\u0027{time}\u0027, fmt.format(startDate))",
                       "type": "script"
                     }
                   ],
@@ -366,7 +366,7 @@
                   },
                   "transforms": [
                     {
-                      "code": "\tdueDate \u003d dict(value).get(\u0027dueDate\u0027)\n\tif not dueDate:\n\t\treturn \u0027\u0027 if dict(value).get(\u0027startDate\u0027) else \u0027No due date set\u0027\n\tfrom java.text import SimpleDateFormat\n\tfrom java.util import TimeZone\n\tfmt \u003d SimpleDateFormat(system.kanoa.date.localizeDateFormat(\"MM-dd-yy hh:mma\", self.session.props.locale))\n\tfmt.setTimeZone(TimeZone.getTimeZone(self.session.props.device.timezone.id))\n\treturn \"Due %s\" % fmt.format(dueDate)",
+                      "code": "\tdueDate \u003d dict(value).get(\u0027dueDate\u0027)\n\tif not dueDate:\n\t\treturn \u0027\u0027 if dict(value).get(\u0027startDate\u0027) else system.util.translate(\u0027No due date set\u0027, self.session.props.locale)\n\tfrom java.text import SimpleDateFormat\n\tfrom java.util import TimeZone, Locale\n\t#In the session\u0027s language: the phrase, and AM/PM\n\tfmt \u003d SimpleDateFormat(system.kanoa.date.localizeDateFormat(\"MM-dd-yy hh:mma\", self.session.props.locale), Locale.forLanguageTag(str(self.session.props.locale or \u0027en-US\u0027).replace(\u0027_\u0027, \u0027-\u0027)))\n\tfmt.setTimeZone(TimeZone.getTimeZone(self.session.props.device.timezone.id))\n\treturn (system.util.translate(\u0027Due {time}\u0027, self.session.props.locale) or \u0027Due {time}\u0027).replace(\u0027{time}\u0027, fmt.format(dueDate))",
                       "type": "script"
                     }
                   ],

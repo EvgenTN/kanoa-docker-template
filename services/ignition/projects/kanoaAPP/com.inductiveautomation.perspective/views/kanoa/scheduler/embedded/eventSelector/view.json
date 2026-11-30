@@ -5,7 +5,7 @@
       "woOptions": "Item Enabled"
     },
     "search": "",
-    "woData": []
+    "woData": null
   },
   "params": {
     "display": true,
@@ -15,7 +15,7 @@
     "custom.clearData": {
       "onChange": {
         "enabled": null,
-        "script": "\t\n\tif currentValue.value:\n\t\tself.custom.woData \u003d []\n\t\tself.custom.clearData \u003d False\n\t\n\treturn"
+        "script": "\t\n\tif currentValue.value:\n\t\t#None: reloading, so the event box shows no \u0027No events available\u0027 meanwhile\n\t\tself.custom.woData \u003d None\n\t\tself.custom.clearData \u003d False\n\t\n\treturn"
       },
       "persistent": true
     },
@@ -135,7 +135,7 @@
               "tooltip": {
                 "enabled": true,
                 "location": "bottom",
-                "text": "Show any production orders that can be run on these assets or only show production orders specified for these assets"
+                "text": "Show every order these assets can run, or only orders set for these assets."
               }
             },
             "position": {
@@ -204,6 +204,21 @@
                     "path": "view.custom.filter.woOrderStatus"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Filter by production order status...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -361,7 +376,26 @@
               "overlayOptOut": true,
               "transforms": [
                 {
-                  "code": "\n\tdef buildElement(row):\n\t\t\t\n\t\ttitle \u003d \u0027\\n{:s} {:s}\u0027.format(row[\u0027workOrderTitle\u0027], row[\u0027itemName\u0027])\n\t\t\n\t\treqdQty \u003d float(row[\u0027reqdQty\u0027] or 0.0)\n\t\tactualQty \u003d float(row[\u0027actualQty\u0027] or 0.0)\n\t\tschedQty \u003d float(row[\u0027schedQty\u0027] or 0.0)\n\t\tunits \u003d row[\u0027itemUnitName\u0027] or \u0027units\u0027\n\t\tremainQty \u003d reqdQty - actualQty\t\t\n\t\t\n\t\treqd \u003d \"{:,g} {} required\".format(reqdQty, units)\n\t\tsched \u003d \". {:,g} scheduled\".format(schedQty) if schedQty else \u0027\u0027\n\t\tactual \u003d \". {:,g} already produced\".format(actualQty) if actualQty else \u0027\u0027\n\t\tremain \u003d \". {:,g} remaining. \".format(remainQty) if remainQty !\u003d reqdQty else \u0027\u0027\n\t\t\n\t\titemDescription \u003d row[\u0027itemDescription\u0027] if row[\u0027itemDescription\u0027] !\u003d row[\u0027itemName\u0027] else None\n\t\titemQty \u003d \"%s %s %s %s\"%(reqd, sched, actual, remain)\n\t\tdescription \u003d \"%s\\n%s\"%(itemDescription, itemQty) if itemDescription else itemQty\n\t\t\t\t\n\t\tif row[\u0027note\u0027]: description +\u003d \u0027\\n{:s}\u0027.format(row[\u0027note\u0027])\n\t\tif row[\u0027assetPath\u0027]: description +\u003d \u0027\\nPath: {:s}\u0027.format(row[\u0027assetPath\u0027])\n\t\t\n\t\tborderColor \u003d row[\u0027itemColor\u0027] or \u0027#D5D5D5\u0027\n\t\t\n\t\tif row[\u0027dueDate\u0027]:\t\n\t\t\toffsetMins \u003d system.kanoa.date.getTimeZoneOffsetMins(timezone, row[\u0027dueDate\u0027] or system.date.now())\t\t\t\n\t\t\tdueDate \u003d system.date.addMinutes(row[\u0027dueDate\u0027], offsetMins)\t\t\n\t\t\tdateFormat \u003d system.kanoa.date.localizeDateFormat(\u0027MMM d, H:mma\u0027, self.session.props.locale)\n\t\t\tdescription +\u003d \u0027\\nDue Date: {:s}\u0027.format(system.date.format(dueDate, dateFormat))\n\t\telse:\n\t\t\tdueDate \u003d None\n\t\t\t\n\t\tdescription +\u003d \u0027\\n{}\u0027.format(row[\u0027workOrderStatusName\u0027])\n\t\t\n\t\tif dueDate and system.date.isBefore(dueDate, system.date.now()):\n\t\t\tbgColor \u003d \u0027--kcRed-50\u0027\n\t\t\ttitle +\u003d \u0027 OVERDUE\u0027\t\t\t\n\t\t\ttitleStyle \u003d {\n\t\t\t\t  \"classes\": \"\",\n\t\t\t\t  \"backgroundColor\": \u0027var(%s)\u0027%bgColor,\n\t\t\t\t  \"color\": system.kanoa.utilities.getContrastingColor(bgColor),\n\t\t\t\t  \"paddingLeft\": \"5px\",\n\t\t\t\t  \"borderTopLeftRadius\": \"5px\",\n\t\t\t\t  \"borderTopRightRadius\": \"5px\",\n\t\t\t\t  \"borderBottomLeftRadius\": \"5px\",\n\t\t\t\t  \"borderBottomRightRadius\": \"5px\"\n\t\t\t\t}\n\t\telse:\n\t\t\ttitleStyle \u003d {\"classes\": \"\"}\n\t\t\n\t\treturn {\n\t\t\t\t  \"title\": title,\n\t\t\t\t  \"description\": description,\n\t\t\t\t  \"style\": {\"classes\": \"\", \"borderColor\":borderColor},\n\t\t\t\t  \"titleStyle\": titleStyle,\n\t\t\t\t  \"event\": {\u0027woInfo\u0027: row},\n\t\t\t\t  \u0027dueDate\u0027: system.date.format(dueDate, \u0027yyyy-MM-dd HH:mm:ss\u0027) if dueDate is not None else \u0027\u0027\n\t\t\t\t}\n\n\tevents \u003d []\n\t\n\tassetPath \u003d self.view.custom.filter.assetPath\n\tif (assetPath or None) is None: return events\n\t\n\ttheme \u003d self.session.props.theme\n\ttimezone \u003d system.kanoa.date.getAssetTimeZoneInfo(assetPath)[assetPath][\u0027timeZone\u0027]\n\t\n\tfor rowNumber, row in enumerate(value[\u0027data\u0027]):\n\t\tif value[\u0027search\u0027] !\u003d \u0027\u0027 and value[\u0027search\u0027] not in title: continue\t\t\n\t\tevents.append(buildElement(row))\n\t\n\treturn sorted(events, key \u003d lambda e: e[\u0027dueDate\u0027])",
+                  "code": "\n\t# The card\u0027s lines in the session\u0027s language: each a translation term with placeholders\n\tt \u003d lambda s: system.util.translate(s, self.session.props.locale) or s\n\n\tdef buildElement(row):\n\t\t\t\n\t\ttitle \u003d \u0027\\n{:s} {:s}\u0027.format(row[\u0027workOrderTitle\u0027], row[\u0027itemName\u0027])\n\t\t\n\t\treqdQty \u003d float(row[\u0027reqdQty\u0027] or 0.0)\n\t\tactualQty \u003d float(row[\u0027actualQty\u0027] or 0.0)\n\t\tschedQty \u003d float(row[\u0027schedQty\u0027] or 0.0)\n\t\tunits \u003d t(row[\u0027itemUnitName\u0027] or \u0027units\u0027)\n\t\tremainQty \u003d reqdQty - actualQty\t\t\n\t\t\n\t\tparts \u003d [t(\u0027%s %s required\u0027) % (\u0027{:,g}\u0027.format(reqdQty), units)]\n\t\tif schedQty: parts.append(t(\u0027%s scheduled\u0027) % \u0027{:,g}\u0027.format(schedQty))\n\t\tif actualQty: parts.append(t(\u0027%s already produced\u0027) % \u0027{:,g}\u0027.format(actualQty))\n\t\tif remainQty !\u003d reqdQty: parts.append(t(\u0027%s remaining\u0027) % \u0027{:,g}\u0027.format(remainQty))\n\t\t\n\t\titemDescription \u003d row[\u0027itemDescription\u0027] if row[\u0027itemDescription\u0027] !\u003d row[\u0027itemName\u0027] else None\n\t\titemQty \u003d \u0027. \u0027.join(parts) + \u0027.\u0027\n\t\tdescription \u003d \"%s\\n%s\"%(itemDescription, itemQty) if itemDescription else itemQty\n\t\t\t\t\n\t\tif row[\u0027note\u0027]: description +\u003d \u0027\\n{:s}\u0027.format(row[\u0027note\u0027])\n\t\tif row[\u0027assetPath\u0027]: description +\u003d \u0027\\n\u0027 + t(\u0027Path: %s\u0027) % row[\u0027assetPath\u0027]\n\t\t\n\t\tborderColor \u003d row[\u0027itemColor\u0027] or \u0027#D5D5D5\u0027\n\t\t\n\t\tif row[\u0027dueDate\u0027]:\t\n\t\t\toffsetMins \u003d system.kanoa.date.getTimeZoneOffsetMins(timezone, row[\u0027dueDate\u0027] or system.date.now())\t\t\t\n\t\t\tdueDate \u003d system.date.addMinutes(row[\u0027dueDate\u0027], offsetMins)\t\t\n\t\t\t# The session language\u0027s own date and time format (\"3 paź 2026, 20:00\", \"Oct 3, 2026, 8:00 PM\"); dueDate is\n\t\t\t# already moved to the site\u0027s wall time, which system.date.format shows in the gateway\u0027s zone, as here\n\t\t\tfrom java.time import ZoneId\n\t\t\tfrom java.time.format import DateTimeFormatter, FormatStyle\n\t\t\tfrom java.util import Locale\n\t\t\tdueFormat \u003d DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(Locale.forLanguageTag((self.session.props.locale or \u0027en-US\u0027).replace(\u0027_\u0027, \u0027-\u0027)))\n\t\t\tdescription +\u003d \u0027\\n\u0027 + t(\u0027Due date: %s\u0027) % dueFormat.format(dueDate.toInstant().atZone(ZoneId.systemDefault()))\n\t\telse:\n\t\t\tdueDate \u003d None\n\t\t\t\n\t\tdescription +\u003d \u0027\\n\u0027 + t(row[\u0027workOrderStatusName\u0027] or \u0027\u0027)\n\t\t\n\t\tif dueDate and system.date.isBefore(dueDate, system.date.now()):\n\t\t\tbgColor \u003d \u0027--kcRed-50\u0027\n\t\t\ttitle +\u003d \u0027 \u0027 + t(\u0027Overdue\u0027).upper()\t\t\t\n\t\t\ttitleStyle \u003d {\n\t\t\t\t  \"classes\": \"\",\n\t\t\t\t  \"backgroundColor\": \u0027var(%s)\u0027%bgColor,\n\t\t\t\t  \"color\": system.kanoa.utilities.getContrastingColor(bgColor),\n\t\t\t\t  \"paddingLeft\": \"5px\",\n\t\t\t\t  \"borderTopLeftRadius\": \"5px\",\n\t\t\t\t  \"borderTopRightRadius\": \"5px\",\n\t\t\t\t  \"borderBottomLeftRadius\": \"5px\",\n\t\t\t\t  \"borderBottomRightRadius\": \"5px\"\n\t\t\t\t}\n\t\telse:\n\t\t\ttitleStyle \u003d {\"classes\": \"\"}\n\t\t\n\t\treturn {\n\t\t\t\t  \"title\": title,\n\t\t\t\t  \"description\": description,\n\t\t\t\t  \"style\": {\"classes\": \"\", \"borderColor\":borderColor},\n\t\t\t\t  \"titleStyle\": titleStyle,\n\t\t\t\t  \"event\": {\u0027woInfo\u0027: row},\n\t\t\t\t  \u0027dueDate\u0027: system.date.format(dueDate, \u0027yyyy-MM-dd HH:mm:ss\u0027) if dueDate is not None else \u0027\u0027\n\t\t\t\t}\n\n\tevents \u003d []\n\t\n\tassetPath \u003d self.view.custom.filter.assetPath\n\tif (assetPath or None) is None: return events\n\t\n\ttheme \u003d self.session.props.theme\n\ttimezone \u003d system.kanoa.date.getAssetTimeZoneInfo(assetPath)[assetPath][\u0027timeZone\u0027]\n\t\n\tfor rowNumber, row in enumerate(value[\u0027data\u0027] or []):\n\t\tif value[\u0027search\u0027] !\u003d \u0027\u0027 and value[\u0027search\u0027] not in title: continue\t\t\n\t\tevents.append(buildElement(row))\n\t\n\treturn sorted(events, key \u003d lambda e: e[\u0027dueDate\u0027])",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.emptyLabel": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "data": "{view.custom.woData}",
+                  "locale": "{session.props.locale}"
+                },
+                "waitOnAll": false
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#Nothing until the orders have been read (woData None), so \u0027No events available\u0027 doesn\u0027t flash while they load; in the session\u0027s language\n\tif value[\u0027data\u0027] is None: return \u0027\u0027\n\treturn system.util.translate(\u0027No events available\u0027, value[\u0027locale\u0027])",
                   "type": "script"
                 }
               ],

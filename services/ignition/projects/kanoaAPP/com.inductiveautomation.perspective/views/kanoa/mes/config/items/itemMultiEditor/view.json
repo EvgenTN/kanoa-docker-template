@@ -523,7 +523,6 @@
     "props": {
       "direction": "column",
       "style": {
-        "backgroundColor": "--kcGray-0",
         "classes": "kanoa/popup",
         "gap": 5,
         "overflow": "hidden"

@@ -631,6 +631,21 @@
                           "enabled": null,
                           "script": "\n\tif origin \u003d\u003d \u0027Browser\u0027: \n\t\tself.view.custom.values.assetPath \u003d None if not self.props.value else system.kanoa.utilities.getFieldValue(\u0027assetPath\u0027, system.kanoa.asset.getAssets({\u0027assetId\u0027:self.props.value}))\n\t\n\treturn"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Asset\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -638,7 +653,7 @@
                         "classes": "kanoa/font/default"
                       },
                       "placeholder": {
-                        "text": "Select Asset..."
+                        "text": "Select Asset"
                       },
                       "showClearIcon": true,
                       "style": {
@@ -740,6 +755,8 @@
                       }
                     },
                     "position": {
+                      "basis": "150px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
@@ -786,6 +803,21 @@
                           "enabled": null,
                           "script": "\n#\tsystem.perspective.print(\"modeId changes %s\"%origin)\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tmodeId \u003d currentValue.value\n\t\tmodeData \u003d system.kanoa.asset.getModes({\u0027modeId\u0027: modeId or -1})\n\t\tself.view.custom.values.color \u003d system.kanoa.utilities.getFieldValue(\u0027modeColor\u0027, modeData) or \u0027--kcGray-10\u0027\n\t\tself.view.custom.values.modeName \u003d system.kanoa.utilities.getFieldValue(\u0027modeName\u0027, modeData)\n\t\tif modeId is None:\n\t\t\tself.view.custom.values.workOrderId \u003d None\n\t\t\tself.view.custom.values.workOrderName \u003d None\n\t\t\tself.view.custom.values.itemId \u003d None\n\t\n\treturn"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Event Type...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -798,8 +830,7 @@
                       },
                       "showClearIcon": true,
                       "style": {
-                        "classes": "kanoa/font/default",
-                        "width": "150px"
+                        "classes": "kanoa/font/default"
                       }
                     },
                     "type": "ia.input.dropdown"
@@ -971,11 +1002,26 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Optional\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
                       "deferUpdates": false,
-                      "placeholder": "\u003cOptional\u003e",
+                      "placeholder": "Optional",
                       "style": {
                         "classes": "kanoa/border kanoa/font/default",
                         "height": 25
@@ -1097,6 +1143,21 @@
                               "enabled": null,
                               "script": "\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tworkOrderId \u003d currentValue.value\n\t\tif workOrderId is None: \n\t\t\tself.view.custom.values.itemId \u003d None\n\t\t\tself.view.custom.values.itemName \u003d None\n\t\t\tself.view.custom.values.itemPath \u003d None\n\t\t\tself.view.custom.values.scheduledQty \u003d None\n\t\t\treturn\n\t\t\t\n\t\twoData \u003d system.kanoa.order.getProductionOrders({\u0027workOrderId\u0027:workOrderId})\n\t\tif woData.rowCount \u003e 0:\n\t\t\tself.view.custom.values.itemId \u003d woData.getValueAt(0, \u0027itemId\u0027)\n\t\t\tself.view.custom.values.itemName \u003d woData.getValueAt(0, \u0027itemName\u0027)\n\t\t\tself.view.custom.values.itemPath \u003d woData.getValueAt(0, \u0027itemPath\u0027)\n\t\t\tself.view.custom.values.scheduledQty \u003d woData.getValueAt(0, \u0027reqdQty\u0027) or 0.0 - woData.getValueAt(0, \u0027schedQty\u0027)\n\t\t\tself.view.custom.values.rruleStr \u003d None\n\t\n\treturn"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Work Order\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -1104,7 +1165,7 @@
                             "classes": "kanoa/font/default"
                           },
                           "placeholder": {
-                            "text": "Select Work Order..."
+                            "text": "Select Work Order"
                           },
                           "showClearIcon": true,
                           "style": {
@@ -1382,7 +1443,7 @@
                                 "enabled": true,
                                 "location": "center-right",
                                 "tail": true,
-                                "text": "An item\u0027s required tooling on a machine is set in Configuration \u003e Ops \u003e Materials, on the Required Tooling tab."
+                                "text": "Set an item\u0027s required tooling in Configuration \u003e Ops \u003e Materials \u003e Required Tooling."
                               }
                             },
                             "position": {
@@ -1604,7 +1665,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\treturn value or \u0027Units not configured for this item-asset\u0027",
+                                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn trUnit(value) or \u0027No units set for this item on this asset.\u0027",
                                   "type": "script"
                                 }
                               ],
@@ -1738,6 +1799,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -1844,6 +1920,21 @@
                             "path": "view.custom.values.endDate"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -2042,7 +2133,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\t\n\treturn system.kanoa.schedule.convertRecurringRuleToText(value)",
+                              "code": "\t\n\treturn system.kanoa.schedule.convertRecurringRuleToText(value, self.session.props.locale)",
                               "type": "script"
                             }
                           ],
@@ -3296,7 +3387,7 @@
         {
           "name": "save",
           "params": [],
-          "script": "\n\tsystem.perspective.print(\"save() called\")\n\tscheduleBlockInfo \u003d dict(self.view.custom.values)\n\trecurrenceChangeType \u003d self.view.custom.recurrence.changeType\n\tif scheduleBlockInfo[\u0027workOrderId\u0027]: scheduleBlockInfo[\u0027rruleStr\u0027] \u003d None\t#Can\u0027t repeat a workorder run\n\tif scheduleBlockInfo[\u0027modeName\u0027] \u003d\u003d \u0027Production\u0027 and not scheduleBlockInfo[\u0027workOrderId\u0027] and scheduleBlockInfo[\u0027itemId\u0027] is None and scheduleBlockInfo[\u0027itemPath\u0027]:\t#an item class picked from the breadcrumb\n\t\tsystem.perspective.sendMessage(\u0027schedulerToast\u0027, payload\u003d{\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027Select an item, not an item class.\u0027}, scope\u003d\u0027page\u0027)\n\t\treturn\n\t\n\t#Tool conflicts of the event as it will be saved (its tool picks included): confirm the soft ones, and the hard ones in \u0027warn\u0027 mode;\n\t#\u0027block\u0027 mode refuses a hard one. toolingConfirmed is set by the confirm popup\u0027s OK (eventToolingConfirm).\n\tif self.view.custom.tooling.usesTooling and not self.view.custom.toolingConfirmed:\n\t\thard, soft \u003d self.toolingConflicts(scheduleBlockInfo, recurrenceChangeType)\n\t\tblockMode \u003d system.kanoa.utilities.getFieldValue(\u0027configValue\u0027, system.kanoa.config.getConfig({\u0027configName\u0027: \u0027toolingConflictMode\u0027})) \u003d\u003d \u0027block\u0027\n\t\tif hard and blockMode:\n\t\t\tsystem.perspective.sendMessage(\u0027schedulerToast\u0027, payload\u003d{\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027Tool conflicts: %s\u0027 % \u0027; \u0027.join(hard)}, scope\u003d\u0027page\u0027)\n\t\t\treturn\n\t\tif hard or soft:\n\t\t\tmessages \u003d hard + soft\n\t\t\tshown \u003d messages[:5] + ([\u0027and %d more\u0027 % (len(messages) - 5)] if len(messages) \u003e 5 else [])\n\t\t\ttext \u003d \u0027This operation has tool warnings: %s. Schedule it anyway?\u0027 % \u0027; \u0027.join(shown)\n\t\t\tsystem.perspective.openPopup(\u0027toolingConfirmPopup\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027: text, \u0027messageHandler\u0027: \u0027eventToolingConfirm\u0027},\n\t\t\t\ttitle\u003d\u0027Tool Warnings\u0027, modal\u003dTrue, draggable\u003dTrue)\n\t\t\treturn\n\tself.view.custom.toolingConfirmed \u003d False\n\t\n\t#toolingConfirmed: the tool warnings were checked (and confirmed) here, so the scheduler doesn\u0027t ask again\n\teventInfo \u003d {\u0027scheduleBlockInfo\u0027: scheduleBlockInfo, \u0027changeType\u0027: recurrenceChangeType, \u0027start\u0027: self.view.custom.dates.start, \u0027end\u0027: self.view.custom.dates.end,\n\t\t\u0027toolingConfirmed\u0027: True}\n\t\t\n\tif scheduleBlockInfo[\u0027scheduleBlockId\u0027] is None: system.perspective.sendMessage(\"createEvent\", eventInfo) #add event\n\telse: system.perspective.sendMessage(\"adjustEvent\", eventInfo) #Update existing event\n\t\n\tsystem.perspective.closePopup(\u0027\u0027)\n\t\n\treturn"
+          "script": "\n\tsystem.perspective.print(\"save() called\")\n\tscheduleBlockInfo \u003d dict(self.view.custom.values)\n\trecurrenceChangeType \u003d self.view.custom.recurrence.changeType\n\tif scheduleBlockInfo[\u0027workOrderId\u0027]: scheduleBlockInfo[\u0027rruleStr\u0027] \u003d None\t#Can\u0027t repeat a workorder run\n\tif scheduleBlockInfo[\u0027modeName\u0027] \u003d\u003d \u0027Production\u0027 and not scheduleBlockInfo[\u0027workOrderId\u0027] and scheduleBlockInfo[\u0027itemId\u0027] is None and scheduleBlockInfo[\u0027itemPath\u0027]:\t#an item class picked from the breadcrumb\n\t\tsystem.perspective.sendMessage(\u0027schedulerToast\u0027, payload\u003d{\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027Select an item, not an item class.\u0027}, scope\u003d\u0027page\u0027)\n\t\treturn\n\t\n\t#Tool conflicts of the event as it will be saved (its tool picks included): confirm the soft ones, and the hard ones in \u0027warn\u0027 mode;\n\t#\u0027block\u0027 mode refuses a hard one. toolingConfirmed is set by the confirm popup\u0027s OK (eventToolingConfirm).\n\tif self.view.custom.tooling.usesTooling and not self.view.custom.toolingConfirmed:\n\t\thard, soft \u003d self.toolingConflicts(scheduleBlockInfo, recurrenceChangeType)\n\t\tblockMode \u003d system.kanoa.utilities.getFieldValue(\u0027configValue\u0027, system.kanoa.config.getConfig({\u0027configName\u0027: \u0027toolingConflictMode\u0027})) \u003d\u003d \u0027block\u0027\n\t\tif hard and blockMode:\n\t\t\tsystem.perspective.sendMessage(\u0027schedulerToast\u0027, payload\u003d{\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027Tool conflicts: %s\u0027 % \u0027; \u0027.join(hard)}, scope\u003d\u0027page\u0027)\n\t\t\treturn\n\t\tif hard or soft:\n\t\t\tmessages \u003d hard + soft\n\t\t\tshown \u003d messages[:5] + ([\u0027and %d more\u0027 % (len(messages) - 5)] if len(messages) \u003e 5 else [])\n\t\t\ttext \u003d system.util.translate(\u0027This operation has tool warnings: %s. Schedule it anyway?\u0027, self.session.props.locale) % \u0027; \u0027.join(shown)\n\t\t\tsystem.perspective.openPopup(\u0027toolingConfirmPopup\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027, {\u0027text\u0027: text, \u0027messageHandler\u0027: \u0027eventToolingConfirm\u0027},\n\t\t\t\ttitle\u003d\u0027Tool Warnings\u0027, modal\u003dTrue, draggable\u003dTrue)\n\t\t\treturn\n\tself.view.custom.toolingConfirmed \u003d False\n\t\n\t#toolingConfirmed: the tool warnings were checked (and confirmed) here, so the scheduler doesn\u0027t ask again\n\teventInfo \u003d {\u0027scheduleBlockInfo\u0027: scheduleBlockInfo, \u0027changeType\u0027: recurrenceChangeType, \u0027start\u0027: self.view.custom.dates.start, \u0027end\u0027: self.view.custom.dates.end,\n\t\t\u0027toolingConfirmed\u0027: True}\n\t\t\n\tif scheduleBlockInfo[\u0027scheduleBlockId\u0027] is None: system.perspective.sendMessage(\"createEvent\", eventInfo) #add event\n\telse: system.perspective.sendMessage(\"adjustEvent\", eventInfo) #Update existing event\n\t\n\tsystem.perspective.closePopup(\u0027\u0027)\n\t\n\treturn"
         },
         {
           "name": "deleteExceptions",

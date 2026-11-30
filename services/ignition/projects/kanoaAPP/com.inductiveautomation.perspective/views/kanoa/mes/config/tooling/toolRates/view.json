@@ -67,7 +67,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tif value[\u0027toolingAssetId\u0027] is None: return []\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.tooling.getCycleRates({\u0027toolingAssetId\u0027: value[\u0027toolingAssetId\u0027]}) or [])",
+            "code": "\n\tif value[\u0027toolingAssetId\u0027] is None: return []\n\trows = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.tooling.getCycleRates({\u0027toolingAssetId\u0027: value[\u0027toolingAssetId\u0027]}) or [])\n\t#Period names (Minute, Hour) in the session\u0027s language; edits and deletes use the ids\n\tlocale = self.session.props.locale\n\tperiodNames = {}\n\tfor row in rows:\n\t\tname = row.get(\u0027itemPeriodName\u0027)\n\t\tif name:\n\t\t\tif name not in periodNames: periodNames[name] = system.util.translate(name, locale)\n\t\t\trow[\u0027itemPeriodName\u0027] = periodNames[name]\n\treturn rows",
             "type": "script"
           }
         ],
@@ -555,7 +555,7 @@
             "paddingLeft": "5px",
             "whiteSpace": "normal"
           },
-          "text": "Cycle rate: how many times a minute or hour the machine cycles with this tool (shots, strokes). An item\u0027s standard rate is the cycle rate x its parts per cycle, from the tool\u0027s positions set to that item or to no item, x the package count of the machine\u0027s rate for the item (parts are outfeed units; the standard rate is in the rate\u0027s infeed units, so a 0.1 lb part with a package count of 0.1 makes 0.1 lb a part) (blocked positions count: the parts they aren\u0027t making show as a performance loss; retired ones don\u0027t). An item with its own rate for this tool (Configuration \u003e Ops \u003e Materials, Production Rates: edit the machine\u0027s rate for the item and pick the tool) uses that instead; with neither, the machine\u0027s item rate is used."
+          "text": "Cycle rate: cycles per minute or hour with this tool. Standard rate is cycle rate x parts per cycle."
         },
         "type": "ia.display.label"
       },
@@ -836,11 +836,26 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\trows \u003d system.kanoa.utilities.convertDatasetToJSON(system.kanoa.item.getItemPeriod({}) or [])\n\treturn [{\u0027value\u0027: r[\u0027itemPeriodId\u0027], \u0027label\u0027: r[\u0027itemPeriodName\u0027]} for r in rows if r[\u0027itemPeriodName\u0027] in (\u0027Minute\u0027, \u0027Hour\u0027)]",
+                          "code": "\n\trows \u003d system.kanoa.utilities.convertDatasetToJSON(system.kanoa.item.getItemPeriod({}) or [])\n\tlocale \u003d self.session.props.locale\n\treturn [{\u0027value\u0027: r[\u0027itemPeriodId\u0027], \u0027label\u0027: system.util.translate(r[\u0027itemPeriodName\u0027], locale)} for r in rows if r[\u0027itemPeriodName\u0027] in (\u0027Minute\u0027, \u0027Hour\u0027)]",
                           "type": "script"
                         }
                       ],
                       "type": "expr"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Minute or Hour\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
                     }
                   }
                 },
@@ -969,7 +984,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\n\ttotal, failed \u003d 0, []\n\tfor r in self.view.custom.selectedData:\n\t\tresult, msg \u003d system.kanoa.tooling.deleteCycleRate(r[\u0027assetToolingRateId\u0027], self.view.custom.security.userId)\n\t\ttotal +\u003d 1\n\t\tif msg: failed.append(msg)\n\t#One toast for the whole selection (868mvvzbz)\n\tif failed: self.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027 if len(failed) \u003d\u003d total else \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t delete %d of %d cycle rates: %s\" % (len(failed), total, \u0027; \u0027.join(sorted(set(failed))))})\n\tself.view.custom.refresh \u003d system.date.now()\n\treturn"
+                        "script": "\n\ttotal, failed \u003d 0, []\n\tfor r in self.view.custom.selectedData:\n\t\tresult, msg \u003d system.kanoa.tooling.deleteCycleRate(r[\u0027assetToolingRateId\u0027], self.view.custom.security.userId)\n\t\ttotal +\u003d 1\n\t\tif msg: failed.append(msg)\n\t#One toast for the whole selection (868mvvzbz)\n\tif failed: self.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027 if len(failed) \u003d\u003d total else \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t delete %d of %d cycle rates: %s\", self.session.props.locale) % (len(failed), total, \u0027; \u0027.join(sorted(set(failed))))})\n\tself.view.custom.refresh \u003d system.date.now()\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"

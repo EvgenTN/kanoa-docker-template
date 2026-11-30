@@ -574,7 +574,7 @@
                 "classes": "kanoa/font/default",
                 "textAlign": "right"
               },
-              "text": "Filter..."
+              "text": "Filter"
             },
             "type": "ia.display.label"
           },

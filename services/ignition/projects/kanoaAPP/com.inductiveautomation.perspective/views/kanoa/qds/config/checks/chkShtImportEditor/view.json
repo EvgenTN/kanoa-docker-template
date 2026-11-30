@@ -23,7 +23,6 @@
     "props": {
       "style": {
         "padding": 5, 
-        "backgroundColor": "--kcGray-0", 
         "gap": 5
       }, 
       "direction": "column"
@@ -74,6 +73,22 @@
             "position": {
               "shrink": 0, 
               "basis": "80px"
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  }, 
+                  "transforms": [
+                    {
+                      "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate('Name', value) or 'Name') + ':'", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "property"
+                }
+              }
             }
           }, 
           {
@@ -135,6 +150,22 @@
             "position": {
               "shrink": 0, 
               "basis": "80px"
+            }, 
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  }, 
+                  "transforms": [
+                    {
+                      "code": "\t#the colon stays outside the translated term\n\treturn (system.util.translate('Parent Path', value) or 'Parent Path') + ':'", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "property"
+                }
+              }
             }
           }, 
           {

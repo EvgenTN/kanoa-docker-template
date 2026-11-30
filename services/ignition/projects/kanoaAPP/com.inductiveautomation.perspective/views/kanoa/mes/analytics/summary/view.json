@@ -305,7 +305,7 @@
               "tooltip": {
                 "enabled": true,
                 "location": "bottom-left",
-                "text": "You can select the time interval or leave as auto-range. Auto range will show data by hour, by day or by week based on the selected date range"
+                "text": "Pick an interval, or Auto to group by hour, day or week from the date range."
               }
             },
             "position": {
@@ -321,6 +321,21 @@
                     "path": "view.custom.filter.interval"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Group by\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -345,7 +360,7 @@
                 }
               ],
               "placeholder": {
-                "text": "Group by..."
+                "text": "Group by"
               },
               "showClearIcon": true,
               "style": {

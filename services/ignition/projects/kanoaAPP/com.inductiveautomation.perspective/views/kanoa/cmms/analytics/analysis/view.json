@@ -986,7 +986,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\treturn \"{:,.1f}hrs\".format(value.get(\u0027avgTimeInActiveStateHours\u0027) or 0)",
+                              "code": "\treturn \"{:,.1f}{}\".format(value.get(\u0027avgTimeInActiveStateHours\u0027) or 0, system.util.translate(\u0027hrs\u0027, self.session.props.locale))",
                               "type": "script"
                             }
                           ],
@@ -1061,7 +1061,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\treturn \"{:,.1f}hrs\".format(value.get(\u0027avgTimeToCompleteHours\u0027) or 0)",
+                              "code": "\treturn \"{:,.1f}{}\".format(value.get(\u0027avgTimeToCompleteHours\u0027) or 0, system.util.translate(\u0027hrs\u0027, self.session.props.locale))",
                               "type": "script"
                             }
                           ],

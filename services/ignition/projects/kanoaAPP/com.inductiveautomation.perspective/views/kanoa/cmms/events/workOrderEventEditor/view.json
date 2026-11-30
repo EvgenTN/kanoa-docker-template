@@ -340,12 +340,33 @@
         "children": [
           {
             "meta": {
-              "name": "lblWorkOrderName"
+              "name": "lblWorkOrderName",
+              "tooltip": {
+                "enabled": true,
+                "location": "bottom"
+              }
             },
             "position": {
-              "shrink": 0
+              "basis": "0px",
+              "grow": 1,
+              "shrink": 1
             },
             "propConfig": {
+              "meta.tooltip.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.workOrderEventInfo"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The whole title, which the header cuts short when it doesn\u0027t fit, and the id the header no longer shows\n\tif not value or not value[\u0027workOrderEventName\u0027]: return \u0027\u0027\n\treturn \"%s - %s (workOrderEventId %s)\"%(value[\u0027workOrderEventName\u0027], value[\u0027title\u0027], value[\u0027workOrderEventId\u0027])",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
               "props.text": {
                 "binding": {
                   "config": {
@@ -364,7 +385,11 @@
             },
             "props": {
               "style": {
-                "classes": "kanoa/font/headlineMedium"
+                "classes": "kanoa/font/headlineMedium",
+                "minWidth": "0px",
+                "overflow": "hidden",
+                "textOverflow": "ellipsis",
+                "whiteSpace": "nowrap"
               }
             },
             "type": "ia.display.label"
@@ -374,7 +399,7 @@
               "name": "lblBlank"
             },
             "position": {
-              "grow": 1
+              "display": false
             },
             "props": {
               "style": {
@@ -882,6 +907,7 @@
             },
             "position": {
               "basis": "25px",
+              "display": false,
               "shrink": 0
             },
             "propConfig": {
@@ -1027,6 +1053,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Tech...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -1135,6 +1176,21 @@
                             "path": "view.custom.workOrderEventInfo.requestedBy"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Requestor...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -1923,6 +1979,21 @@
                       "overlayOptOut": true,
                       "type": "property"
                     }
+                  },
+                  "props.placeholder": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select due date\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -2026,6 +2097,21 @@
                             "path": "view.custom.workOrderConditions.lastGeneratedDate"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -2248,6 +2334,21 @@
                       "overlayOptOut": true,
                       "type": "property"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027The cavities this repairs...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -2421,6 +2522,21 @@
                     "path": "view.custom.workOrderEventInfo.maintenanceSubTypeId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Work Type...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

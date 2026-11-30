@@ -873,6 +873,7 @@
                 "values": {
                   "msgHandler": "stateCategorySelected",
                   "options": {
+                    "translate": true,
                     "dragDrop": false,
                     "expand": false,
                     "multiSelect": false,
@@ -1078,27 +1079,59 @@
               "name": "lblReservedText"
             },
             "position": {
+              "basis": "0",
               "grow": 1
             },
             "props": {
               "style": {
-                "classes": "kanoa/font/default"
+                "classes": "kanoa/font/default",
+                "overflow": "visible",
+                "paddingBottom": "4px",
+                "paddingTop": "4px"
               },
               "text": "Reserved by the system: it can\u0027t be deleted, renamed or given another type"
             },
             "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\n\tsystem.perspective.openPopup(\u0027kanoaDocsHelp\u0027, \u0027kanoa/core/templates/displays/docsPopup\u0027, {\u0027url\u0027: \u0027https://docs.kanoa.ai/configuration/states#reserved-states\u0027}, title\u003dsystem.util.translate(\u0027Help\u0027, self.session.props.locale), draggable\u003dTrue, resizable\u003dTrue, showCloseIcon\u003dTrue, viewPortBound\u003dTrue)\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "icoHelp",
+              "tooltip": {
+                "enabled": true,
+                "location": "bottom-left",
+                "text": "Open help in the docs"
+              }
+            },
+            "position": {
+              "basis": "24px",
+              "shrink": 0
+            },
+            "props": {
+              "color": "--kcBlue-60",
+              "path": "material/help_center",
+              "style": {
+                "cursor": "pointer"
+              }
+            },
+            "type": "ia.display.icon"
           }
         ],
         "meta": {
-          "name": "flxReserved",
-          "tooltip": {
-            "enabled": true,
-            "location": "center-right",
-            "text": "A system state Kanoa relies on by name and type: it can\u0027t be deleted, renamed or given another type. Use translations to show it in another language."
-          }
+          "name": "flxReserved"
         },
         "position": {
-          "basis": "30px",
+          "basis": "auto",
           "shrink": 0
         },
         "propConfig": {
@@ -1121,7 +1154,8 @@
         "props": {
           "alignItems": "center",
           "style": {
-            "gap": "8px"
+            "gap": "8px",
+            "minHeight": "30px"
           }
         },
         "type": "ia.container.flex"
@@ -1185,7 +1219,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t#Tooling is the type of the nine tool statuses Kanoa reserves; a state of that type never counts in OEE, so it\u0027s only\n\t#offered for a state that already has it (868mwzgc8). value is the state\u0027s type\n\treturn [{\u0027value\u0027: row[\u0027stateTypeId\u0027], \u0027label\u0027: row[\u0027stateTypeName\u0027]} for row in system.kanoa.asset.getStateType({\u0027enabled\u0027: True})\n\t\t\tif row[\u0027stateTypeName\u0027] !\u003d \u0027Tooling\u0027 or row[\u0027stateTypeId\u0027] \u003d\u003d value]",
+                      "code": "\t#Tooling is the type of the nine tool statuses Kanoa reserves; a state of that type never counts in OEE, so it\u0027s only\n\t#offered for a state that already has it (868mwzgc8). value is the state\u0027s type\n\tlocale \u003d self.session.props.locale\n\treturn [{\u0027value\u0027: row[\u0027stateTypeId\u0027], \u0027label\u0027: system.util.translate(row[\u0027stateTypeName\u0027], locale)} for row in system.kanoa.asset.getStateType({\u0027enabled\u0027: True})\n\t\t\tif row[\u0027stateTypeName\u0027] !\u003d \u0027Tooling\u0027 or row[\u0027stateTypeId\u0027] \u003d\u003d value]",
                       "type": "script"
                     }
                   ],
@@ -1199,6 +1233,21 @@
                     "path": "view.custom.stateInfo.stateTypeId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -1284,6 +1333,21 @@
                     "path": "view.custom.stateInfo.assetGroupId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

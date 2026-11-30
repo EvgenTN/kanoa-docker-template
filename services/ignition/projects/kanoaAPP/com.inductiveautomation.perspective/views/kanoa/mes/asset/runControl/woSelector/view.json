@@ -60,6 +60,21 @@
                   "enabled": null,
                   "script": "\t\n\t#Remember the user\u0027s choice for this page; the view\u0027s onStartup puts it back (868mw881c)\n\tif origin \u003d\u003d \u0027Browser\u0027 and currentValue is not None and currentValue.value in (\u0027dueDate\u0027, \u0027startDate\u0027):\n\t\tsystem.kanoa.utilities.storePageObject(self, \u0027woSelector\u0027, {\u0027dateField\u0027: currentValue.value})"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -142,7 +157,7 @@
                 "classes": "kanoa/font/default",
                 "textAlign": "right"
               },
-              "text": "Filter..."
+              "text": "Filter"
             },
             "type": "ia.display.label"
           },

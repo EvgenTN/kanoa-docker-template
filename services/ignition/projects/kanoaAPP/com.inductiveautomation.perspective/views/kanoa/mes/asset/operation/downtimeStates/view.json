@@ -1,23 +1,11 @@
 {
   "custom": {
-    "filter": {
-      "endDate": {
-        "$ts": 1755068400000, 
-        "$": [
-          "ts", 
-          192, 
-          1755266589934
-        ]
-      }, 
-      "startDate": {
-        "$ts": 1754982000000, 
-        "$": [
-          "ts", 
-          192, 
-          1755266589934
-        ]
-      }
-    }
+    "dates": {
+      "endDate": null, 
+      "selectedRange": "Today", 
+      "startDate": null
+    }, 
+    "filter": {}
   }, 
   "params": {
     "value": {
@@ -126,23 +114,13 @@
           "name": "evDateSelector"
         }, 
         "propConfig": {
-          "props.params.dates.endDate": {
+          "props.params.dates": {
             "binding": {
               "type": "property", 
               "overlayOptOut": true, 
               "config": {
                 "bidirectional": true, 
-                "path": "view.custom.filter.endDate"
-              }
-            }
-          }, 
-          "props.params.dates.startDate": {
-            "binding": {
-              "type": "property", 
-              "overlayOptOut": true, 
-              "config": {
-                "bidirectional": true, 
-                "path": "view.custom.filter.startDate"
+                "path": "view.custom.dates"
               }
             }
           }, 
@@ -183,14 +161,18 @@
             "binding": {
               "transforms": [
                 {
-                  "code": "\n\treturn {\n\t\t\t\t\"assetId\": value['assetId'],\n\t\t\t\t\"assetPath\": None,\n\t\t\t\t\"endDate\": value['endDate'],\n\t\t\t\t\"options\": {\n\t\t\t\t\t\t\t\t\"minDurationMins\": 1,\n\t\t\t\t\t\t\t\t\"showAllStates\": False,\n\t\t\t\t\t\t\t\t\"showChanged\": -1,\n\t\t\t\t\t\t\t\t\"showDurationSecs\": False,\n\t\t\t\t\t\t\t\t\"sortDateAsc\": False\n\t\t\t\t\t\t\t},\n\t\t\t\t\"startDate\": value['startDate']\n\t\t\t}", 
+                  "code": "\t# The selector sets the range as the screen opens: until it has, nothing (the table doesn't read), rather than a\n\t# range saved in the view and then the selector's, which made the table flash as it opened\n\tdates = value['dates'] or {}\n\tif dates.get('startDate') is None or dates.get('endDate') is None: return None\n\treturn {\n\t\t\t\t\"assetId\": value['filter']['assetId'],\n\t\t\t\t\"assetPath\": None,\n\t\t\t\t\"endDate\": dates['endDate'],\n\t\t\t\t\"options\": {\n\t\t\t\t\t\t\t\t\"minDurationMins\": 1,\n\t\t\t\t\t\t\t\t\"showAllStates\": False,\n\t\t\t\t\t\t\t\t\"showChanged\": -1,\n\t\t\t\t\t\t\t\t\"showDurationSecs\": False,\n\t\t\t\t\t\t\t\t\"sortDateAsc\": False\n\t\t\t\t\t\t\t},\n\t\t\t\t\"startDate\": dates['startDate']\n\t\t\t}", 
                   "type": "script"
                 }
               ], 
-              "type": "property", 
+              "type": "expr-struct", 
               "overlayOptOut": true, 
               "config": {
-                "path": "view.custom.filter"
+                "struct": {
+                  "dates": "{view.custom.dates}", 
+                  "filter": "{view.custom.filter}"
+                }, 
+                "waitOnAll": true
               }
             }
           }

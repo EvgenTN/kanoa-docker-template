@@ -530,7 +530,7 @@
             "paddingLeft": "5px",
             "whiteSpace": "normal"
           },
-          "text": "A machine rule lets the tool on that machine; a tool rule, into that tool\u0027s pockets (a mold base or frame that holds inserts); a type rule, on any machine or into any tool of that type. Mounting anywhere else is refused, and the scheduler won\u0027t reserve the tool there. Tools already mounted stay mounted; a new rule applies from the next mount."
+          "text": "A rule limits where the tool can mount: a machine, a tool\u0027s pockets or a type. It applies from the next mount."
         },
         "type": "ia.display.label"
       },
@@ -677,6 +677,21 @@
                       ],
                       "type": "expr-struct"
                     }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027This tool\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
@@ -759,6 +774,21 @@
                         }
                       ],
                       "type": "expr"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Where it fits\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
                     }
                   }
                 },
@@ -856,6 +886,21 @@
                       },
                       "overlayOptOut": true,
                       "type": "expr"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027The asset type\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
                     }
                   }
                 },
@@ -1135,7 +1180,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\n\ttotal, failed \u003d 0, []\n\tfor r in self.view.custom.selectedData:\n\t\tresult, msg \u003d system.kanoa.tooling.deleteCompatibilityRule(r[\u0027toolingCompatibilityId\u0027], self.view.custom.security.userId)\n\t\ttotal +\u003d 1\n\t\tif msg: failed.append(msg)\n\t#One toast for the whole selection (868mvvzbz)\n\tif failed: self.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027 if len(failed) \u003d\u003d total else \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t delete %d of %d fit rules: %s\" % (len(failed), total, \u0027; \u0027.join(sorted(set(failed))))})\n\tself.view.custom.edit \u003d {\u0027toolingCompatibilityId\u0027: None, \u0027child\u0027: None, \u0027kind\u0027: \u0027asset\u0027, \u0027parentId\u0027: None, \u0027enabled\u0027: True}\n\tself.view.custom.selectedRow \u003d None\n\tself.view.custom.refresh \u003d system.date.now()\n\treturn"
+                        "script": "\n\ttotal, failed \u003d 0, []\n\tfor r in self.view.custom.selectedData:\n\t\tresult, msg \u003d system.kanoa.tooling.deleteCompatibilityRule(r[\u0027toolingCompatibilityId\u0027], self.view.custom.security.userId)\n\t\ttotal +\u003d 1\n\t\tif msg: failed.append(msg)\n\t#One toast for the whole selection (868mvvzbz)\n\tif failed: self.view.rootContainer.toast({\u0027type\u0027: \u0027error\u0027 if len(failed) \u003d\u003d total else \u0027warning\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t delete %d of %d fit rules: %s\", self.session.props.locale) % (len(failed), total, \u0027; \u0027.join(sorted(set(failed))))})\n\tself.view.custom.edit \u003d {\u0027toolingCompatibilityId\u0027: None, \u0027child\u0027: None, \u0027kind\u0027: \u0027asset\u0027, \u0027parentId\u0027: None, \u0027enabled\u0027: True}\n\tself.view.custom.selectedRow \u003d None\n\tself.view.custom.refresh \u003d system.date.now()\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"

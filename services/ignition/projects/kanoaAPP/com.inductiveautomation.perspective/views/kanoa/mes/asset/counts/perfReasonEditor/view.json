@@ -201,6 +201,21 @@
                     "path": "view.custom.perfEventInfo.performanceStateId"
                   }
                 }
+              }, 
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  }, 
+                  "overlayOptOut": true, 
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session's language (Perspective shows the prop as it is)\n\treturn system.util.translate('Select...', value)", 
+                      "type": "script"
+                    }
+                  ], 
+                  "type": "property"
+                }
               }
             }
           }
@@ -534,7 +549,7 @@
       "customMethods": [
         {
           "params": [], 
-          "script": "\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tperfEventInfo = dict(self.view.custom.perfEventInfo)\n\tif perfEventInfo['note'] == '': perfEventInfo['note'] = None\n\tperfEventInfo['value'] = perfEventInfo['lossTimeMins']\n\t\n\tif perfEventInfo['performanceEventId']: performanceEventId, msg = system.kanoa.event.updatePerformanceEvent(perfEventInfo, userId)\n\telse: performanceEventId, msg = system.kanoa.event.addPerformanceEvent(perfEventInfo, userId)\n\t\t\n\tif msg: system.kanoa.toast.show({'type': 'error', 'message': \"%s\"%msg})\n\telse: system.kanoa.toast.show({'type': 'success', 'message': \"Reason saved\"})\n\t\n\tsystem.perspective.sendMessage(\"perfEventsUpdated\")\n\t\t\t\n\treturn", 
+          "script": "\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tperfEventInfo = dict(self.view.custom.perfEventInfo)\n\t#A note left as shown keeps its stored text (an automatic one shows in the session's language but is stored in English)\n\tshown, stored = perfEventInfo.pop('noteShown', None), perfEventInfo.pop('noteStored', None)\n\tif shown is not None and perfEventInfo['note'] == shown: perfEventInfo['note'] = stored\n\tif perfEventInfo['note'] == '': perfEventInfo['note'] = None\n\tperfEventInfo['value'] = perfEventInfo['lossTimeMins']\n\t\n\tif perfEventInfo['performanceEventId']: performanceEventId, msg = system.kanoa.event.updatePerformanceEvent(perfEventInfo, userId)\n\telse: performanceEventId, msg = system.kanoa.event.addPerformanceEvent(perfEventInfo, userId)\n\t\t\n\tif msg: system.kanoa.toast.show({'type': 'error', 'message': \"%s\"%msg})\n\telse: system.kanoa.toast.show({'type': 'success', 'message': \"Reason saved\"})\n\t\n\tsystem.perspective.sendMessage(\"perfEventsUpdated\")\n\t\t\t\n\treturn", 
           "name": "save"
         }
       ], 
@@ -550,7 +565,7 @@
       "binding": {
         "transforms": [
           {
-            "code": "\t\n\tinfo = dict(value)\n\tif not info['note']: info['note'] = ''\n\t\n\treturn info", 
+            "code": "\t\n\tinfo = dict(value)\n\tif not info['note']: info['note'] = ''\n\t#An automatic speed loss's note is stored in English (SpeedLossService): shown as its phrase in the session's language\n\timport re\n\tdef noteText(note):\n\t\tm = re.match(r'^Below ([0-9.]+)% of the standard rate$', note or '')\n\t\tif not m: return note\n\t\treturn (system.util.translate('Below {pct}% of the standard rate', self.session.props.locale) or 'Below {pct}% of the standard rate').replace('{pct}', m.group(1))\n\tinfo['noteStored'] = info['note']\n\tinfo['note'] = info['noteShown'] = noteText(info['note'])\n\t\n\treturn info", 
             "type": "script"
           }
         ], 

@@ -1881,7 +1881,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\n\toptions \u003d []\n\t\n\tfor row in value:\n\t\tlotStatus \u003d row[\u0027lotStateName\u0027] or \u0027\u0027\n\t\tif lotStatus !\u003d (row[\u0027lotStateReasonName\u0027] or lotStatus): lotStatus \u003d \"%s (%s)\"%(lotStatus, row[\u0027lotStateReasonName\u0027])\t\t\n\t\toptions.append({\u0027value\u0027: row[\u0027lotId\u0027], \u0027label\u0027: \"%s %s | %s | %s | %s %s | %s\"%(row[\u0027lotId\u0027], row[\u0027lotName\u0027], row[\u0027itemName\u0027], row[\u0027assetName\u0027], row[\u0027lotEventQty\u0027], row[\u0027itemUnitName\u0027] or \u0027\u0027, lotStatus)})\n\n\treturn options\n\t\n\n\t\n\t",
+                      "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms), each translated once; the stored names are unchanged\n\ttrUnit \u003d lambda s, cache\u003d{}: (cache[s] if s in cache else cache.setdefault(s, system.util.translate(s, self.session.props.locale))) if s else \u0027\u0027\n\n\toptions \u003d []\n\t\n\tfor row in value:\n\t\tlotStatus \u003d row[\u0027lotStateName\u0027] or \u0027\u0027\n\t\tif lotStatus !\u003d (row[\u0027lotStateReasonName\u0027] or lotStatus): lotStatus \u003d \"%s (%s)\"%(lotStatus, row[\u0027lotStateReasonName\u0027])\t\t\n\t\toptions.append({\u0027value\u0027: row[\u0027lotId\u0027], \u0027label\u0027: \"%s %s | %s | %s | %s %s | %s\"%(row[\u0027lotId\u0027], row[\u0027lotName\u0027], row[\u0027itemName\u0027], row[\u0027assetName\u0027], row[\u0027lotEventQty\u0027], trUnit(row[\u0027itemUnitName\u0027]), lotStatus)})\n\n\treturn options\n\t\n\n\t\n\t",
                       "type": "script"
                     }
                   ],
@@ -1900,6 +1900,21 @@
                 "onChange": {
                   "enabled": null,
                   "script": "\n\tif origin in (\u0027Browser\u0027, \u0027Script\u0027):\n\t\trouteInfo \u003d dict(self.view.custom.routeInfo)\n\t\tif self.props.value is not None:\n\t\t\tlotInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.lot.getLots({\u0027lotId\u0027: self.props.value}), 0)\n\t\t\trouteInfo[\u0027itemId\u0027] \u003d lotInfo[\u0027itemId\u0027]\n\t\t\trouteInfo[\u0027itemName\u0027] \u003d lotInfo[\u0027itemName\u0027]\n\t\t\trouteInfo[\u0027itemClassPath\u0027] \u003d lotInfo[\u0027itemClassPath\u0027]\n\t\telse:\n\t\t\trouteInfo[\u0027itemId\u0027] \u003d None\n\t\t\trouteInfo[\u0027itemName\u0027] \u003d None\n\t\t\trouteInfo[\u0027itemClassPath\u0027] \u003d None\t\t\t\n\t\t\n\t\tself.view.custom.routeInfo \u003d routeInfo\n\t\n\treturn"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Lot...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -1988,6 +2003,21 @@
                     "path": "view.custom.routeInfo.routeId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Lot...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

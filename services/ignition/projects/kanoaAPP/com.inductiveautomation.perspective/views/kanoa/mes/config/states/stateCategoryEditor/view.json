@@ -85,7 +85,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t\n#\treturn \u0027 \u003e \u0027.join(value.split(\"\\\\\")[:-1]) if value and \"\\\\\" in value else (value or \u0027\u0027)\n\treturn \u0027 \u003e \u0027.join(value.split(\"\\\\\")) if value and \"\\\\\" in value else (value or \u0027\u0027)",
+                      "code": "\t\n#\treturn \u0027 \u003e \u0027.join(value.split(\"\\\\\")[:-1]) if value and \"\\\\\" in value else (value or \u0027\u0027)\n\t#Each section in the session\u0027s language\n\treturn system.kanoa.utilities.formatPath(value, {\u0027locale\u0027: self.session.props.locale}) if value else \u0027\u0027",
                       "type": "script"
                     }
                   ],

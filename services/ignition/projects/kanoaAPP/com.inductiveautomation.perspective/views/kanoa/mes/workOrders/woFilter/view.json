@@ -444,7 +444,6 @@
                 "icon": {}
               },
               "style": {
-                "backgroundColor": "--kcGray-0",
                 "classes": "kanoa/button/flatIcon",
                 "color": "--kcGray-40"
               },

@@ -129,7 +129,7 @@
         },
         "transforms": [
           {
-            "code": "\n\treturn [{'value': row['itemUnitId'], 'label':row['itemUnitName']} for row in system.kanoa.item.getItemUnits({'enabled': True})]",
+            "code": "\n\tlocale = self.session.props.locale\n\treturn [{'value': row['itemUnitId'], 'label': system.util.translate(row['itemUnitName'], locale) if row['itemUnitName'] else row['itemUnitName']}\n\t\t\tfor row in system.kanoa.item.getItemUnits({'enabled': True})]",
             "type": "script"
           }
         ],
@@ -368,6 +368,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Pick a tool\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -439,7 +454,7 @@
           "tooltip": {
             "enabled": true,
             "location": "center-right",
-            "text": "The tool this rate is for: it applies while the tool is mounted on the machine. None is the machine's own rate for the item. Shown when one machine and item are selected and the machine uses tooling."
+            "text": "The tool this rate applies to while it's mounted. None is the machine's own rate for the item."
           }
         },
         "position": {
@@ -580,7 +595,7 @@
           "tooltip": {
             "enabled": true,
             "location": "center-right",
-            "text": "The expected process rate (infeed) for this item on this asset. It is used to calculate OEE Performance"
+            "text": "Expected process rate (infeed) for this item on this asset. Used for OEE performance."
           }
         },
         "position": {
@@ -657,7 +672,7 @@
             "enabled": true,
             "location": "center-right",
             "sustain": 0,
-            "text": "This is the expected production rate based on the historical OEE for this asset. It is used to calcuate how long a production run should be scheduled for based on the order qty."
+            "text": "Expected rate from this asset's historical OEE. Used to schedule a run's length from the order quantity."
           }
         },
         "position": {
@@ -724,6 +739,21 @@
                     "path": "view.custom.info.itemPeriodId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -815,6 +845,21 @@
                   "enabled": null,
                   "script": "\n\timport time\n\tvalue = currentValue.value or ''\n\tif origin == 'Browser':\n\t\tif value != '' and next((d for d in self.props.options if d.get('value') == value), None) is None:\t#Doesn't exist, we'll create this entry\n\t\t\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\t\t\titemUnitId, msg = system.kanoa.item.addItemUnit(value, userId)\n\t\t\tself.view.refreshBinding(\"custom.units\")\n\t\t\ttime.sleep(0.1)\n\t\t\tself.props.value = itemUnitId\n\t\n\treturn"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -900,6 +945,21 @@
                   "enabled": null,
                   "script": "\t\t\n\timport time\n\tvalue = currentValue.value or ''\n\tif origin == 'Browser':\n\t\tif value != '' and next((d for d in self.props.options if d.get('value') == value), None) is None:\t#Doesn't exist, we'll create this entry\n\t\t\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\t\t\titemUnitId, msg = system.kanoa.item.addItemUnit(value, userId)\n\t\t\tself.view.refreshBinding(\"custom.units\")\n\t\t\ttime.sleep(0.1)\n\t\t\tself.props.value = itemUnitId\n\t\n\treturn"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -984,6 +1044,21 @@
                 "onChange": {
                   "enabled": null,
                   "script": "\t\n\timport time\n\tvalue = currentValue.value or ''\n\tif origin == 'Browser':\n\t\tif value != '' and next((d for d in self.props.options if d.get('value') == value), None) is None:\t#Doesn't exist, we'll create this entry\n\t\t\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\t\t\titemUnitId, msg = system.kanoa.item.addItemUnit(value, userId)\n\t\t\tself.view.refreshBinding(\"custom.units\")\n\t\t\ttime.sleep(0.1)\n\t\t\tself.props.value = itemUnitId\n\t\n\treturn"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -1079,7 +1154,7 @@
             "enabled": true,
             "location": "center-right",
             "sustain": 20000,
-            "text": "This is the number of infeed units contained in the outfeed units, i.e 24 bottles in one case. It is used to calculate the infeedCount when only an outfeedCount is provided."
+            "text": "Infeed units in one outfeed unit, e.g. 24 bottles in a case. Used to work out infeed from outfeed counts."
           }
         },
         "position": {
@@ -1286,7 +1361,7 @@
         {
           "name": "save",
           "params": [],
-          "script": "\t\n\tsystem.perspective.print('save() called')\n\t\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tinfo = self.view.custom.info\n\t\n\t#We have turned on the ability for the user to create a new unit, if they do this, the value in the value.infeedUnitId will likely be a string\n\t#If we detect a string, then we will add this to the units table\n\tinfeedUnitId = info.infeedUnitId\n\toutfeedUnitId = info.outfeedUnitId\n\twasteUnitId = info.wasteUnitId\n\t\n\tadded = {}\n\tunitsFailed = []\n\tdef unitId(value):\n\t\t#A unit typed into the dropdown: add it, once per name (the same new unit can be in infeed, outfeed and waste). addItemUnit returns (itemUnitId, msg)\n\t\tif type(value) not in (type(''), type(u'')): return value\n\t\tif value not in added:\n\t\t\titemUnitId, msg = system.kanoa.item.addItemUnit(value, userId)\n\t\t\tadded[value] = itemUnitId\n\t\t\tif itemUnitId is None: unitsFailed.append('\"%s\": %s' % (value, msg))\n\t\treturn added[value]\n\tunits = [unitId(value) for value in (infeedUnitId, outfeedUnitId, wasteUnitId)]\n\tif unitsFailed:\n\t\t#One toast for every unit that couldn't be added (868mvvzbz)\n\t\tself.toast({'type': 'error', 'message': \"Couldn't add unit%s %s\" % ('' if len(unitsFailed) == 1 else 's', '; '.join(unitsFailed))})\n\t\treturn\n\tinfeedUnitId, outfeedUnitId, wasteUnitId = units\n\n\tself.view.refreshBinding(\"custom.units\")\t#If we added any units, we'll refresh the dropdown options\n\t\n\tif info.isNew:\n\t\tself.addToolRate(userId, infeedUnitId, outfeedUnitId, wasteUnitId)\n\t\treturn\n\n\tdata = system.kanoa.item.getAssetItems({'itemAssetRateIdList': list(info.itemAssetRateIds), 'includeTooling': True})\n\t\n\t#If the user has not selected a value for a field, we will use the value that was previously stored for this item\n\tsaved = 0\n\tfailed = 0\n\tfor row in data:\n\t\titemAssetRateId = row['itemAssetRateId']\n\t\titemId = row['itemId']\n\t\tassetId = row['assetId']\n\t\trateInfo = {\n\t\t\t\t\t\t'itemAssetRateId': row['itemAssetRateId'],\n\t\t\t\t\t\t'itemId': row['itemId'],\n\t\t\t\t\t\t'assetId': row['assetId'],\n\t\t\t\t\t\t'standardRate': info.standardRate or row['standardRate'],\n\t\t\t\t\t\t'scheduleRate': info.scheduleRate or row['scheduleRate'],\n\t\t\t\t\t\t'itemPeriodId': info.itemPeriodId or row['itemPeriodId'],\n\t\t\t\t\t\t'infeedUnitId': infeedUnitId or row['infeedUnitId'],\n\t\t\t\t\t\t'outfeedUnitId': outfeedUnitId or row['outfeedUnitId'],\n\t\t\t\t\t\t'wasteUnitId': wasteUnitId or row['wasteUnitId'],\n\t\t\t\t\t\t'packageCount': info.packageCount or row['packageCount'],\n\t\t\t\t\t\t'enabled': info.enabled,\n\t\t\t\t\t\t'itemSourceId': info.itemSourceId or row['itemSourceId']\n\t\t\t\t\t}\n\n\t\t#Rows updated; None (logged) or a license message when it failed\n\t\tresult = system.kanoa.item.updateItemAssetRate(rateInfo, userId)\n\t\tif result is None or isinstance(result, basestring): failed += 1\n\t\telse: saved += 1\n\t\t\n\tsystem.perspective.sendMessage(\"refreshItems\", {})\n\t#One toast for the save. The editor stays open, so the success toast has an id: saving again while it shows doesn't stack another\n\tif failed:\n\t\tself.toast({'type': 'error' if not saved else 'warning', 'autoClose': 0,\n\t\t\t'message': \"Couldn't save %d of %d rates: see the gateway log\" % (failed, failed + saved)})\n\telse:\n\t\tsystem.kanoa.toast.show({'id': 'item-rates-saved', 'type': 'success', 'message': 'Saved %d rate%s' % (saved, '' if saved == 1 else 's')})\n\tself.view.refreshBinding(\"custom.info\")\t#update the info values with any changes to the units\n\n\treturn\t"
+          "script": "\t\n\tsystem.perspective.print('save() called')\n\t\n\tuserId = system.kanoa.security.getIDPUserId(self.session.props.auth.user)\n\tinfo = self.view.custom.info\n\t\n\t#We have turned on the ability for the user to create a new unit, if they do this, the value in the value.infeedUnitId will likely be a string\n\t#If we detect a string, then we will add this to the units table\n\tinfeedUnitId = info.infeedUnitId\n\toutfeedUnitId = info.outfeedUnitId\n\twasteUnitId = info.wasteUnitId\n\t\n\tadded = {}\n\tunitsFailed = []\n\tdef unitId(value):\n\t\t#A unit typed into the dropdown: add it, once per name (the same new unit can be in infeed, outfeed and waste). addItemUnit returns (itemUnitId, msg)\n\t\tif type(value) not in (type(''), type(u'')): return value\n\t\tif value not in added:\n\t\t\titemUnitId, msg = system.kanoa.item.addItemUnit(value, userId)\n\t\t\tadded[value] = itemUnitId\n\t\t\tif itemUnitId is None: unitsFailed.append('\"%s\": %s' % (value, msg))\n\t\treturn added[value]\n\tunits = [unitId(value) for value in (infeedUnitId, outfeedUnitId, wasteUnitId)]\n\tif unitsFailed:\n\t\t#One toast for every unit that couldn't be added (868mvvzbz)\n\t\tself.toast({'type': 'error', 'message': system.util.translate(\"Couldn't add units: %s\", self.session.props.locale) % '; '.join(unitsFailed)})\n\t\treturn\n\tinfeedUnitId, outfeedUnitId, wasteUnitId = units\n\n\tself.view.refreshBinding(\"custom.units\")\t#If we added any units, we'll refresh the dropdown options\n\t\n\tif info.isNew:\n\t\tself.addToolRate(userId, infeedUnitId, outfeedUnitId, wasteUnitId)\n\t\treturn\n\n\tdata = system.kanoa.item.getAssetItems({'itemAssetRateIdList': list(info.itemAssetRateIds), 'includeTooling': True})\n\t\n\t#If the user has not selected a value for a field, we will use the value that was previously stored for this item\n\tsaved = 0\n\tfailed = 0\n\tfor row in data:\n\t\titemAssetRateId = row['itemAssetRateId']\n\t\titemId = row['itemId']\n\t\tassetId = row['assetId']\n\t\trateInfo = {\n\t\t\t\t\t\t'itemAssetRateId': row['itemAssetRateId'],\n\t\t\t\t\t\t'itemId': row['itemId'],\n\t\t\t\t\t\t'assetId': row['assetId'],\n\t\t\t\t\t\t'standardRate': info.standardRate or row['standardRate'],\n\t\t\t\t\t\t'scheduleRate': info.scheduleRate or row['scheduleRate'],\n\t\t\t\t\t\t'itemPeriodId': info.itemPeriodId or row['itemPeriodId'],\n\t\t\t\t\t\t'infeedUnitId': infeedUnitId or row['infeedUnitId'],\n\t\t\t\t\t\t'outfeedUnitId': outfeedUnitId or row['outfeedUnitId'],\n\t\t\t\t\t\t'wasteUnitId': wasteUnitId or row['wasteUnitId'],\n\t\t\t\t\t\t'packageCount': info.packageCount or row['packageCount'],\n\t\t\t\t\t\t'enabled': info.enabled,\n\t\t\t\t\t\t'itemSourceId': info.itemSourceId or row['itemSourceId']\n\t\t\t\t\t}\n\n\t\t#Rows updated; None (logged) or a license message when it failed\n\t\tresult = system.kanoa.item.updateItemAssetRate(rateInfo, userId)\n\t\tif result is None or isinstance(result, basestring): failed += 1\n\t\telse: saved += 1\n\t\t\n\tsystem.perspective.sendMessage(\"refreshItems\", {})\n\t#One toast for the save. The editor stays open, so the success toast has an id: saving again while it shows doesn't stack another\n\tif failed:\n\t\tself.toast({'type': 'error' if not saved else 'warning', 'autoClose': 0,\n\t\t\t'message': system.util.translate(\"Couldn't save %d of %d rates: see the gateway log\", self.session.props.locale) % (failed, failed + saved)})\n\telse:\n\t\tsystem.kanoa.toast.show({'id': 'item-rates-saved', 'type': 'success', 'message': 'Saved %d rate%s' % (saved, '' if saved == 1 else 's')})\n\tself.view.refreshBinding(\"custom.info\")\t#update the info values with any changes to the units\n\n\treturn\t"
         },
         {
           "name": "checkUnit",
@@ -1303,7 +1378,7 @@
             "outfeedUnitId",
             "wasteUnitId"
           ],
-          "script": "\n\tinfo = self.view.custom.info\n\tif info.toolingAssetId is None:\n\t\tself.toast({'type': 'warning', 'message': 'Pick the tool this rate is for'})\n\t\treturn\n\tif not info.standardRate:\n\t\tself.toast({'type': 'warning', 'message': 'Enter a standard rate'})\n\t\treturn\n\trateInfo = {\n\t\t\t\t\t'assetId': info.assetId,\n\t\t\t\t\t'itemId': info.itemId,\n\t\t\t\t\t'toolingAssetId': info.toolingAssetId,\n\t\t\t\t\t'standardRate': info.standardRate,\n\t\t\t\t\t'scheduleRate': info.scheduleRate or info.standardRate,\n\t\t\t\t\t'itemPeriodId': info.itemPeriodId,\n\t\t\t\t\t'infeedUnitId': infeedUnitId,\n\t\t\t\t\t'outfeedUnitId': outfeedUnitId,\n\t\t\t\t\t'wasteUnitId': wasteUnitId,\n\t\t\t\t\t'packageCount': info.packageCount or 1,\n\t\t\t\t\t'enabled': info.enabled,\n\t\t\t\t\t'itemSourceId': info.itemSourceId\n\t\t\t\t}\n\tresult = system.kanoa.item.addItemAssetRate(rateInfo, userId)\n\tif not result:\n\t\tself.toast({'type': 'error', 'message': \"Couldn't add the tool rate. The machine must use tooling and the tool can't belong to another site; see the gateway log.\"})\n\t\treturn\n\tsystem.perspective.sendMessage(\"refreshItems\", {})\n\tself.toast({'type': 'success', 'message': 'Tool rate added'})\n\tself.view.refreshBinding(\"custom.info\")\t#now editing the new rate\n\tself.view.refreshBinding(\"custom.toolOptions\")\n\treturn"
+          "script": "\n\tinfo = self.view.custom.info\n\tif info.toolingAssetId is None:\n\t\tself.toast({'type': 'warning', 'message': 'Pick the tool this rate is for'})\n\t\treturn\n\tif not info.standardRate:\n\t\tself.toast({'type': 'warning', 'message': 'Enter a standard rate'})\n\t\treturn\n\trateInfo = {\n\t\t\t\t\t'assetId': info.assetId,\n\t\t\t\t\t'itemId': info.itemId,\n\t\t\t\t\t'toolingAssetId': info.toolingAssetId,\n\t\t\t\t\t'standardRate': info.standardRate,\n\t\t\t\t\t'scheduleRate': info.scheduleRate or info.standardRate,\n\t\t\t\t\t'itemPeriodId': info.itemPeriodId,\n\t\t\t\t\t'infeedUnitId': infeedUnitId,\n\t\t\t\t\t'outfeedUnitId': outfeedUnitId,\n\t\t\t\t\t'wasteUnitId': wasteUnitId,\n\t\t\t\t\t'packageCount': info.packageCount or 1,\n\t\t\t\t\t'enabled': info.enabled,\n\t\t\t\t\t'itemSourceId': info.itemSourceId\n\t\t\t\t}\n\tresult = system.kanoa.item.addItemAssetRate(rateInfo, userId)\n\tif not result:\n\t\tself.toast({'type': 'error', 'message': \"Couldn't add the tool rate. The machine must use tooling and the tool be at its site.\"})\n\t\treturn\n\tsystem.perspective.sendMessage(\"refreshItems\", {})\n\tself.toast({'type': 'success', 'message': 'Tool rate added'})\n\tself.view.refreshBinding(\"custom.info\")\t#now editing the new rate\n\tself.view.refreshBinding(\"custom.toolOptions\")\n\treturn"
         },
         {
           "name": "toast",

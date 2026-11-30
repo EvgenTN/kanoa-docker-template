@@ -201,7 +201,7 @@
           "style": {
             "marginBottom": 5
           },
-          "text": "Provide a name for this asset. If the name already exists, you'll be asked to confirm overwriting it.",
+          "text": "Name for this asset. If it already exists, you'll be asked to confirm overwriting it.",
           "textStyle": {
             "fontWeight": "bold"
           }

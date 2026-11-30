@@ -210,6 +210,21 @@
                   "enabled": null,
                   "script": "\n\t#A tool that doesn't fit the machine picked would be a requirement that can never be met, so clear it\n\tif origin != 'Browser' or self.view.custom.info.toolingAssetId is None: return\n\tparams = {'enabled': True}\n\tif currentValue.value is not None and currentValue.value != -1: params['mountableOn'] = currentValue.value\n\tdata = system.kanoa.tooling.getTools(params)\n\tfits = hasattr(data, 'getRowCount') and self.view.custom.info.toolingAssetId in [data.getValueAt(r, 'toolingAssetId') for r in range(data.getRowCount())]\n\tif not fits: self.view.custom.info.toolingAssetId = None"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Any machine\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -275,6 +290,21 @@
                     "path": "view.custom.info.kind"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -367,6 +397,21 @@
                     "path": "view.custom.info.toolingAssetId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Pick a tool\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -520,6 +565,21 @@
                     "path": "view.custom.info.toolingAssetTypeId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Pick a tooling type\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

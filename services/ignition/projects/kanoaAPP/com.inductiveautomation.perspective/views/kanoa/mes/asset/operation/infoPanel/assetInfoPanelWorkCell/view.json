@@ -26,27 +26,18 @@
     "counts": {
       "counterEvents": []
     },
+    "dates": {
+      "endDate": null,
+      "selectedRange": "Today",
+      "startDate": null
+    },
     "display": {
       "labelWidth": "70px"
     },
     "filter": {
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1769378605895
-        ],
-        "$ts": 1769410800000
-      },
+      "endDate": null,
       "selectedRange": "Today",
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1769378605895
-        ],
-        "$ts": 1769324400000
-      }
+      "startDate": null
     },
     "operators": [],
     "production": []
@@ -138,7 +129,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tif value['filter']['assetPath'] is None: return []\n\t\n\tstartDate = value['filter']['startDate']\n\tendDate = value['filter']['endDate']\n\tselectedRange = value['filter']['selectedRange']\n\tif selectedRange and 'current' in selectedRange.lower(): endDate = None\n\tparamsDict = {'assetPath': value['filter']['assetPath'], 'startDate': startDate, 'endDate': endDate, 'isCoProduct': False}\n\tdata = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getCounterEventTotals(paramsDict))\n\t\n\tvalues = []\n\tfailedUnits = {}\n\tfor row in data:\n\t\trow = dict(row)\n\t\tif row['value'] == 0: continue\n\t\tassetPath = row['assetPath']\n\t\tassetName = assetPath.split(\"\\\\\")[-1]\n\t\titemPath = row['itemPath']\n\t\titemRate = None\n\t\titemStatePath = row['itemStatePath'] or ''\n\t\trow['earnedLaborSecs'] = 0\t\t\n\t\tif itemPath:\n\t\t\titemName = itemPath.split(\"\\\\\")[-1]\n\t\t\tif value['itemRates'].has_key(itemName) and value['itemRates'][itemName].has_key(assetPath): itemRate = value['itemRates'][itemName][assetPath]\n\n\t\tif itemRate:\n\t\t\ttaktTime = 60 / itemRate['standardRate'] if itemRate['itemPeriodName'] == 'Hour' else itemRate['standardRate'] or 0.0\n\t\t\trow['earnedLaborSecs'] = (row['value'] * taktTime) * 60\n\t\t\t\n\t\tfailedName = \"%s - %s\"%(assetName, itemPath)\n\t\t\n\t\trow['countState'] = '%s - %s'%(row['counterName'].title(), itemStatePath.split(\"\\\\\")[-1])\n\t\t\n\t\tvalues.append(row)\n\t\t\n\treturn sorted(values, key=lambda x: x['itemPath'])",
+            "code": "\n\tif value['filter']['assetPath'] is None: return []\n\t\n\tstartDate = value['filter']['startDate']\n\tendDate = value['filter']['endDate']\n\t# No range yet (the date selector sets it as the panel opens): nothing to read\n\tif startDate is None or endDate is None: return []\n\tselectedRange = value['filter']['selectedRange']\n\tif selectedRange and 'current' in selectedRange.lower(): endDate = None\n\tparamsDict = {'assetPath': value['filter']['assetPath'], 'startDate': startDate, 'endDate': endDate, 'isCoProduct': False}\n\tdata = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getCounterEventTotals(paramsDict))\n\t\n\tvalues = []\n\tfailedUnits = {}\n\tfor row in data:\n\t\trow = dict(row)\n\t\tif row['value'] == 0: continue\n\t\tassetPath = row['assetPath']\n\t\tassetName = assetPath.split(\"\\\\\")[-1]\n\t\titemPath = row['itemPath']\n\t\titemRate = None\n\t\titemStatePath = row['itemStatePath'] or ''\n\t\trow['earnedLaborSecs'] = 0\t\t\n\t\tif itemPath:\n\t\t\titemName = itemPath.split(\"\\\\\")[-1]\n\t\t\tif value['itemRates'].has_key(itemName) and value['itemRates'][itemName].has_key(assetPath): itemRate = value['itemRates'][itemName][assetPath]\n\n\t\tif itemRate:\n\t\t\ttaktTime = 60 / itemRate['standardRate'] if itemRate['itemPeriodName'] == 'Hour' else itemRate['standardRate'] or 0.0\n\t\t\trow['earnedLaborSecs'] = (row['value'] * taktTime) * 60\n\t\t\t\n\t\tfailedName = \"%s - %s\"%(assetName, itemPath)\n\t\t\n\t\trow['countState'] = '%s - %s'%(row['counterName'].title(), itemStatePath.split(\"\\\\\")[-1])\n\t\t\n\t\tvalues.append(row)\n\t\t\n\treturn sorted(values, key=lambda x: x['itemPath'])",
             "type": "script"
           }
         ],
@@ -157,12 +148,19 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tif value['filter']['assetPath'] is None: return []\n\n\tstartDate = value['filter']['startDate']\n\tendDate = value['filter']['endDate']\n\tselectedRange = value['filter']['selectedRange']\n\tif selectedRange and 'current' in selectedRange.lower(): endDate = None\n\tparamsDict = {'assetPath': value['filter']['assetPath'] + '\\%', 'startDate': startDate, 'endDate': endDate, 'isCoProduct': False}\n\tdata = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getCounterEventTotals(paramsDict))\n\t\n\tvalues = []\n\tfailedUnits = {}\n\tfor row in data:\n\t\trow = dict(row)\n\t\tif row['value'] == 0: continue\n\t\trow['earnedLaborSecs'] = 0\n\t\tassetPath = row['assetPath']\n\t\tassetName = row['assetName']\n\t\titemPath = row['itemPath']\n\t\tif itemPath:\n\t\t\titemName = itemPath.split(\"\\\\\")[-1]\t\t\t\n\t\t\titemRate = value['itemRates'][itemName][assetPath] if value['itemRates'].has_key(itemName) and value['itemRates'][itemName].has_key(assetPath) else None\n\t\t\tif itemRate:\n\t\t\t\ttaktTime = 60.0 / itemRate['standardRate'] if itemRate['itemPeriodName'] == 'Hour' else itemRate['standardRate'] if itemRate else 0\n\t\t\t\trow['earnedLaborSecs'] = int(taktTime * 60.0 * row['value'])\n\n\t\tfailedName = \"%s - %s\"%(assetName, itemPath)\t\t\n\t\tif row['counterName'] != 'waste': values.append(row)\n\t\telif not failedUnits.has_key(failedName): failedUnits[failedName] = row\n\t\telse: failedUnits[failedName]['value'] += row['value']\t\t\n\n\tfor k,v in failedUnits.items(): values.append(v)\n\t\n\treturn sorted(values, key=lambda x: x['itemPath'])\t",
+            "code": "\n\tif value['filter']['assetPath'] is None: return []\n\n\tstartDate = value['filter']['startDate']\n\tendDate = value['filter']['endDate']\n\t# No range yet (the date selector sets it as the panel opens): nothing to read\n\tif startDate is None or endDate is None: return []\n\tselectedRange = value['filter']['selectedRange']\n\tif selectedRange and 'current' in selectedRange.lower(): endDate = None\n\tparamsDict = {'assetPath': value['filter']['assetPath'] + '\\%', 'startDate': startDate, 'endDate': endDate, 'isCoProduct': False}\n\tdata = system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getCounterEventTotals(paramsDict))\n\t\n\tvalues = []\n\tfailedUnits = {}\n\tfor row in data:\n\t\trow = dict(row)\n\t\tif row['value'] == 0: continue\n\t\trow['earnedLaborSecs'] = 0\n\t\tassetPath = row['assetPath']\n\t\tassetName = row['assetName']\n\t\titemPath = row['itemPath']\n\t\tif itemPath:\n\t\t\titemName = itemPath.split(\"\\\\\")[-1]\t\t\t\n\t\t\titemRate = value['itemRates'][itemName][assetPath] if value['itemRates'].has_key(itemName) and value['itemRates'][itemName].has_key(assetPath) else None\n\t\t\tif itemRate:\n\t\t\t\ttaktTime = 60.0 / itemRate['standardRate'] if itemRate['itemPeriodName'] == 'Hour' else itemRate['standardRate'] if itemRate else 0\n\t\t\t\trow['earnedLaborSecs'] = int(taktTime * 60.0 * row['value'])\n\n\t\tfailedName = \"%s - %s\"%(assetName, itemPath)\t\t\n\t\tif row['counterName'] != 'waste': values.append(row)\n\t\telif not failedUnits.has_key(failedName): failedUnits[failedName] = row\n\t\telse: failedUnits[failedName]['value'] += row['value']\t\t\n\n\tfor k,v in failedUnits.items(): values.append(v)\n\t\n\treturn sorted(values, key=lambda x: x['itemPath'])\t",
             "type": "script"
           }
         ],
         "type": "expr-struct"
       }
+    },
+    "custom.dates": {
+      "onChange": {
+        "enabled": null,
+        "script": "\t# The date selector's range, written to the filter in one go: one change for what reads the filter. Binding it\n\t# to filter.startDate and filter.endDate separately made it two, and a range saved in the view a third, so the\n\t# screen read its data two or three times (and flashed) as it opened\n\tif origin != 'BindingWriteback': return\n\tdates = self.custom.dates\n\tif dates is None or dates['startDate'] is None or dates['endDate'] is None: return\n\tfilters = dict(self.custom.filter)\n\tfilters['startDate'] = dates['startDate']\n\tfilters['endDate'] = dates['endDate']\n\tfilters['selectedRange'] = dates['selectedRange']\n\tself.custom.filter = filters\n"
+      },
+      "persistent": true
     },
     "custom.display": {
       "persistent": true
@@ -681,31 +679,11 @@
                   "grow": 1
                 },
                 "propConfig": {
-                  "props.params.dates.endDate": {
+                  "props.params.dates": {
                     "binding": {
                       "config": {
                         "bidirectional": true,
-                        "path": "view.custom.filter.endDate"
-                      },
-                      "overlayOptOut": true,
-                      "type": "property"
-                    }
-                  },
-                  "props.params.dates.selectedRange": {
-                    "binding": {
-                      "config": {
-                        "bidirectional": true,
-                        "path": "view.custom.filter.selectedRange"
-                      },
-                      "overlayOptOut": true,
-                      "type": "property"
-                    }
-                  },
-                  "props.params.dates.startDate": {
-                    "binding": {
-                      "config": {
-                        "bidirectional": true,
-                        "path": "view.custom.filter.startDate"
+                        "path": "view.custom.dates"
                       },
                       "overlayOptOut": true,
                       "type": "property"
@@ -1059,7 +1037,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\n\tval = '{:,.0f}'.format(value['woActualQty'] or 0)\n\treturn '%s %s'%(val, value['outfeedUnits'] or '')",
+                              "code": "\t#Unit names shown in the session's language (Kanoa's default units are translation terms); the stored names are unchanged\n\ttrUnit = lambda s: system.util.translate(s, self.session.props.locale) if s else ''\n\n\tval = '{:,.0f}'.format(value['woActualQty'] or 0)\n\treturn '%s %s'%(val, trUnit(value['outfeedUnits']))",
                               "type": "script"
                             }
                           ],
@@ -1128,7 +1106,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\t\n\tqty = value['reqdQty'] or 0\n\t\t\n\treturn \"{:,.0f} {}\".format(qty, value['outfeedUnits'] or '')",
+                              "code": "\t#Unit names shown in the session's language (Kanoa's default units are translation terms); the stored names are unchanged\n\ttrUnit = lambda s: system.util.translate(s, self.session.props.locale) if s else ''\n\t\n\tqty = value['reqdQty'] or 0\n\t\t\n\treturn \"{:,.0f} {}\".format(qty, trUnit(value['outfeedUnits']))",
                               "type": "script"
                             }
                           ],
@@ -1411,7 +1389,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\tfilterInfo = self.view.custom.filter\n\t\n\tendDate = filterInfo['endDate'] if filterInfo['endDate'] < system.date.now() else system.date.now()\n\t\n\ttotalDurationSecs = system.date.secondsBetween(filterInfo['startDate'], filterInfo['endDate'])\n\tcurrentDurationSecs = system.date.secondsBetween(filterInfo['startDate'], endDate)\t\n\t\n\tcrewSize = 1\n\t\n\ttotalDurationSecs = totalDurationSecs * crewSize\n\tcurrentDurationSecs = currentDurationSecs * crewSize\n\n\tearnedValueSecs = system.math.sum([row['earnedLaborSecs'] for row in value['stationCounts'] or [] if row['earnedLaborSecs'] is not None]) if len(value['stationCounts'] or []) > 0 else 0\n#\toperatorSecs = system.math.sum([row['durationSecs'] for row in value['operators'] or [] if row['durationSecs'] is not None]) if len(value['operators'] or []) > 0 else 0\n#\tunearnedSecs = operatorSecs - earnedValueSecs\n\t \n\treturn {'totalDurationSecs': totalDurationSecs, 'currentDurationSecs': currentDurationSecs, 'earnedValueSecs': earnedValueSecs, 'crewSize': crewSize}",
+                          "code": "\n\tfilterInfo = self.view.custom.filter\n\tif filterInfo['startDate'] is None or filterInfo['endDate'] is None: return self.custom.metrics\n\t\n\tendDate = filterInfo['endDate'] if filterInfo['endDate'] < system.date.now() else system.date.now()\n\t\n\ttotalDurationSecs = system.date.secondsBetween(filterInfo['startDate'], filterInfo['endDate'])\n\tcurrentDurationSecs = system.date.secondsBetween(filterInfo['startDate'], endDate)\t\n\t\n\tcrewSize = 1\n\t\n\ttotalDurationSecs = totalDurationSecs * crewSize\n\tcurrentDurationSecs = currentDurationSecs * crewSize\n\n\tearnedValueSecs = system.math.sum([row['earnedLaborSecs'] for row in value['stationCounts'] or [] if row['earnedLaborSecs'] is not None]) if len(value['stationCounts'] or []) > 0 else 0\n#\toperatorSecs = system.math.sum([row['durationSecs'] for row in value['operators'] or [] if row['durationSecs'] is not None]) if len(value['operators'] or []) > 0 else 0\n#\tunearnedSecs = operatorSecs - earnedValueSecs\n\t \n\treturn {'totalDurationSecs': totalDurationSecs, 'currentDurationSecs': currentDurationSecs, 'earnedValueSecs': earnedValueSecs, 'crewSize': crewSize}",
                           "type": "script"
                         }
                       ],

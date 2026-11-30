@@ -6,146 +6,7 @@
       "canMakeGuestDefault": false
     },
     "active": {},
-    "dashboardInfo": {
-      "Desktop": {
-        "breakpointDescription": null,
-        "breakpointId": 2,
-        "breakpointName": "Desktop",
-        "changedBy": null,
-        "changedDate": null,
-        "columnCount": 20,
-        "columnGap": 5,
-        "columnWidth": null,
-        "createdBy": 1,
-        "createdDate": {
-          "$": [
-            "ts",
-            192,
-            1795112183732
-          ],
-          "$ts": 1791061094640
-        },
-        "enabled": true,
-        "rowCount": 20,
-        "rowGap": 5,
-        "rowHeight": null,
-        "size": null,
-        "widgets": [
-          {
-            "breakpointId": 2,
-            "breakpointName": "Desktop",
-            "changedBy": null,
-            "changedDate": null,
-            "columnEnd": 21,
-            "columnStart": 1,
-            "createdBy": 1,
-            "createdDate": {
-              "$": [
-                "ts",
-                192,
-                1795112183732
-              ],
-              "$ts": 1793372347497
-            },
-            "dashboardId": 8,
-            "dashboardName": "Asset Overview",
-            "dashboardWidgetId": 1092,
-            "enabled": true,
-            "rowEnd": 21,
-            "rowStart": 1,
-            "size": null,
-            "viewParams": "{\"assetId\": null, \"expand\": true, \"level\": 0}",
-            "viewPath": "kanoa/mes/asset/overview/mainView",
-            "widgetDescription": "Provides a hierarchical view of all assets providing drill down capability",
-            "widgetId": 14,
-            "widgetName": "Assets Overview"
-          }
-        ]
-      },
-      "Mobile": {
-        "breakpointDescription": null,
-        "breakpointId": 3,
-        "breakpointName": "Mobile",
-        "changedBy": null,
-        "changedDate": null,
-        "columnCount": 5,
-        "columnGap": 5,
-        "columnWidth": null,
-        "createdBy": 1,
-        "createdDate": {
-          "$": [
-            "ts",
-            192,
-            1795112183732
-          ],
-          "$ts": 1791061094647
-        },
-        "enabled": true,
-        "rowCount": 30,
-        "rowGap": 5,
-        "rowHeight": 50,
-        "size": 590,
-        "widgets": []
-      },
-      "Tablet": {
-        "breakpointDescription": null,
-        "breakpointId": 1,
-        "breakpointName": "Tablet",
-        "changedBy": null,
-        "changedDate": null,
-        "columnCount": 10,
-        "columnGap": 5,
-        "columnWidth": null,
-        "createdBy": 1,
-        "createdDate": {
-          "$": [
-            "ts",
-            192,
-            1795112183732
-          ],
-          "$ts": 1791061094637
-        },
-        "enabled": true,
-        "rowCount": 25,
-        "rowGap": 5,
-        "rowHeight": 50,
-        "size": 960,
-        "widgets": []
-      },
-      "dashboard": {
-        "changedBy": 1,
-        "changedDate": {
-          "$": [
-            "ts",
-            192,
-            1795112183732
-          ],
-          "$ts": 1793372347460
-        },
-        "createdBy": 1,
-        "createdDate": {
-          "$": [
-            "ts",
-            192,
-            1795112183732
-          ],
-          "$ts": 1791061134470
-        },
-        "dashboardDescription": "Provides an enterprise overview of assets for a user with drill down capability. Primarily used for landing page.",
-        "dashboardId": 8,
-        "dashboardName": "Asset Overview",
-        "enabled": true,
-        "folderId": 1,
-        "folderPath": "System Dashboards",
-        "iconColor": "#00D9D9",
-        "iconPath": "kanoa/enterprise",
-        "path": "System Dashboards\\Asset Overview",
-        "private": false,
-        "roles": null,
-        "showOnMobile": false,
-        "sortOrder": null
-      }
-    },
+    "dashboardInfo": null,
     "dimensions": {
       "enabled": true,
       "primaryView": {
@@ -163,135 +24,10 @@
         "width": 0
       }
     },
-    "security": {
-      "config": {
-        "allowGuest": "1",
-        "userSource": "default",
-        "userSources": "[\"default\"]"
-      },
-      "userCRUD": {
-        "approveQualityCheck": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "approveWorkOrders": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureAssets": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureItems": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureLots": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureMaintenance": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureProcedures": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureQuality": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureSecurity": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "configureWorkOrders": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "editOperations": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "enterQualityCheck": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "enterWorkOrders": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "isGatewayAdmin": true,
-        "operateAssets": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "scheduleOperations": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        },
-        "scheduleShifts": {
-          "assets": [
-            "CoreForge"
-          ],
-          "enabled": true
-        }
-      },
-      "userId": 4,
-      "userName": "jason"
-    },
+    "security": null,
     "showActionsMenu": false,
     "urlParams": null,
-    "userDashboardInfo": {
-      "changedBy": null,
-      "changedDate": null,
-      "createdBy": 4,
-      "createdDate": {
-        "$": [
-          "ts",
-          192,
-          1795112183743
-        ],
-        "$ts": 1791069015073
-      },
-      "dashboardId": 8,
-      "dashboardName": "Asset Overview",
-      "isFavorite": false,
-      "isPrimary": true,
-      "userDashboardId": 1,
-      "userId": 4
-    }
+    "userDashboardInfo": null
   },
   "events": {
     "system": {
@@ -360,20 +96,20 @@
         "config": {
           "struct": {
             "dashboardId": "{view.params.value.dashboardId}",
-            "security": "{view.custom.security}"
+            "security": "{view.custom.security.userId}"
           },
           "waitOnAll": false
         },
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\t#The struct only says something changed: at open it runs several times, some runs with inputs that aren\u0027t set yet\n\t#(dashboardId -1 or None from a parent still loading, security None), and the result Perspective keeps can be one of\n\t#those, which left the dashboard empty (868mwv0tm). So the dashboard is the one the params give now, read live, and it\u0027s\n\t#looked up again if they changed while this ran\n\tdef liveDashboardId():\n\t\ttry:\n\t\t\treturn self.params.value[\u0027dashboardId\u0027]\n\t\texcept:\n\t\t\treturn None\n\n\tdef lookUp(dashboardId):\n\t\tif dashboardId is None:\t#No dashboardId: the logged in user\u0027s primary dashboard, else the Guest\u0027s, else Welcome\n\t\t\tsecurity \u003d self.custom.security\n\t\t\tuserId \u003d security[\u0027userId\u0027] if security is not None else None\n\t\t\tif userId is not None:\n\t\t\t\tdashboardId \u003d system.kanoa.utilities.getFieldValue(\u0027dashboardId\u0027, system.kanoa.dashboard.getUserDashboards({\u0027userId\u0027: userId, \u0027isPrimary\u0027: True}))\n\t\t\tif dashboardId is None:\n\t\t\t\tguestId \u003d system.kanoa.security.getIDPUserId({\u0027userName\u0027: \u0027Guest\u0027})\n\t\t\t\tdashboardId \u003d system.kanoa.utilities.getFieldValue(\u0027dashboardId\u0027, system.kanoa.dashboard.getUserDashboards({\u0027userId\u0027: guestId, \u0027isPrimary\u0027: True}))\n\t\t\tif dashboardId is None:\n\t\t\t\tdashboardId \u003d system.kanoa.utilities.getFieldValue(\u0027dashboardId\u0027, system.kanoa.dashboard.getDashboards({\u0027dashboardName\u0027: \u0027Welcome\u0027}))\n\t\treturn system.kanoa.dashboard.getDashBoardInfo(dashboardId or -2)\n\n\tdashboardId \u003d liveDashboardId()\n\tinfo \u003d lookUp(dashboardId)\n\tfor attempt in range(2):\n\t\tlatest \u003d liveDashboardId()\n\t\tif latest \u003d\u003d dashboardId: break\n\t\tdashboardId \u003d latest\n\t\tinfo \u003d lookUp(dashboardId)\n\tlogger \u003d system.util.getLogger(\u0027kanoa.dashboard\u0027)\n\tif logger.isDebugEnabled():\n\t\tlogger.debug(\u0027Dashboard viewer on page %s: dashboard %s looked up, breakpoints %s\u0027 % (self.page.props.pageId, dashboardId, sorted(info.keys()) if hasattr(info, \u0027keys\u0027) else info))\n\treturn info\n",
+            "code": "\n\t#The struct only says something changed: at open it runs several times, some runs with inputs that aren\u0027t set yet\n\t#(dashboardId -1 or None from a parent still loading, security None), and the result Perspective keeps can be one of\n\t#those, which left the dashboard empty (868mwv0tm). So the dashboard is the one the params give now, read live, and it\u0027s\n\t#looked up again if they changed while this ran\n\tdef liveDashboardId():\n\t\ttry:\n\t\t\treturn self.params.value[\u0027dashboardId\u0027]\n\t\texcept:\n\t\t\treturn None\n\n\tdef lookUp(dashboardId):\n\t\tif dashboardId is None:\t#No dashboardId: the logged in user\u0027s primary dashboard, else the Guest\u0027s, else Welcome\n\t\t\tsecurity \u003d self.custom.security\n\t\t\tuserId \u003d security[\u0027userId\u0027] if security is not None else None\n\t\t\tif userId is not None:\n\t\t\t\tdashboardId \u003d system.kanoa.utilities.getFieldValue(\u0027dashboardId\u0027, system.kanoa.dashboard.getUserDashboards({\u0027userId\u0027: userId, \u0027isPrimary\u0027: True}))\n\t\t\tif dashboardId is None:\n\t\t\t\tguestId \u003d system.kanoa.security.getIDPUserId({\u0027userName\u0027: \u0027Guest\u0027})\n\t\t\t\tdashboardId \u003d system.kanoa.utilities.getFieldValue(\u0027dashboardId\u0027, system.kanoa.dashboard.getUserDashboards({\u0027userId\u0027: guestId, \u0027isPrimary\u0027: True}))\n\t\t\tif dashboardId is None:\n\t\t\t\tdashboardId \u003d system.kanoa.utilities.getFieldValue(\u0027dashboardId\u0027, system.kanoa.dashboard.getDashboards({\u0027dashboardName\u0027: \u0027Welcome\u0027}))\n\t\treturn system.kanoa.dashboard.getDashBoardInfo(dashboardId or -2)\n\n\t# The same dashboard param and user keep the result (4 queries): every write to an input re-runs this binding, even\n\t# an unchanged one (security is rewritten as the session starts)\n\tdef requestKey(dashboardId):\n\t\tsecurity \u003d self.custom.security\n\t\treturn \u0027%s|%s\u0027 % (dashboardId, security[\u0027userId\u0027] if security is not None else None)\n\tcurrent \u003d self.custom.dashboardInfo\n\ttry:\n\t\tif current is not None and current[\u0027requestKey\u0027] \u003d\u003d requestKey(liveDashboardId()):\n\t\t\treturn current\n\texcept:\n\t\tpass\n\n\tdashboardId \u003d liveDashboardId()\n\tinfo \u003d lookUp(dashboardId)\n\tfor attempt in range(2):\n\t\tlatest \u003d liveDashboardId()\n\t\tif latest \u003d\u003d dashboardId: break\n\t\tdashboardId \u003d latest\n\t\tinfo \u003d lookUp(dashboardId)\n\tlogger \u003d system.util.getLogger(\u0027kanoa.dashboard\u0027)\n\tif logger.isDebugEnabled():\n\t\tlogger.debug(\u0027Dashboard viewer on page %s: dashboard %s looked up, breakpoints %s\u0027 % (self.page.props.pageId, dashboardId, sorted(info.keys()) if hasattr(info, \u0027keys\u0027) else info))\n\tif hasattr(info, \u0027keys\u0027):\n\t\tinfo \u003d dict(info)\n\t\tinfo[\u0027requestKey\u0027] \u003d requestKey(dashboardId)\n\treturn info",
             "type": "script"
           }
         ],
         "type": "expr-struct"
       },
-      "persistent": true
+      "persistent": false
     },
     "custom.dimensions": {
       "binding": {
@@ -389,20 +125,20 @@
       "binding": {
         "config": {
           "struct": {
-            "user": "{session.props.auth.user}"
+            "userName": "try({session.props.auth.user.userName}, null)"
           },
           "waitOnAll": false
         },
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tsecConfig \u003d system.kanoa.utilities.convertDatasetToDict(system.kanoa.security.getConfig({}), \u0027configName\u0027, \u0027configValue\u0027)\n\tuserId \u003d system.kanoa.security.getIDPUserId(value[\u0027user\u0027])\n\tuserCRUD \u003d system.kanoa.security.getUserAssetCRUD(userId)\n\t\n\treturn {\u0027userId\u0027: userId, \u0027userName\u0027: value[\u0027user\u0027][\u0027userName\u0027], \u0027config\u0027: secConfig, \u0027userCRUD\u0027: userCRUD}",
+            "code": "\t# Only the user name is an input: session.props.auth.user is rewritten as the session starts, and every write re-runs\n\t# a binding even when nothing changed. The same user keeps the result (3 queries)\n\tuserName \u003d value[\u0027userName\u0027]\n\tcurrent \u003d self.custom.security\n\ttry:\n\t\tif current is not None and current[\u0027userName\u0027] \u003d\u003d userName and current[\u0027userId\u0027] is not None:\n\t\t\treturn current\n\texcept:\n\t\tpass\n\tsecConfig \u003d system.kanoa.utilities.convertDatasetToDict(system.kanoa.security.getConfig({}), \u0027configName\u0027, \u0027configValue\u0027)\n\tuserId \u003d system.kanoa.security.getIDPUserId({\u0027userName\u0027: userName or \u0027\u0027})\n\tuserCRUD \u003d system.kanoa.security.getUserAssetCRUD(userId)\n\t\n\treturn {\u0027userId\u0027: userId, \u0027userName\u0027: userName, \u0027config\u0027: secConfig, \u0027userCRUD\u0027: userCRUD}",
             "type": "script"
           }
         ],
         "type": "expr-struct"
       },
-      "persistent": true
+      "persistent": false
     },
     "custom.urlParams": {
       "binding": {
@@ -424,20 +160,20 @@
         "config": {
           "struct": {
             "dashboardId": "{view.custom.dashboardInfo.dashboard.dashboardId}",
-            "security": "{view.custom.security}"
+            "security": "{view.custom.security.userId}"
           },
           "waitOnAll": true
         },
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tuserId \u003d value[\u0027security\u0027][\u0027userId\u0027] or -1\n\tif userId \u003d\u003d -1: userId \u003d system.kanoa.security.getIDPUserId({\u0027userName\u0027: \u0027GUEST\u0027})\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.dashboard.getUserDashboards({\u0027userId\u0027: userId, \u0027dashboardId\u0027: value[\u0027dashboardId\u0027] or -1}),0)\t",
+            "code": "\n\tuserId \u003d value[\u0027security\u0027] or -1\n\tif userId \u003d\u003d -1: userId \u003d system.kanoa.security.getIDPUserId({\u0027userName\u0027: \u0027GUEST\u0027})\n\t# The same dashboard and user keep the result: dashboardInfo and security are rewritten even when unchanged\n\tcurrent \u003d self.custom.userDashboardInfo\n\ttry:\n\t\tif current is not None and current[\u0027dashboardId\u0027] \u003d\u003d value[\u0027dashboardId\u0027] and current[\u0027userId\u0027] \u003d\u003d userId:\n\t\t\treturn current\n\texcept:\n\t\tpass\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.dashboard.getUserDashboards({\u0027userId\u0027: userId, \u0027dashboardId\u0027: value[\u0027dashboardId\u0027] or -1}),0)\t",
             "type": "script"
           }
         ],
         "type": "expr-struct"
       },
-      "persistent": true
+      "persistent": false
     },
     "params.value": {
       "paramDirection": "input",

@@ -9,7 +9,7 @@
     "options": [],
     "msgHandler": "toolPositionCellEdit",
     "clearable": false,
-    "placeholder": "Select...",
+    "placeholder": "Select",
     "lockedType": "",
     "lockedText": ""
   },
@@ -161,7 +161,7 @@
         },
         "props": {
           "placeholder": {
-            "text": "Select..."
+            "text": "Select"
           },
           "style": {
             "classes": "kanoa/font/default"

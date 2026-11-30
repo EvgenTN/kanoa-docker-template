@@ -127,7 +127,7 @@
             "binding": {
               "transforms": [
                 {
-                  "code": "\treturn \"{:,.1f} {}\".format(value['value'] or 0, value['units'] or '')", 
+                  "code": "\t#Unit names shown in the session's language (Kanoa's default units are translation terms); the stored names are unchanged\n\ttrUnit = lambda s: system.util.translate(s, self.session.props.locale) if s else ''\n\treturn \"{:,.1f} {}\".format(value['value'] or 0, trUnit(value['units']))", 
                   "type": "script"
                 }
               ], 

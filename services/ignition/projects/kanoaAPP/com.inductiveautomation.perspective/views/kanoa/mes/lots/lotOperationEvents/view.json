@@ -267,7 +267,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\treturn \"{:,} {} {}\".format(value[\u0027lotEventQty\u0027] or \u0027\u0027, value[\u0027itemUnitName\u0027], value[\u0027itemSourceName\u0027])",
+                          "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn \"{:,} {} {}\".format(value[\u0027lotEventQty\u0027] or \u0027\u0027, trUnit(value[\u0027itemUnitName\u0027]), value[\u0027itemSourceName\u0027])",
                           "type": "script"
                         }
                       ],

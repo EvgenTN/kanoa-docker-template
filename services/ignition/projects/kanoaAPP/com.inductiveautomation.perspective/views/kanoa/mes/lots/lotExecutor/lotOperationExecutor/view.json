@@ -716,7 +716,7 @@
       },
       "onChange": {
         "enabled": null,
-        "script": "\t\n\tif origin \u003d\u003d \u0027BindingWriteback\u0027:\n\t\tassetAttributeId, msg \u003d system.kanoa.asset.addAssetAttribute(self.custom.assetInfo.assetId, \u0027lotConfig\u0027, system.util.jsonEncode(self.custom.config), self.custom.security.userId)\n\t\tif msg:\n\t\t\tsystem.perspective.print(\u0027Asset attribute Lot Config %s\u0027%msg)\n\t\t\tself.getChild(\"root\").toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \"Couldn\u0027t save the lot config. %s\"%msg})\n\t\t\treturn\n\t\t\t\n\treturn"
+        "script": "\t\n\tif origin \u003d\u003d \u0027BindingWriteback\u0027:\n\t\tassetAttributeId, msg \u003d system.kanoa.asset.addAssetAttribute(self.custom.assetInfo.assetId, \u0027lotConfig\u0027, system.util.jsonEncode(self.custom.config), self.custom.security.userId)\n\t\tif msg:\n\t\t\tsystem.perspective.print(\u0027Asset attribute Lot Config %s\u0027%msg)\n\t\t\tself.getChild(\"root\").toast({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: system.util.translate(\"Couldn\u0027t save the lot config. %s\", self.session.props.locale)%msg})\n\t\t\treturn\n\t\t\t\n\treturn"
       },
       "persistent": true
     },
@@ -1161,6 +1161,21 @@
                           ],
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "type": "ia.input.dropdown"
@@ -1449,7 +1464,7 @@
                           "overlayOptOut": true,
                           "transforms": [
                             {
-                              "code": "\treturn \"%s (%s) %s %s\"%(value[\u0027itemName\u0027] or \u0027\u0027, value[\u0027itemDescription\u0027] or \u0027\u0027, value[\u0027reqdQty\u0027] or \u0027\u0027, value[\u0027itemUnitName\u0027] or \u0027\u0027)",
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\treturn \"%s (%s) %s %s\"%(value[\u0027itemName\u0027] or \u0027\u0027, value[\u0027itemDescription\u0027] or \u0027\u0027, value[\u0027reqdQty\u0027] or \u0027\u0027, trUnit(value[\u0027itemUnitName\u0027]))",
                               "type": "script"
                             }
                           ],
@@ -1712,6 +1727,21 @@
                         "onChange": {
                           "enabled": null,
                           "script": "\t\n\tif currentValue.value is None: self.props.value \u003d system.date.now()\n\t\n\treturn"
+                        }
+                      },
+                      "props.placeholder": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select date\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
                         }
                       }
                     },
@@ -2457,7 +2487,7 @@
                       "component": {
                         "onActionPerformed": {
                           "config": {
-                            "script": "\t\n\tconfig \u003d self.view.custom.config\n\tlotInfo \u003d self.view.custom.lotInfo\n\tretVal, msg \u003d self.view.getChild(\"root\").deleteLotOperation()\n\tif not msg and config[\u0027inputScan\u0027] \u003d\u003d \u0027itemName\u0027 and lotInfo[\u0027lotId\u0027]:\t#we\u0027re generating the lotId, so we\u0027ll want to delete the lot as well\n\t\tretVal, msg \u003d self.view.getChild(\"root\").deleteLot()\n\t\t\n\tif msg:\n\t\tsystem.perspective.print(\u0027Lot Operation Event was not deleted. %s\u0027%msg)\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \u0027Lot Operation Event was not deleted. %s\u0027%msg})\n\telse:\n\t\tsystem.perspective.print(\u0027Lot Operation Event has been deleted\u0027)\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Lot Operation Event has been deleted.\u0027})\t\n\t\tself.view.getChild(\"root\").clearEntry()\t\t\n\t\n\treturn"
+                            "script": "\t\n\tconfig \u003d self.view.custom.config\n\tlotInfo \u003d self.view.custom.lotInfo\n\tretVal, msg \u003d self.view.getChild(\"root\").deleteLotOperation()\n\tif not msg and config[\u0027inputScan\u0027] \u003d\u003d \u0027itemName\u0027 and lotInfo[\u0027lotId\u0027]:\t#we\u0027re generating the lotId, so we\u0027ll want to delete the lot as well\n\t\tretVal, msg \u003d self.view.getChild(\"root\").deleteLot()\n\t\t\n\tif msg:\n\t\tsystem.perspective.print(\u0027Lot Operation Event was not deleted. %s\u0027%msg)\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: system.util.translate(\u0027Lot Operation Event was not deleted. %s\u0027, self.session.props.locale)%msg})\n\telse:\n\t\tsystem.perspective.print(\u0027Lot Operation Event has been deleted\u0027)\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Lot Operation Event has been deleted.\u0027})\t\n\t\tself.view.getChild(\"root\").clearEntry()\t\t\n\t\n\treturn"
                           },
                           "scope": "G",
                           "type": "script"
@@ -2568,7 +2598,7 @@
                       "component": {
                         "onActionPerformed": {
                           "config": {
-                            "script": "\t\n\tsuccess, msg \u003d self.view.getChild(\"root\").addLotOperation()\n\t\n\tif msg:\n\t\tsystem.perspective.print(msg)\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Operation has been saved\u0027})\n\t\tsystem.perspective.openPopup(\u0027lotOperationInfo\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, {\u0027text\u0027: \u0027Operaton on Lot # %s has been saved\u0027%self.view.custom.lotInfo.lotName}, title\u003d\u0027Operation saved\u0027)\n\t\n\treturn"
+                            "script": "\t\n\tsuccess, msg \u003d self.view.getChild(\"root\").addLotOperation()\n\t\n\tif msg:\n\t\tsystem.perspective.print(msg)\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: msg})\n\telse:\n\t\tself.view.rootContainer.toast({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027Operation has been saved\u0027})\n\t\tsystem.perspective.openPopup(\u0027lotOperationInfo\u0027, \u0027kanoa/core/templates/displays/messagePopup\u0027, {\u0027text\u0027: system.util.translate(\u0027Operation on lot %s has been saved\u0027, self.session.props.locale) % self.view.custom.lotInfo.lotName}, title\u003d\u0027Operation saved\u0027)\n\t\n\treturn"
                           },
                           "scope": "G",
                           "type": "script"
@@ -3162,7 +3192,7 @@
                               "overlayOptOut": true,
                               "transforms": [
                                 {
-                                  "code": "\n\titemSourceInfo \u003d {\u0027input\u0027: {\u0027iconPath\u0027: \u0027material/input\u0027}, \u0027output\u0027: {\u0027iconPath\u0027: \u0027material/forward\u0027}, \u0027both\u0027: {\u0027iconPath\u0027: \u0027material/sync_alt\u0027}}\n\t\n\trows \u003d []\n\tfor k,v in value.items():\n\t\tv \u003d dict(v)\n\t\tv[\u0027itemSource\u0027] \u003d {\n\t\t\t\t\t\t\t\u0027label\u0027: \u0027\u0027, \n\t\t\t\t\t\t\t\u0027iconPath\u0027: itemSourceInfo[v[\u0027itemSourceName\u0027]][\u0027iconPath\u0027],\n\t\t\t\t\t\t\t\u0027foreColor\u0027: \u0027--kcGreen-50\u0027,\n\t\t\t\t\t\t\t\u0027color\u0027: None,\n\t\t\t\t\t\t\t\u0027tooltip\u0027: v[\u0027itemSourceName\u0027]\n\t\t\t\t\t\t}\n\t\t\n\t\trows.append(v)\n\t\n\treturn rows",
+                                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms), each translated once; the stored names are unchanged\n\ttrUnit \u003d lambda s, cache\u003d{}: (cache[s] if s in cache else cache.setdefault(s, system.util.translate(s, self.session.props.locale))) if s else \u0027\u0027\n\n\titemSourceInfo \u003d {\u0027input\u0027: {\u0027iconPath\u0027: \u0027material/input\u0027}, \u0027output\u0027: {\u0027iconPath\u0027: \u0027material/forward\u0027}, \u0027both\u0027: {\u0027iconPath\u0027: \u0027material/sync_alt\u0027}}\n\t\n\trows \u003d []\n\tfor k,v in value.items():\n\t\tv \u003d dict(v)\n\t\tv[\u0027itemUnitName\u0027] \u003d trUnit(v[\u0027itemUnitName\u0027])\n\t\tv[\u0027itemSource\u0027] \u003d {\n\t\t\t\t\t\t\t\u0027label\u0027: \u0027\u0027, \n\t\t\t\t\t\t\t\u0027iconPath\u0027: itemSourceInfo[v[\u0027itemSourceName\u0027]][\u0027iconPath\u0027],\n\t\t\t\t\t\t\t\u0027foreColor\u0027: \u0027--kcGreen-50\u0027,\n\t\t\t\t\t\t\t\u0027color\u0027: None,\n\t\t\t\t\t\t\t\u0027tooltip\u0027: v[\u0027itemSourceName\u0027]\n\t\t\t\t\t\t}\n\t\t\n\t\trows.append(v)\n\t\n\treturn rows",
                                   "type": "script"
                                 }
                               ],
@@ -4258,6 +4288,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -4471,6 +4516,21 @@
                           "overlayOptOut": true,
                           "type": "property"
                         }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select serialization...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
                       }
                     },
                     "props": {
@@ -4670,6 +4730,21 @@
                             "path": "view.custom.config.outputLot"
                           },
                           "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      },
+                      "props.placeholder.text": {
+                        "binding": {
+                          "config": {
+                            "path": "session.props.locale"
+                          },
+                          "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select output...\u0027, value)",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       }
@@ -5356,6 +5431,12 @@
                             "path": "view.custom.history.lotActivity"
                           },
                           "overlayOptOut": true,
+                          "transforms": [
+                            {
+                              "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the data underneath is unchanged\n\tcolumns \u003d [\u0027itemUnitName\u0027]\n\tif hasattr(value, \u0027getColumnNames\u0027):\n\t\tcolumns \u003d [c for c in columns if c in list(value.getColumnNames())]\n\t\treturn system.kanoa.utilities.translateData(value, columns, self.session.props.locale) if columns else value\n\ttrUnit \u003d lambda s, cache\u003d{}: (cache[s] if s in cache else cache.setdefault(s, system.util.translate(s, self.session.props.locale))) if s else \u0027\u0027\n\trows \u003d []\n\tfor row in value or []:\n\t\trow \u003d dict(row)\n\t\tfor c in columns:\n\t\t\tif c in row: row[c] \u003d trUnit(row[c])\n\t\trows.append(row)\n\treturn rows",
+                              "type": "script"
+                            }
+                          ],
                           "type": "property"
                         }
                       },

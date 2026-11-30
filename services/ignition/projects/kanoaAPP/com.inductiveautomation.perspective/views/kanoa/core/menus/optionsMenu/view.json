@@ -68,6 +68,21 @@
                   "enabled": null,
                   "script": "\t# A user's choice closes the menu (the popup from the header, or the options dock). The radio group sends its\n\t# value from the browser as the menu opens, so only a real change counts\n\tprev = previousValue.value if previousValue is not None else None\n\tcur = currentValue.value if currentValue is not None else None\n\tif origin == 'Browser' and prev is not None and cur is not None and cur != prev:\n\t\tsystem.perspective.closePopup('kanoaOptionsMenu')\n\t\tsystem.perspective.closeDock('options')"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -177,7 +192,7 @@
                     },
                     "onChange": {
                       "enabled": null,
-                      "script": "\t# The value only reads session.props.locale; a user's choice sets it here. Bidirectional, the radio group's value as the\n\t# menu opened (none, before the language list had loaded) cleared the session's locale, and on Ignition 8.3 a session\n\t# property change breaks any Numeric Entry Field on screen (its locale listener isn't bound: \"Cannot read properties of\n\t# undefined (reading 'locale')\"). Only a real change in the browser counts, and it closes the menu (the popup from the\n\t# header, or the options dock)\n\tprev = previousValue.value if previousValue is not None else None\n\tcur = currentValue.value if currentValue is not None else None\n\tif origin == 'Browser' and cur and cur != prev:\n\t\tif self.session.props.locale != cur: self.session.props.locale = cur\n\t\tsystem.perspective.closePopup('kanoaOptionsMenu')\n\t\tsystem.perspective.closeDock('options')"
+                      "script": "\t# The value only reads session.props.locale; a user's choice sets it here. Bidirectional, the radio group's value as the\n\t# menu opened (none, before the language list had loaded) cleared the session's locale, and on Ignition 8.3 a session\n\t# property change breaks any Numeric Entry Field on screen (its locale listener isn't bound: \"Cannot read properties of\n\t# undefined (reading 'locale')\"). Only a real change in the browser counts, and it closes the menu (the popup from the\n\t# header, or the options dock). As the list loads the radio group clears its value and sets it back from the browser\n\t# ('' then the session's language), so a choice is only a language other than the session's; comparing with the\n\t# previous value closed the menu as it opened\n\tcur = currentValue.value if currentValue is not None else None\n\tif origin == 'Browser' and cur and cur != self.session.props.locale:\n\t\tself.session.props.locale = cur\n\t\tsystem.perspective.closePopup('kanoaOptionsMenu')\n\t\tsystem.perspective.closeDock('options')"
                     }
                   }
                 },
@@ -255,12 +270,25 @@
               "style": {
                 "classes": "kanoa/font/default",
                 "fontSize": "0.85em",
-                "opacity": 0.75,
-                "whiteSpace": "normal"
+                "whiteSpace": "normal",
+                "color": "var(--kcPrimary)",
+                "cursor": "pointer",
+                "textDecoration": "underline"
               },
               "text": "More languages can be added from the Kanoa settings page on the gateway."
             },
-            "type": "ia.display.label"
+            "type": "ia.display.label",
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tsystem.perspective.closePopup('kanoaOptionsMenu')\n\tsystem.perspective.closeDock('options')\n\tsystem.perspective.openPopup('kanoaDocsHelp', 'kanoa/core/templates/displays/docsPopup', {'url': 'https://docs.kanoa.ai/configuration/language-support#choosing-the-installed-languages'}, title=system.util.translate('Help', self.session.props.locale), draggable=True, resizable=True, showCloseIcon=True, viewPortBound=True)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            }
           }
         ],
         "meta": {

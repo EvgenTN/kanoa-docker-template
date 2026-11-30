@@ -5,22 +5,8 @@
     },
     "filter": {
       "assetId": null,
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1749150314450
-        ],
-        "$ts": 1749193200000
-      },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1749150442528
-        ],
-        "$ts": 1748761200000
-      }
+      "endDate": null,
+      "startDate": null
     },
     "oeeThresholds": {
       "a": 0.8,
@@ -36,22 +22,8 @@
   "params": {
     "data": {
       "assetId": null,
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1749150314450
-        ],
-        "$ts": 1749193200000
-      },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1749150442528
-        ],
-        "$ts": 1748761200000
-      }
+      "endDate": null,
+      "startDate": null
     }
   },
   "propConfig": {
@@ -65,7 +37,7 @@
         },
         "transforms": [
           {
-            "code": "\t\n\tnumHours \u003d system.date.hoursBetween(value[\u0027startDate\u0027], value[\u0027endDate\u0027])\n\tself.custom.data.interval \u003d \u0027Hour\u0027 if numHours \u003c\u003d 60 else \u0027Day\u0027\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getOEEDataByInterval(value.assetId, value.startDate, value.endDate, self.custom.data.interval))",
+            "code": "\t# The view opens before the screen has passed the asset and range (and saves none), so wait for them: a run\n\t# on missing values errored and flashed the chart\u0027s red overlay\n\tif value is None or value[\u0027assetId\u0027] is None or value[\u0027startDate\u0027] is None or value[\u0027endDate\u0027] is None: return []\n\tnumHours \u003d system.date.hoursBetween(value[\u0027startDate\u0027], value[\u0027endDate\u0027])\n\tself.custom.data.interval \u003d \u0027Hour\u0027 if numHours \u003c\u003d 60 else \u0027Day\u0027\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getOEEDataByInterval(value.assetId, value.startDate, value.endDate, self.custom.data.interval))",
             "type": "script"
           }
         ],
@@ -80,7 +52,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getOEESummary({\u0027assetId\u0027:value.assetId or -1, \u0027startDate\u0027: value.startDate, \u0027endDate\u0027: value.endDate}),0)",
+            "code": "\t# The view opens before the screen has passed the asset and range (and saves none), so wait for them: a run\n\t# on missing values errored and flashed the chart\u0027s red overlay\n\tif value is None or value[\u0027startDate\u0027] is None or value[\u0027endDate\u0027] is None: return {}\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getOEESummary({\u0027assetId\u0027:value.assetId or -1, \u0027startDate\u0027: value.startDate, \u0027endDate\u0027: value.endDate}),0)",
             "type": "script"
           }
         ],
@@ -105,7 +77,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\treturn system.kanoa.asset.getAssetOEEThresholds({\u0027assetId\u0027: value})",
+            "code": "\tif value is None: return self.custom.oeeThresholds\n\treturn system.kanoa.asset.getAssetOEEThresholds({\u0027assetId\u0027: value})",
             "type": "script"
           }
         ],
@@ -208,7 +180,8 @@
               "toolbar": {
                 "show": false
               },
-              "type": "bar"
+              "type": "bar",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif"
             },
             "dataLabels": {
               "enabled": false
@@ -243,12 +216,17 @@
               "max": 100,
               "min": 0,
               "title": {
-                "text": "OEE Performance (%)"
+                "text": "OEE Performance (%)",
+                "style": {
+                  "fontSize": "12px",
+                  "fontWeight": 500
+                }
               }
             }
           },
           "style": {
-            "classes": "kanoa/container"
+            "classes": "kanoa/container",
+            "borderStyle": "none"
           },
           "type": "bar"
         },
@@ -313,7 +291,7 @@
               },
               "transforms": [
                 {
-                  "code": "\t\n\ttargetData \u003d []\n\tperfData \u003d []\n\tdateFormat \u003d \"MM/dd/YY HH:mm\" if self.view.custom.data.interval \u003d\u003d \u0027Hour\u0027 else \"MM/dd\"\n\tgatewayOffSetMins \u003d system.kanoa.date.getGatewayTimeZoneOffsetMins()\n\tclientOffsetMins \u003d int(self.session.props.device.timezone.utcOffset * 60)\n\toffsetMins \u003d clientOffsetMins - gatewayOffSetMins\n\tinfeedUnits \u003d []\n\t\t\n\tfor row in value:\n\t\tinfeedUnits.append(row[\u0027infeedUnits\u0027])\n\t\tperiod \u003d row[\u0027period\u0027]\n\t\trateFactor \u003d 1 if row[\u0027period\u0027] \u003d\u003d \u0027Hour\u0027 else 60\n\t\ttStamp \u003d system.date.format(system.date.addMinutes(row[\u0027hourTimeStamp\u0027], offsetMins), dateFormat)\t\t\t\n\t\ttargetData.append({\"x\": tStamp, \"y\": (row[\u0027standardRate\u0027] or 0) * rateFactor})\n\t\tperfData.append({\"x\": tStamp, \"y\": (row[\u0027infeedRateSecs\u0027] or 0) * 3600.0})\n\n\ttSeries \u003d {\"name\": \"Target Rate\", \"data\": targetData}\n\tpSeries \u003d {\"name\": \"Infeed Rate\", \"data\": perfData}\t\n\n\tif len(list(set(infeedUnits))) \u003e 1: infeedUnit \u003d \u0027Mixed\u0027\n\telif len(value) \u003e 0: infeedUnit \u003d value[0][\u0027infeedUnits\u0027] or \u0027\u0027\n\telse: infeedUnit \u003d \u0027\u0027\n\t\n\tself.props.options.yaxis.title.text \u003d \u0027Infeed Rate (%s per Hr)\u0027%(infeedUnit or \u0027Units\u0027) \n\n\treturn [tSeries, pSeries]",
+                  "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\t\n\ttargetData \u003d []\n\tperfData \u003d []\n\tdateFormat \u003d \"MM/dd/YY HH:mm\" if self.view.custom.data.interval \u003d\u003d \u0027Hour\u0027 else \"MM/dd\"\n\tgatewayOffSetMins \u003d system.kanoa.date.getGatewayTimeZoneOffsetMins()\n\tclientOffsetMins \u003d int(self.session.props.device.timezone.utcOffset * 60)\n\toffsetMins \u003d clientOffsetMins - gatewayOffSetMins\n\tinfeedUnits \u003d []\n\t\t\n\tfor row in value:\n\t\tinfeedUnits.append(row[\u0027infeedUnits\u0027])\n\t\tperiod \u003d row[\u0027period\u0027]\n\t\trateFactor \u003d 1 if row[\u0027period\u0027] \u003d\u003d \u0027Hour\u0027 else 60\n\t\ttStamp \u003d system.date.format(system.date.addMinutes(row[\u0027hourTimeStamp\u0027], offsetMins), dateFormat)\t\t\t\n\t\ttargetData.append({\"x\": tStamp, \"y\": (row[\u0027standardRate\u0027] or 0) * rateFactor})\n\t\tperfData.append({\"x\": tStamp, \"y\": (row[\u0027infeedRateSecs\u0027] or 0) * 3600.0})\n\n\ttSeries \u003d {\"name\": \"Target Rate\", \"data\": targetData}\n\tpSeries \u003d {\"name\": \"Infeed Rate\", \"data\": perfData}\t\n\n\tif len(list(set(infeedUnits))) \u003e 1: infeedUnit \u003d \u0027Mixed\u0027\n\telif len(value) \u003e 0: infeedUnit \u003d value[0][\u0027infeedUnits\u0027] or \u0027\u0027\n\telse: infeedUnit \u003d \u0027\u0027\n\t\n\tself.props.options.yaxis.title.text \u003d \u0027Infeed Rate (%s per Hr)\u0027%trUnit(infeedUnit or \u0027Units\u0027) \n\n\treturn [tSeries, pSeries]",
                   "type": "script"
                 }
               ],
@@ -329,7 +307,8 @@
               "toolbar": {
                 "show": true
               },
-              "type": "line"
+              "type": "line",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif"
             },
             "colors": [
               null,
@@ -360,12 +339,17 @@
                 "formatter": "function (val) {return val.toFixed(2); }"
               },
               "title": {
-                "text": "Infeed Rate (Units per Hr)"
+                "text": "Infeed Rate (Units per Hr)",
+                "style": {
+                  "fontSize": "12px",
+                  "fontWeight": 500
+                }
               }
             }
           },
           "style": {
-            "classes": "kanoa/container"
+            "classes": "kanoa/container",
+            "borderStyle": "none"
           }
         },
         "type": "kanoa.ops.apexchart"

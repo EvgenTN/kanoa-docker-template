@@ -2151,7 +2151,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\timport math\n\t\n\tids \u003d [int(k.split(\u0027_\u0027)[1]) for k in value.dataItems]\n\t\n\trecords \u003d kanoa.core.utilities.convert.convertDatasetToJSON(value.dataValues)\n\titemData \u003d kanoa.core.utilities.convert.convertDatasetToJSON(value.itemData)\n\t\n\tdataRecords \u003d [r for r in records if r[\u0027data_configuration_id\u0027] in ids]\n#\treturn dataRecords\n\t\n\titemInfo \u003d {}\n\t\n\tfor r in records:\n\t\trId \u003d r[\u0027data_configuration_id\u0027]\n\t\t\n\t\tif not rId in ids: continue\n\t\t\n\t\trKey \u003d \u0027dci_{}\u0027.format(rId)\n\t\t\n\t\trMin \u003d 9e99\n\t\trMax \u003d -9e99\n\t\t\n\t\tfor i in itemData:\n\t\t\tif not i.has_key(rKey): continue\n\t\t\tn \u003d i[rKey]\n\t\t\t\n\t\t\tif n is None: continue\n\t\t\t\n\t\t\tif n \u003e rMax: rMax \u003d n\n\t\t\tif n \u003c rMin: rMin \u003d n\n\t\t\n\t\trDelta \u003d rMax - rMin\n\t\t\n\t\ttry:\n\t\t\trLog10 \u003d int(math.log10(rDelta))\n\t\texcept:\n\t\t\trLog10 \u003d 0\n\t\t\n\t\tunit \u003d r[\u0027Unit\u0027]\n\t\tlabel \u003d value.dataItems[rKey]\n\t\t\n\t\titemInfo[rKey] \u003d {\n\t\t\t\u0027id\u0027: rId,\n\t\t\t\u0027min\u0027: rMin,\n\t\t\t\u0027max\u0027: rMax,\n\t\t\t\u0027delta\u0027: rDelta,\n\t\t\t\u0027log10\u0027: rLog10,\n\t\t\t\u0027unit\u0027: unit,\n\t\t\t\u0027label\u0027: label\n\t\t}\n\t\n\treturn itemInfo\n",
+            "code": "\t\n\timport math\n\t\n\tids \u003d [int(k.split(\u0027_\u0027)[1]) for k in value.dataItems]\n\t\n\trecords \u003d kanoa.core.utilities.convert.convertDatasetToJSON(value.dataValues)\n\titemData \u003d kanoa.core.utilities.convert.convertDatasetToJSON(value.itemData)\n\t\n\tdataRecords \u003d [r for r in records if r[\u0027data_configuration_id\u0027] in ids]\n#\treturn dataRecords\n\t\n\titemInfo \u003d {}\n\tunitNames \u003d {}\n\t\n\tfor r in records:\n\t\trId \u003d r[\u0027data_configuration_id\u0027]\n\t\t\n\t\tif not rId in ids: continue\n\t\t\n\t\trKey \u003d \u0027dci_{}\u0027.format(rId)\n\t\t\n\t\trMin \u003d 9e99\n\t\trMax \u003d -9e99\n\t\t\n\t\tfor i in itemData:\n\t\t\tif not i.has_key(rKey): continue\n\t\t\tn \u003d i[rKey]\n\t\t\t\n\t\t\tif n is None: continue\n\t\t\t\n\t\t\tif n \u003e rMax: rMax \u003d n\n\t\t\tif n \u003c rMin: rMin \u003d n\n\t\t\n\t\trDelta \u003d rMax - rMin\n\t\t\n\t\ttry:\n\t\t\trLog10 \u003d int(math.log10(rDelta))\n\t\texcept:\n\t\t\trLog10 \u003d 0\n\t\t\n\t\tunit \u003d r[\u0027Unit\u0027]\n\t\t#The unit is the axis\u0027s name and label text: in the session\u0027s language when it\u0027s a translation term\n\t\tif unit:\n\t\t\tif unit not in unitNames: unitNames[unit] \u003d system.util.translate(unit, self.session.props.locale)\n\t\t\tunit \u003d unitNames[unit]\n\t\tlabel \u003d value.dataItems[rKey]\n\t\t\n\t\titemInfo[rKey] \u003d {\n\t\t\t\u0027id\u0027: rId,\n\t\t\t\u0027min\u0027: rMin,\n\t\t\t\u0027max\u0027: rMax,\n\t\t\t\u0027delta\u0027: rDelta,\n\t\t\t\u0027log10\u0027: rLog10,\n\t\t\t\u0027unit\u0027: unit,\n\t\t\t\u0027label\u0027: label\n\t\t}\n\t\n\treturn itemInfo\n",
             "type": "script"
           }
         ],
@@ -2908,7 +2908,7 @@
               "menuType": "modern",
               "tabs": [
                 "Time Series",
-                "Bar",
+                "Bar Chart",
                 "Table"
               ]
             },

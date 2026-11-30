@@ -88,3 +88,20 @@
     border: var(--containerBorder);
     border-color: var(--error);
 }
+
+/*
+ * Text tabs grow to fit their label: tabSize.width is a fixed pixel size and Perspective sets each tab's
+ * flex to "0 1 <width>px", so a longer translation (Polish, German...) was cut off. The tab's minimum width
+ * is now its text, and tabSize.width stays the size of a tab whose label is shorter. When the tabs no longer
+ * fit the container, the tab row scrolls sideways instead of hiding the labels. View tabs keep their size.
+ * !important: Perspective's own tab rule sets min-width: 32px with a higher specificity, which won over this one, so the
+ * tabs stayed at tabSize.width (seen in the Item Manager's modern tab menu in Polish).
+ */
+.tab-menu-item.tab-text {
+    min-width: max-content !important;
+}
+
+.tab-menu {
+    overflow-x: auto;
+    overflow-y: hidden;
+}

@@ -103,22 +103,22 @@
               "align": "start", 
               "radios": [
                 {
-                  "text": "Default - does not affect existing events", 
+                  "text": "Default: existing events don't change", 
                   "value": "default", 
                   "selected": true
                 }, 
                 {
-                  "text": "Fixed - modifies overlapping events", 
+                  "text": "Fixed: overlapping events are shortened", 
                   "value": "fixed", 
                   "selected": false
                 }, 
                 {
-                  "text": "Override - deletes overlapping events", 
+                  "text": "Override: overlapping events are deleted", 
                   "value": "override", 
                   "selected": false
                 }, 
                 {
-                  "text": "Wrap - wraps around existing events", 
+                  "text": "Wrap: the new event goes around existing events", 
                   "value": "wrap", 
                   "selected": false
                 }
@@ -205,7 +205,6 @@
                 }
               }, 
               "style": {
-                "backgroundColor": "--kcGray-0", 
                 "classes": "kanoa/button/outlined"
               }, 
               "text": "Close"

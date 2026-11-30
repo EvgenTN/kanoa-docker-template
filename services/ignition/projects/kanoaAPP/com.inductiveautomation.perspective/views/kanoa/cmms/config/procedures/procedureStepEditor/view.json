@@ -197,7 +197,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\treturn system.kanoa.utilities.convertDatasetToDict(system.kanoa.quality.config.getUnits({\u0027enabled\u0027: True}), \u0027engUnitId\u0027, \u0027engUnitName\u0027)",
+            "code": "\n\tunits = system.kanoa.utilities.convertDatasetToDict(system.kanoa.quality.config.getUnits({\u0027enabled\u0027: True}), \u0027engUnitId\u0027, \u0027engUnitName\u0027)\n\t#Shown only (the Units dropdown): names in the session\u0027s language, keys stay the ids\n\tlocale = self.session.props.locale\n\treturn dict((k, system.util.translate(v, locale) if v else v) for k, v in units.items())",
             "type": "script"
           }
         ],
@@ -1009,6 +1009,21 @@
                               "overlayOptOut": true,
                               "type": "property"
                             }
+                          },
+                          "props.placeholder.text": {
+                            "binding": {
+                              "config": {
+                                "path": "session.props.locale"
+                              },
+                              "overlayOptOut": true,
+                              "transforms": [
+                                {
+                                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Data Type...\u0027, value)",
+                                  "type": "script"
+                                }
+                              ],
+                              "type": "property"
+                            }
                           }
                         },
                         "props": {
@@ -1079,6 +1094,21 @@
                                   "overlayOptOut": true,
                                   "type": "property"
                                 }
+                              },
+                              "props.placeholder.text": {
+                                "binding": {
+                                  "config": {
+                                    "path": "session.props.locale"
+                                  },
+                                  "overlayOptOut": true,
+                                  "transforms": [
+                                    {
+                                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select units\u0027, value)",
+                                      "type": "script"
+                                    }
+                                  ],
+                                  "type": "property"
+                                }
                               }
                             },
                             "props": {
@@ -1086,7 +1116,7 @@
                                 "classes": "kanoa/font/default"
                               },
                               "placeholder": {
-                                "text": "Select units..."
+                                "text": "Select units"
                               },
                               "style": {
                                 "classes": "kanoa/font/default",
@@ -1291,6 +1321,21 @@
                                         "path": "view.custom.stepConfig.specInfo.specType"
                                       },
                                       "overlayOptOut": true,
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.placeholder.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Tolerance Type...\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
                                       "type": "property"
                                     }
                                   }
@@ -2813,6 +2858,21 @@
                                           "overlayOptOut": true,
                                           "type": "property"
                                         }
+                                      },
+                                      "props.placeholder.text": {
+                                        "binding": {
+                                          "config": {
+                                            "path": "session.props.locale"
+                                          },
+                                          "overlayOptOut": true,
+                                          "transforms": [
+                                            {
+                                              "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                                              "type": "script"
+                                            }
+                                          ],
+                                          "type": "property"
+                                        }
                                       }
                                     },
                                     "props": {
@@ -3567,6 +3627,21 @@
                                         "path": "view.custom.stepConfig.pickListInfo.pickListId"
                                       },
                                       "overlayOptOut": true,
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.placeholder.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Pick List...\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
                                       "type": "property"
                                     }
                                   }
@@ -4810,7 +4885,7 @@
                                   "meta.tooltip.text": {
                                     "binding": {
                                       "config": {
-                                        "expression": "\"Adds numerics buttons that evenly increment between the min and max values. If min and max are left blank, uel and lel values from tolerances are used.\""
+                                        "expression": "\"Buttons spaced evenly from Min to Max. If both are empty, the entry limits are used.\""
                                       },
                                       "type": "expr"
                                     }
@@ -4984,6 +5059,21 @@
                                         "path": "view.custom.stepConfig.pickListInfo.pickListValues[\u0027Barcode Scanner\u0027].script"
                                       },
                                       "overlayOptOut": true,
+                                      "type": "property"
+                                    }
+                                  },
+                                  "props.placeholder.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "session.props.locale"
+                                      },
+                                      "overlayOptOut": true,
+                                      "transforms": [
+                                        {
+                                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Script...\u0027, value)",
+                                          "type": "script"
+                                        }
+                                      ],
                                       "type": "property"
                                     }
                                   }
@@ -5471,7 +5561,7 @@
                                   "meta.tooltip.text": {
                                     "binding": {
                                       "config": {
-                                        "expression": "\"Adds numerics buttons that evenly increment between the min and max values. If min and max are left blank, uel and lel values from tolerances are used.\""
+                                        "expression": "\"Buttons spaced evenly from Min to Max. If both are empty, the entry limits are used.\""
                                       },
                                       "type": "expr"
                                     }
@@ -6748,7 +6838,7 @@
         {
           "name": "updateStep",
           "params": [],
-          "script": "\n\tsystem.perspective.print(\u0027updateStep() called\u0027)\n\n\tuserId \u003d self.view.custom.security.userId\n\tprocedureStepInfo \u003d dict(self.view.custom.procedureStepInfo)\n\tprocedureStepInfo[\u0027stepConfig\u0027] \u003d system.util.jsonEncode(self.view.custom.stepConfig)\n\tprocedureStepId \u003d procedureStepInfo[\u0027procedureStepId\u0027]\n\tprocedureStepInfo[\u0027stepName\u0027] \u003d procedureStepInfo[\u0027stepName\u0027] or None\n\tif procedureStepId is None: \n\t\tprocedureStepId, msg \u003d system.kanoa.cmms.addProcedureStep(procedureStepInfo, userId)\n\t\tsystem.perspective.print(\u0027addProcedureStep() returned %s %s\u0027%(procedureStepId, msg))\n\telse:\n\t\tretVal, msg \u003d system.kanoa.cmms.updateProcedureStep(procedureStepInfo, userId)\n\t\tsystem.perspective.print(\u0027updateProcedureStep() returned %s %s\u0027%(retVal, msg))\n\t\n\tif msg: system.kanoa.toast.show({\u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t update this step. %s\"%msg})\n\telse: system.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \"Step has been updated\"})\n\t\n\tself.view.params.values.procedureStepId \u003d procedureStepId\n\tself.view.refreshBinding(\"custom.procedureStepInfo\")\n\tself.view.refreshBinding(\"custom.stepConfig\")\n\t\n\tsystem.perspective.sendMessage(\u0027stepUpdated\u0027, {})\n\t\n\treturn"
+          "script": "\n\tsystem.perspective.print(\u0027updateStep() called\u0027)\n\n\tuserId \u003d self.view.custom.security.userId\n\tprocedureStepInfo \u003d dict(self.view.custom.procedureStepInfo)\n\tprocedureStepInfo[\u0027stepConfig\u0027] \u003d system.util.jsonEncode(self.view.custom.stepConfig)\n\tprocedureStepId \u003d procedureStepInfo[\u0027procedureStepId\u0027]\n\tprocedureStepInfo[\u0027stepName\u0027] \u003d procedureStepInfo[\u0027stepName\u0027] or None\n\tif procedureStepId is None: \n\t\tprocedureStepId, msg \u003d system.kanoa.cmms.addProcedureStep(procedureStepInfo, userId)\n\t\tsystem.perspective.print(\u0027addProcedureStep() returned %s %s\u0027%(procedureStepId, msg))\n\telse:\n\t\tretVal, msg \u003d system.kanoa.cmms.updateProcedureStep(procedureStepInfo, userId)\n\t\tsystem.perspective.print(\u0027updateProcedureStep() returned %s %s\u0027%(retVal, msg))\n\t\n\t#Saved as each field changes: only a warning (replacing the last), no toast for every save\n\tif msg:\n\t\tsystem.kanoa.toast.dismiss({\u0027id\u0027: \u0027procedureStepConfig\u0027})\n\t\tsystem.kanoa.toast.show({\u0027id\u0027: \u0027procedureStepConfig\u0027, \u0027type\u0027: \u0027warning\u0027, \u0027message\u0027: \"Couldn\u0027t update this step. %s\"%msg})\n\t\n\tself.view.params.values.procedureStepId \u003d procedureStepId\n\tself.view.refreshBinding(\"custom.procedureStepInfo\")\n\tself.view.refreshBinding(\"custom.stepConfig\")\n\t\n\tsystem.perspective.sendMessage(\u0027stepUpdated\u0027, {})\n\t\n\treturn"
         },
         {
           "name": "moveCheck",

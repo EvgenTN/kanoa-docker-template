@@ -104,7 +104,6 @@
                   "enabled": false,
                   "rejectUpdatesWhileFocused": false,
                   "style": {
-                    "backgroundColor": "--kcGray-0",
                     "classes": "kanoa/border kanoa/font/default"
                   }
                 },
@@ -253,7 +252,6 @@
                   "enabled": false,
                   "rejectUpdatesWhileFocused": false,
                   "style": {
-                    "backgroundColor": "--kcGray-0",
                     "classes": "kanoa/border kanoa/font/default"
                   }
                 },

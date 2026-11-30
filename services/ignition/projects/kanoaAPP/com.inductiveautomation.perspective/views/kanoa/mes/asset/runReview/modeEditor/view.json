@@ -939,6 +939,21 @@
                   "script": "\t\n\tif currentValue.value:\n\t\tself.view.custom.modeInfo.modeColor \u003d system.kanoa.utilities.getFieldValue(\u0027modeColor\u0027, system.kanoa.asset.getAssetModes({\u0027assetId\u0027: self.view.custom.modeInfo.assetId, \u0027modeCode\u0027: self.props.value}))\n\telse:\n\t\tself.view.custom.modeInfo.modeColor \u003d None\n\n\treturn "
                 },
                 "persistent": false
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Mode...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -1026,6 +1041,21 @@
                     "onChange": {
                       "enabled": null,
                       "script": "\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tworkOrderId \u003d currentValue.value\n\t\tif workOrderId is None: \n\t\t\tself.view.custom.modeInfo.itemId \u003d None\n\t\t\tself.view.custom.modeInfo.itemPath \u003d None\n\t\t\treturn\n\t\t\t\n\t\twoData \u003d system.kanoa.order.getProductionOrders({\u0027workOrderId\u0027:workOrderId})\n\t\tif woData.rowCount \u003e 0:\n\t\t\tself.view.custom.modeInfo.itemId \u003d woData.getValueAt(0, \u0027itemId\u0027)\n\t\t\tself.view.custom.modeInfo.itemPath \u003d woData.getValueAt(0, \u0027itemPath\u0027)\n\t\n\treturn"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Order...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
                     }
                   }
                 },
@@ -1327,6 +1357,21 @@
                   "enabled": null,
                   "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027: self.view.custom.modeInfo.endDate \u003d system.date.addMinutes(self.view.custom.modeInfo.startDate, 10)\n\t\n\treturn"
                 }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select start\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -1410,6 +1455,21 @@
                     "path": "view.custom.modeInfo.endDate"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select end\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

@@ -1,6 +1,7 @@
 {
   "custom": {
     "assetShiftOEEData": [],
+    "currentShift": {},
     "displayOptions": {},
     "filters": {
       "assetId": null,
@@ -35,7 +36,7 @@
       "shiftStart": null
     },
     "oeePath": "",
-    "currentShift": {}
+    "singleSite": false
   },
   "params": {
     "value": {
@@ -66,6 +67,27 @@
       },
       "persistent": true
     },
+    "custom.currentShift": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "oeePath": "{view.custom.oeePath}"
+          },
+          "tagPath": "[kanoaMES]{oeePath}/OEE/info"
+        },
+        "overlayOptOut": true,
+        "transforms": [
+          {
+            "code": "\n\tif not value: return {}\n\tinfo \u003d system.util.jsonDecode(str(value))\n\tshift \u003d info.get(\u0027Current Shift\u0027) or {}\n\tstatus \u003d info.get(\u0027Status\u0027) or {}\n\treturn {\u0027a\u0027: shift.get(\u0027availability\u0027), \u0027p\u0027: shift.get(\u0027performance\u0027), \u0027q\u0027: shift.get(\u0027quality\u0027), \u0027oee\u0027: shift.get(\u0027oee\u0027),\n\t\t\t\u0027shiftName\u0027: status.get(\u0027shiftName\u0027), \u0027shiftStart\u0027: shift.get(\u0027startDate\u0027),\n\t\t\t\u0027runSecs\u0027: (shift.get(\u0027runtimeSecs\u0027) or 0) + (shift.get(\u0027unplannedDowntimeSecs\u0027) or 0)}",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
     "custom.displayOptions": {
       "persistent": true
     },
@@ -77,7 +99,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\tif value.has_key('fontSizeMultiplier'): return '{}vw'.format(value['fontSizeMultiplier'])\n\t\n\treturn '2vw'",
+            "code": "\t\n\tif value.has_key(\u0027fontSizeMultiplier\u0027): return \u0027{}vw\u0027.format(value[\u0027fontSizeMultiplier\u0027])\n\t\n\treturn \u00272vw\u0027",
             "type": "script"
           }
         ],
@@ -95,7 +117,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tif value['viewParams'] is None: return {}\n\t\n\tfilters = system.kanoa.dashboard.getWidgetFilters(self.page.props.pageId, value['viewParams'], self.session.custom.kanoa, self.session.props.device.timezone.id)\n\tfilters['selectedRange'] = value['viewParams']['selectedRange'] if value['viewParams'].has_key('selectedRange') else None\n\t\t\n\treturn filters",
+            "code": "\n\tif value[\u0027viewParams\u0027] is None: return {}\n\t\n\tfilters \u003d system.kanoa.dashboard.getWidgetFilters(self.page.props.pageId, value[\u0027viewParams\u0027], self.session.custom.kanoa, self.session.props.device.timezone.id)\n\tfilters[\u0027selectedRange\u0027] \u003d value[\u0027viewParams\u0027][\u0027selectedRange\u0027] if value[\u0027viewParams\u0027].has_key(\u0027selectedRange\u0027) else None\n\t\t\n\treturn filters",
             "type": "script"
           }
         ],
@@ -111,7 +133,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\treturn system.kanoa.event.getOEEColors({'assetPath': self.custom.filters.assetPath}, value['oee'], value['a'], value['p'], value['q'])",
+            "code": "\n\t#A shift with no runs is grey (the no-target grey), not red for its 0%\n\tif value.get(\u0027noRuns\u0027):\n\t\tgrey \u003d \u0027--kcGrey-10\u0027\n\t\treturn {\u0027oee\u0027: grey, \u0027availability\u0027: grey, \u0027performance\u0027: grey, \u0027quality\u0027: grey}\n\treturn system.kanoa.event.getOEEColors({\u0027assetPath\u0027: self.custom.filters.assetPath}, value[\u0027oee\u0027], value[\u0027a\u0027], value[\u0027p\u0027], value[\u0027q\u0027])",
             "type": "script"
           }
         ],
@@ -126,23 +148,20 @@
             "current": "{view.custom.currentShift}",
             "filters": "{view.custom.filters}",
             "params": "{view.params.value}",
-            "previous": "{view.custom.assetShiftOEEData}"
+            "previous": "{view.custom.assetShiftOEEData}",
+            "singleSite": "{view.custom.singleSite}"
           },
           "waitOnAll": true
         },
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\t#The asset's shift by shiftIndex: 0 the current shift (OEE/info, kept up to date as counts and states come in), 1 the\n\t#one before it and so on (OEE/Previous Shifts). Both worked out by OeeTags, so the widget shows what the operation\n\t#views show; it read every asset's last day from the getAssetShiftOEETimer tag timer and summed its asset's (868mub5zn)\n\tassetName = value['params']['assetPath'].split('\\\\')[-1] if value['params']['assetPath'] else ''\n\toeeInfo = {'a': 0.0, 'p': 0.0, 'q': 0.0, 'oee': 0.0, 'shift': '', 'shiftName': '', 'shiftStart': None, 'assetName': assetName}\n\tshiftIndex = value['params']['shiftIndex']\n\tif value['filters'].get('assetId') is None or shiftIndex is None: return oeeInfo\n\tif shiftIndex == 0:\n\t\trow = value['current'] or {}\n\t\tstart = row.get('shiftStart')\n\t\tstart = system.date.fromMillis(long(start)) if start is not None else None\n\telse:\n\t\tprevious = value['previous'] or []\n\t\tif len(previous) < shiftIndex: return oeeInfo\n\t\trow = previous[shiftIndex - 1]\n\t\tstart = row.get('shiftStart')\n\t\trow = {'a': row.get('availability'), 'p': row.get('performance'), 'q': row.get('quality'), 'oee': row.get('oee'), 'shiftName': row.get('shiftName')}\n\tif row.get('oee') is None and row.get('a') is None: return oeeInfo\n\tfor key in ['a', 'p', 'q', 'oee']:\n\t\toeeInfo[key] = float(row.get(key) or 0.0)\n\toeeInfo['shiftName'] = row.get('shiftName') or ''\n\toeeInfo['shift'] = oeeInfo['shiftName']\n\toeeInfo['shiftStart'] = start\n\treturn oeeInfo",
+            "code": "\n\t#The asset\u0027s shift by shiftIndex: 0 the current shift (OEE/info, kept up to date as counts and states come in), 1 the\n\t#one before it and so on (OEE/Previous Shifts). Both worked out by OeeTags, so the widget shows what the operation\n\t#views show; it read every asset\u0027s last day from the getAssetShiftOEETimer tag timer and summed its asset\u0027s (868mub5zn)\n\t#The title: the asset\u0027s path without its enterprise (Site \u003e Area \u003e Line), and without its site too on a gateway with\n\t#one site, so lines with the same name in different sites or areas can be told apart; the whole path as its tooltip\n\t#Only the widget\u0027s own assetPath: an asset from the dashboard\u0027s filters is the page\u0027s asset selector, which shows it\n\tpath \u003d value[\u0027params\u0027][\u0027assetPath\u0027] or \u0027\u0027\n\tparts \u003d [part for part in path.split(\u0027\\\\\u0027) if part]\n\tdrop \u003d 2 if value[\u0027singleSite\u0027] else 1\n\tassetName \u003d \u0027 \u003e \u0027.join(parts[drop:] if len(parts) \u003e drop else parts[-1:])\n\t#noRuns: no running time or unplanned downtime in the shift (no runs, or none yet), shown grey rather than as a red 0%\n\toeeInfo \u003d {\u0027a\u0027: 0.0, \u0027p\u0027: 0.0, \u0027q\u0027: 0.0, \u0027oee\u0027: 0.0, \u0027shift\u0027: \u0027\u0027, \u0027shiftName\u0027: \u0027\u0027, \u0027shiftStart\u0027: None, \u0027assetName\u0027: assetName,\n\t\t\t\u0027assetPath\u0027: path, \u0027noRuns\u0027: True}\n\tshiftIndex \u003d value[\u0027params\u0027][\u0027shiftIndex\u0027]\n\tif value[\u0027filters\u0027].get(\u0027assetId\u0027) is None or shiftIndex is None: return oeeInfo\n\tif shiftIndex \u003d\u003d 0:\n\t\trow \u003d value[\u0027current\u0027] or {}\n\t\tstart \u003d row.get(\u0027shiftStart\u0027)\n\t\tstart \u003d system.date.fromMillis(long(start)) if start is not None else None\n\telse:\n\t\tprevious \u003d value[\u0027previous\u0027] or []\n\t\tif len(previous) \u003c shiftIndex: return oeeInfo\n\t\trow \u003d previous[shiftIndex - 1]\n\t\tstart \u003d row.get(\u0027shiftStart\u0027)\n\t\trow \u003d {\u0027a\u0027: row.get(\u0027availability\u0027), \u0027p\u0027: row.get(\u0027performance\u0027), \u0027q\u0027: row.get(\u0027quality\u0027), \u0027oee\u0027: row.get(\u0027oee\u0027), \u0027shiftName\u0027: row.get(\u0027shiftName\u0027),\n\t\t\t   \u0027runSecs\u0027: (row.get(\u0027runtimeSecs\u0027) or 0) + (row.get(\u0027unplannedDowntimeSecs\u0027) or 0)}\n\tif row.get(\u0027oee\u0027) is None and row.get(\u0027a\u0027) is None: return oeeInfo\n\tfor key in [\u0027a\u0027, \u0027p\u0027, \u0027q\u0027, \u0027oee\u0027]:\n\t\toeeInfo[key] \u003d float(row.get(key) or 0.0)\n\toeeInfo[\u0027shiftName\u0027] \u003d row.get(\u0027shiftName\u0027) or \u0027\u0027\n\toeeInfo[\u0027shift\u0027] \u003d oeeInfo[\u0027shiftName\u0027]\n\toeeInfo[\u0027shiftStart\u0027] \u003d start\n\toeeInfo[\u0027noRuns\u0027] \u003d (row.get(\u0027runSecs\u0027) or 0) \u003c\u003d 0\n\treturn oeeInfo",
             "type": "script"
           }
         ],
         "type": "expr-struct"
       },
-      "persistent": true
-    },
-    "params.value": {
-      "paramDirection": "input",
       "persistent": true
     },
     "custom.oeePath": {
@@ -155,25 +174,24 @@
       },
       "persistent": true
     },
-    "custom.currentShift": {
+    "custom.singleSite": {
       "binding": {
         "config": {
-          "fallbackDelay": 2.5,
-          "mode": "indirect",
-          "references": {
-            "oeePath": "{view.custom.oeePath}"
-          },
-          "tagPath": "[kanoaMES]{oeePath}/OEE/info"
+          "path": "session.props.id"
         },
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tif not value: return {}\n\tinfo = system.util.jsonDecode(str(value))\n\tshift = info.get('Current Shift') or {}\n\tstatus = info.get('Status') or {}\n\treturn {'a': shift.get('availability'), 'p': shift.get('performance'), 'q': shift.get('quality'), 'oee': shift.get('oee'),\n\t\t\t'shiftName': status.get('shiftName'), 'shiftStart': shift.get('startDate')}",
+            "code": "\t#Read once as the card opens: with one site the title leaves it out as well as the enterprise\n\tsites \u003d system.kanoa.asset.getAssets({\u0027assetTypeName\u0027: \u0027site\u0027, \u0027enabled\u0027: True})\n\treturn sites is not None and sites.getRowCount() \u003c\u003d 1",
             "type": "script"
           }
         ],
-        "type": "tag"
+        "type": "property"
       },
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
       "persistent": true
     }
   },
@@ -196,6 +214,24 @@
               "shrink": 0
             },
             "propConfig": {
+              "meta.tooltip.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "len(try({view.custom.oeeInfo.assetPath}, \u0027\u0027)) \u003e 0"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              },
+              "meta.tooltip.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.oeeInfo.assetPath"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
               "props.style.fontSize": {
                 "binding": {
                   "config": {
@@ -251,7 +287,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t\n\tif self.view.params.value.shiftIndex == 0: return 'Current Shift' \n\n\tshiftName = (value['shiftName'] or '') if value.has_key('shiftName') else ''\n\tshiftStart = system.date.format(value['shiftStart'], 'EEEEE') if value['shiftStart'] else ''\n\treturn \"{} {}\".format(shiftName, shiftStart)",
+                      "code": "\t\n\tif self.view.params.value.shiftIndex \u003d\u003d 0: return \u0027Current Shift\u0027 \n\n\tshiftName \u003d (value[\u0027shiftName\u0027] or \u0027\u0027) if value.has_key(\u0027shiftName\u0027) else \u0027\u0027\n\tshiftStart \u003d system.date.format(value[\u0027shiftStart\u0027], \u0027EEEEE\u0027) if value[\u0027shiftStart\u0027] else \u0027\u0027\n\treturn \"{} {}\".format(shiftName, shiftStart)",
                       "type": "script"
                     }
                   ],
@@ -331,7 +367,7 @@
                   "lineCap": "round"
                 },
                 "colors": [
-                  "function({ value, seriesIndex, w }) { \n     if (value < 50) return 'var(--kcBad)'    // Red\n     else if (value < 75) return 'var(--kcOK)'; // Yellow\n     else return 'var(--kcPrimary)';                // Green\n  }"
+                  "var(--kcGrey-10)"
                 ],
                 "labels": [
                   "OEE"
@@ -389,33 +425,37 @@
               "shrink": 1
             },
             "propConfig": {
-              "props.options.plotOptions.radialBar.dataLabels.value.color": {
+              "position.display": {
                 "binding": {
-                  "transforms": [
-                    {
-                      "code": "\tif value < 50:\n\t    return 'var(--kcBad)'\n\telif value < 75:\n\t    return 'var(--kcOK)'\n\telse:\n\t    return 'var(--kcPrimary)'",
-                      "type": "script"
-                    }
-                  ],
-                  "type": "property",
                   "config": {
-                    "path": "this.props.series[0]"
-                  }
+                    "expression": "!{view.custom.oeeInfo.noRuns}"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
                 }
               },
-              "props.series[0]": {
+              "props.options.colors[0]": {
                 "binding": {
-                  "type": "property",
                   "config": {
-                    "path": "view.custom.oeeInfo"
+                    "path": "this.props.options.plotOptions.radialBar.dataLabels.value.color"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.options.plotOptions.radialBar.dataLabels.value.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.oeeColors"
                   },
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "type": "script",
-                      "code": "\n\t#The shift's OEE as a percentage, 0 to 100\n\treturn max(0.0, min(100.0, (value['oee'] or 0.0) * 100))"
+                      "code": "\n\t#The OEE\u0027s colour against the asset\u0027s OEE threshold, as the A, P and Q chips (868mxutxx). getOEEColors gives a theme\n\t#token (--kcGood, --kcOK, --kcBad, or grey for no target); the chart needs it as var()\n\treturn \u0027var(%s)\u0027 % ((value or {}).get(\u0027oee\u0027) or \u0027--kcGrey-10\u0027)",
+                      "type": "script"
                     }
-                  ]
+                  ],
+                  "type": "property"
                 }
               },
               "props.options.plotOptions.radialBar.dataLabels.value.fontSize": {
@@ -428,12 +468,66 @@
                   "transforms": [
                     {
                       "type": "script",
-                      "code": "\n\t#The widget's fontSizeMultiplier, as the gauge view it replaces had it (x4, in vw)\n\tmultiplier = value['fontSizeMultiplier'] if value and value.has_key('fontSizeMultiplier') and value['fontSizeMultiplier'] else 2\n\treturn '{}vw'.format(multiplier * 4)"
+                      "code": "\n\t#The widget\u0027s fontSizeMultiplier, as the gauge view it replaces had it (x4, in vw)\n\tmultiplier \u003d value[\u0027fontSizeMultiplier\u0027] if value and value.has_key(\u0027fontSizeMultiplier\u0027) and value[\u0027fontSizeMultiplier\u0027] else 2\n\treturn \u0027{}vw\u0027.format(multiplier * 4)"
+                    }
+                  ]
+                }
+              },
+              "props.series[0]": {
+                "binding": {
+                  "type": "property",
+                  "config": {
+                    "path": "view.custom.oeeInfo"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "type": "script",
+                      "code": "\n\t#The shift\u0027s OEE as a percentage, 0 to 100\n\treturn max(0.0, min(100.0, (value[\u0027oee\u0027] or 0.0) * 100))"
                     }
                   ]
                 }
               }
             }
+          },
+          {
+            "meta": {
+              "domId": "lblNoRuns",
+              "name": "lblNoRuns"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.oeeInfo.noRuns"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.style.fontSize": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.displayOptions.fontSize"
+                  },
+                  "overlayOptOut": true,
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignVertical": "center",
+              "text": "No runs this shift",
+              "textStyle": {
+                "color": "var(--kcOnSurface)",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
           },
           {
             "children": [
@@ -507,7 +601,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\treturn value['availability']",
+                          "code": "\n\treturn value[\u0027availability\u0027]",
                           "type": "script"
                         }
                       ],
@@ -620,7 +714,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\treturn value['performance']",
+                          "code": "\n\treturn value[\u0027performance\u0027]",
                           "type": "script"
                         }
                       ],
@@ -732,7 +826,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\n\treturn value['quality']",
+                          "code": "\n\treturn value[\u0027quality\u0027]",
                           "type": "script"
                         }
                       ],
@@ -788,7 +882,18 @@
                 "overflow": "hidden"
               }
             },
-            "type": "ia.container.flex"
+            "type": "ia.container.flex",
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "!{view.custom.oeeInfo.noRuns}"
+                  },
+                  "overlayOptOut": true,
+                  "type": "expr"
+                }
+              }
+            }
           }
         ],
         "meta": {

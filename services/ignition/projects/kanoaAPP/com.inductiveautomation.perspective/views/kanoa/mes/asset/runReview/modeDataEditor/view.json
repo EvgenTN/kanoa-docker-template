@@ -221,6 +221,21 @@
                   "type": "property"
                 },
                 "persistent": false
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Mode...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -396,6 +411,21 @@
                     "onChange": {
                       "enabled": null,
                       "script": "\n\tif origin \u003d\u003d \u0027Browser\u0027:\n\t\tworkOrderId \u003d currentValue.value\n\t\tif workOrderId is None: \n\t\t\tself.view.custom.modeInfo.itemId \u003d None\n\t\t\tself.view.custom.modeInfo.itemPath \u003d None\n\t\t\treturn\n\t\t\t\n\t\twoData \u003d system.kanoa.order.getProductionOrders({\u0027workOrderId\u0027:workOrderId})\n\t\tif woData.rowCount \u003e 0:\n\t\t\tself.view.custom.modeInfo.itemId \u003d woData.getValueAt(0, \u0027itemId\u0027)\n\t\t\tself.view.custom.modeInfo.itemPath \u003d woData.getValueAt(0, \u0027itemPath\u0027)\n\t\n\treturn\n\n"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Order...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
                     }
                   }
                 },

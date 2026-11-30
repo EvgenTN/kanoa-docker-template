@@ -166,6 +166,7 @@
                 },
                 "waitOnAll": true
               },
+              "overlayOptOut": true,
               "transforms": [
                 {
                   "code": "\t\n\ttry:\t#If page is refreshed after an update, sometimes there is no index\n\t\tnavHistory \u003d value[\u0027navHistory\u0027]\n\t\tname \u003d navHistory[\u0027history\u0027][navHistory[\u0027currentIndex\u0027]].name\n\texcept:\n\t\treturn \u0027\u0027\n\t#Each part in the session\u0027s language, e.g. a dashboard\u0027s folder and name\n\treturn \u0027 \u003e \u0027.join(system.util.translate(part, value[\u0027locale\u0027]) for part in (name or \u0027\u0027).split(\u0027 \u003e \u0027))",
@@ -346,6 +347,7 @@
             },
             "waitOnAll": true
           },
+          "overlayOptOut": true,
           "transforms": [
             {
               "code": "\t\n\tif value[\u0027navHistory\u0027] is None: \u0027\u0027\n\tpageId \u003d value[\u0027pageId\u0027]\n\tif \u0027/\u0027 in pageId: pageId \u003d \u0027designer\u0027\n\treturn value[\u0027navHistory\u0027][pageId][\u0027navigation\u0027]",

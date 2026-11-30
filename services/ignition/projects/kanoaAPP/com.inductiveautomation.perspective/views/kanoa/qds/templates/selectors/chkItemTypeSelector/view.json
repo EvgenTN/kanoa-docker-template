@@ -81,6 +81,21 @@
               "overlayOptOut": true,
               "type": "property"
             }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Check Type...\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {
@@ -130,7 +145,7 @@
           "meta.tooltip.text": {
             "binding": {
               "config": {
-                "expression": "\"Check - Value is manually entered or automatically pulled from a defined data source\\n\" +\r\n\"Calculated - Value is calculated from a list of other check values. Calculated checks can be nested\\n\" +\r\n\"Trigger - Value acts as a trigger used to capture other check values that have an associated data source\" "
+                "expression": "\"Check - Value is manually entered or automatically pulled from a defined data source\\n\" +\r\n\"Calculated - Value is calculated from a list of other check values. Calculated checks can be nested\\n\" +\r\n\"Trigger: its value captures the other checks that have a data source.\" "
               },
               "type": "expr"
             }

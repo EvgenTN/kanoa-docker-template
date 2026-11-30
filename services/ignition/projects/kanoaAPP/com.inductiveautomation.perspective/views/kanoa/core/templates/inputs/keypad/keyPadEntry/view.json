@@ -303,7 +303,6 @@
                 }
               },
               "style": {
-                "backgroundColor": "--kcGray-0",
                 "classes": "kanoa/button/flat",
                 "height": "50px"
               },

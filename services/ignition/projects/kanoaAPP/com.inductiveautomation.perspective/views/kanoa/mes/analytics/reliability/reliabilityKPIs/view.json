@@ -428,7 +428,7 @@
             "whiteSpace": "normal",
             "color": "var(--kcGray-60)"
           },
-          "text": "Choose an asset (or a line, area or site), a date range and Short stop, then press Go. The screen shows where the planned run time went, in lost minutes: availability, performance and quality. Click a loss to see which assets, reasons and events it came from."
+          "text": "Pick an asset, dates and short stop, then Go. Shows lost minutes by availability, performance and quality."
         },
         "type": "ia.display.label",
         "propConfig": {

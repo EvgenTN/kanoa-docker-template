@@ -62,6 +62,21 @@
               "enabled": null,
               "script": "\t\n\tif origin \u003d\u003d \u0027Browser\u0027:\t\n\t\tvalues \u003d dict(self.view.custom.value)\n\t\tvalues[\u0027type\u0027] \u003d currentValue.value\n\t\tsystem.perspective.print(\u0027Sending msg dataTypeSelected() with %s\u0027%values)\n\t\tsystem.perspective.sendMessage(\u0027dataTypeSelected\u0027, values)\n\t\t\n\treturn"
             }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Data Type...\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {

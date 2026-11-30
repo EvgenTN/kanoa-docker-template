@@ -85,7 +85,7 @@
         },
         "transforms": [
           {
-            "code": "\t#The item states linked to the asset or an asset above it, enabled, for the chosen counter\u0027s type (a state for any\n\t#counter always), as on the Buttons tab; until a counter is chosen, only those for any counter. The count\u0027s own state\n\t#stays listed even if it\u0027s no longer linked\n\tparams \u003d value[\u0027params\u0027]\n\tassetPath \u003d system.kanoa.utilities.getFieldValue(\u0027assetPath\u0027, system.kanoa.asset.getAssets({\u0027assetId\u0027: params[\u0027assetId\u0027]})) if params[\u0027assetId\u0027] else None\n\tcounterType \u003d system.kanoa.utilities.getFieldValue(\u0027counterTypeName\u0027, system.kanoa.asset.getCounter({\u0027counterId\u0027: value[\u0027counterId\u0027]})) if value[\u0027counterId\u0027] else None\n\toptions \u003d []\n\tseen \u003d set()\n\tif assetPath:\n\t\tfor row in system.dataset.toPyDataSet(system.kanoa.item.getAssetItemStates({\u0027assetPath\u0027: assetPath, \u0027enabled\u0027: True})):\n\t\t\tif row[\u0027itemStateId\u0027] in seen: continue\n\t\t\tif row[\u0027counterTypeName\u0027] and row[\u0027counterTypeName\u0027] !\u003d counterType: continue\n\t\t\tseen.add(row[\u0027itemStateId\u0027])\n\t\t\toptions.append({\u0027value\u0027: row[\u0027itemStateId\u0027], \u0027label\u0027: system.kanoa.utilities.formatPath(row[\u0027itemStatePath\u0027], {})})\n\tif params[\u0027itemStateId\u0027] is not None and params[\u0027itemStateId\u0027] not in seen:\n\t\tlabel \u003d system.kanoa.utilities.formatPath(params[\u0027itemStatePath\u0027], {}) if params[\u0027itemStatePath\u0027] else str(params[\u0027itemStateId\u0027])\n\t\toptions.append({\u0027value\u0027: params[\u0027itemStateId\u0027], \u0027label\u0027: label})\n\treturn options",
+            "code": "\t#The item states linked to the asset or an asset above it, enabled, for the chosen counter\u0027s type (a state for any\n\t#counter always), as on the Buttons tab; until a counter is chosen, only those for any counter. The count\u0027s own state\n\t#stays listed even if it\u0027s no longer linked\n\tparams \u003d value[\u0027params\u0027]\n\tassetPath \u003d system.kanoa.utilities.getFieldValue(\u0027assetPath\u0027, system.kanoa.asset.getAssets({\u0027assetId\u0027: params[\u0027assetId\u0027]})) if params[\u0027assetId\u0027] else None\n\tcounterType \u003d system.kanoa.utilities.getFieldValue(\u0027counterTypeName\u0027, system.kanoa.asset.getCounter({\u0027counterId\u0027: value[\u0027counterId\u0027]})) if value[\u0027counterId\u0027] else None\n\toptions \u003d []\n\tseen \u003d set()\n\tif assetPath:\n\t\tfor row in system.dataset.toPyDataSet(system.kanoa.item.getAssetItemStates({\u0027assetPath\u0027: assetPath, \u0027enabled\u0027: True})):\n\t\t\tif row[\u0027itemStateId\u0027] in seen: continue\n\t\t\tif row[\u0027counterTypeName\u0027] and row[\u0027counterTypeName\u0027] !\u003d counterType: continue\n\t\t\tseen.add(row[\u0027itemStateId\u0027])\n\t\t\toptions.append({\u0027value\u0027: row[\u0027itemStateId\u0027], \u0027label\u0027: system.kanoa.utilities.formatPath(row[\u0027itemStatePath\u0027], {\u0027locale\u0027: self.session.props.locale})})\n\tif params[\u0027itemStateId\u0027] is not None and params[\u0027itemStateId\u0027] not in seen:\n\t\tlabel \u003d system.kanoa.utilities.formatPath(params[\u0027itemStatePath\u0027], {\u0027locale\u0027: self.session.props.locale}) if params[\u0027itemStatePath\u0027] else str(params[\u0027itemStateId\u0027])\n\t\toptions.append({\u0027value\u0027: params[\u0027itemStateId\u0027], \u0027label\u0027: label})\n\treturn options",
             "type": "script"
           }
         ],
@@ -177,6 +177,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -253,6 +268,21 @@
                     "path": "view.custom.counterInfo.itemStateId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -504,6 +534,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Order...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -567,7 +612,7 @@
               "tooltip": {
                 "enabled": true,
                 "location": "bottom-left",
-                "text": "A family tool\u0027s count of an item other than the one running. It\u0027s that item\u0027s production, but not the run\u0027s."
+                "text": "A family tool\u0027s count of an item other than the one running: that item\u0027s production, not the run\u0027s."
               }
             },
             "position": {
@@ -690,7 +735,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\t#The counter\u0027s units over the editor\u0027s date range, passed in by the Count Editor (units by counter type)\n\tif value[\u0027counterId\u0027] is None or value[\u0027units\u0027] is None: return \u0027\u0027\n\tcounterType \u003d system.kanoa.utilities.getFieldValue(\u0027counterTypeName\u0027, system.kanoa.asset.getCounter({\u0027counterId\u0027: value[\u0027counterId\u0027]}))\n\tif not counterType: return \u0027\u0027\n\ttry: return value[\u0027units\u0027][counterType.lower()] or \u0027\u0027\n\texcept: return \u0027\u0027",
+                      "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms); the stored names are unchanged\n\ttrUnit \u003d lambda s: system.util.translate(s, self.session.props.locale) if s else \u0027\u0027\n\t#The counter\u0027s units over the editor\u0027s date range, passed in by the Count Editor (units by counter type)\n\tif value[\u0027counterId\u0027] is None or value[\u0027units\u0027] is None: return \u0027\u0027\n\tcounterType \u003d system.kanoa.utilities.getFieldValue(\u0027counterTypeName\u0027, system.kanoa.asset.getCounter({\u0027counterId\u0027: value[\u0027counterId\u0027]}))\n\tif not counterType: return \u0027\u0027\n\ttry: return trUnit(value[\u0027units\u0027][counterType.lower()])\n\texcept: return \u0027\u0027",
                       "type": "script"
                     }
                   ],

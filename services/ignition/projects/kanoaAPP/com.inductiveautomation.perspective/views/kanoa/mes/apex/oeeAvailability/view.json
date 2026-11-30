@@ -5,22 +5,8 @@
     },
     "filter": {
       "assetId": null,
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1749149290769
-        ],
-        "$ts": 1749193200000
-      },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1749149290769
-        ],
-        "$ts": 1749106800000
-      }
+      "endDate": null,
+      "startDate": null
     },
     "oeeThresholds": {
       "a": 0.8,
@@ -36,22 +22,8 @@
   "params": {
     "data": {
       "assetId": null,
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1749149290769
-        ],
-        "$ts": 1749193200000
-      },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1749149290769
-        ],
-        "$ts": 1749106800000
-      }
+      "endDate": null,
+      "startDate": null
     }
   },
   "propConfig": {
@@ -65,7 +37,7 @@
         },
         "transforms": [
           {
-            "code": "\t\n\tnumHours \u003d system.date.hoursBetween(value[\u0027startDate\u0027], value[\u0027endDate\u0027])\n\tself.custom.data.interval \u003d \u0027Hour\u0027 if numHours \u003c\u003d 60 else \u0027Day\u0027\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getOEEDataByInterval(value.assetId, value.startDate, value.endDate, self.custom.data.interval))",
+            "code": "\t# The view opens before the screen has passed the asset and range (and saves none), so wait for them: a run\n\t# on missing values errored and flashed the chart\u0027s red overlay\n\tif value is None or value[\u0027assetId\u0027] is None or value[\u0027startDate\u0027] is None or value[\u0027endDate\u0027] is None: return []\n\tnumHours \u003d system.date.hoursBetween(value[\u0027startDate\u0027], value[\u0027endDate\u0027])\n\tself.custom.data.interval \u003d \u0027Hour\u0027 if numHours \u003c\u003d 60 else \u0027Day\u0027\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getOEEDataByInterval(value.assetId, value.startDate, value.endDate, self.custom.data.interval))",
             "type": "script"
           }
         ],
@@ -80,7 +52,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getOEESummary({\u0027assetId\u0027:value.assetId or -1, \u0027startDate\u0027: value.startDate, \u0027endDate\u0027: value.endDate}),0)",
+            "code": "\t# The view opens before the screen has passed the asset and range (and saves none), so wait for them: a run\n\t# on missing values errored and flashed the chart\u0027s red overlay\n\tif value is None or value[\u0027startDate\u0027] is None or value[\u0027endDate\u0027] is None: return {}\n\treturn system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getOEESummary({\u0027assetId\u0027:value.assetId or -1, \u0027startDate\u0027: value.startDate, \u0027endDate\u0027: value.endDate}),0)",
             "type": "script"
           }
         ],
@@ -94,7 +66,7 @@
         },
         "transforms": [
           {
-            "code": "\n\tif value[\u0027assetId\u0027] is None: return []\n\tparamsDict \u003d {\u0027assetId\u0027: value[\u0027assetId\u0027], \u0027startDate\u0027: value[\u0027startDate\u0027], \u0027endDate\u0027: value[\u0027endDate\u0027], \u0027showDowntimeOnly\u0027: False, \u0027showChanged\u0027: None, \u0027durationSecs\u0027: 0}\t\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getAssetStateEventsSummary(paramsDict))",
+            "code": "\n\tif value is None or value[\u0027assetId\u0027] is None or value[\u0027startDate\u0027] is None or value[\u0027endDate\u0027] is None: return []\n\tparamsDict \u003d {\u0027assetId\u0027: value[\u0027assetId\u0027], \u0027startDate\u0027: value[\u0027startDate\u0027], \u0027endDate\u0027: value[\u0027endDate\u0027], \u0027showDowntimeOnly\u0027: False, \u0027showChanged\u0027: None, \u0027durationSecs\u0027: 0}\t\n\treturn system.kanoa.utilities.convertDatasetToJSON(system.kanoa.event.getAssetStateEventsSummary(paramsDict))",
             "type": "script"
           }
         ],
@@ -119,7 +91,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\t\n\treturn system.kanoa.asset.getAssetOEEThresholds({\u0027assetId\u0027: value})",
+            "code": "\tif value is None: return self.custom.oeeThresholds\n\treturn system.kanoa.asset.getAssetOEEThresholds({\u0027assetId\u0027: value})",
             "type": "script"
           }
         ],
@@ -222,7 +194,8 @@
               "toolbar": {
                 "show": false
               },
-              "type": "bar"
+              "type": "bar",
+              "fontFamily": "Inter, Helvetica, Arial, sans-serif"
             },
             "dataLabels": {
               "enabled": false
@@ -257,12 +230,17 @@
               "max": 100,
               "min": 0,
               "title": {
-                "text": "OEE Availability %"
+                "text": "OEE Availability %",
+                "style": {
+                  "fontSize": "12px",
+                  "fontWeight": 500
+                }
               }
             }
           },
           "style": {
-            "classes": "kanoa/container"
+            "classes": "kanoa/container",
+            "borderStyle": "none"
           },
           "type": "bar"
         },
@@ -361,7 +339,8 @@
                     "zoomed": false
                   },
                   "type": "donut",
-                  "width": "auto"
+                  "width": "auto",
+                  "fontFamily": "Inter, Helvetica, Arial, sans-serif"
                 },
                 "legend": {
                   "position": "bottom",
@@ -384,7 +363,8 @@
                 }
               },
               "style": {
-                "classes": "kanoa/container"
+                "classes": "kanoa/container",
+                "borderStyle": "none"
               },
               "type": "donut"
             },
@@ -495,7 +475,8 @@
                     "zoomed": false
                   },
                   "type": "donut",
-                  "width": 380
+                  "width": 380,
+                  "fontFamily": "Inter, Helvetica, Arial, sans-serif"
                 },
                 "colors": [
                   null,
@@ -527,7 +508,8 @@
                 }
               },
               "style": {
-                "classes": "kanoa/container"
+                "classes": "kanoa/container",
+                "borderStyle": "none"
               },
               "type": "donut"
             },

@@ -87,7 +87,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tparamsDict \u003d {} if value[\u0027showDisabled\u0027] else {\u0027enabled\u0027: True}\n\tdata \u003d system.kanoa.tooling.getCounters(paramsDict)\n\tif data is None or isinstance(data, basestring): return []\n\trows \u003d system.kanoa.utilities.convertDatasetToJSON(data)\n\t#Where each tool is: on a machine, or in a pocket of another tool\n\tplaces \u003d {}\n\tfor t in system.kanoa.utilities.convertDatasetToJSON(system.kanoa.tooling.getTools(paramsDict) or []):\n\t\tif t[\u0027mountedOnAssetName\u0027]: places[t[\u0027toolingAssetId\u0027]] \u003d t[\u0027mountedOnAssetName\u0027]\n\t\telif t[\u0027mountedInToolingName\u0027]: places[t[\u0027toolingAssetId\u0027]] \u003d \u0027%s, pocket %s\u0027 % (t[\u0027mountedInToolingName\u0027], t[\u0027parentPositionNumber\u0027])\n\tfor row in rows:\n\t\tpcts \u003d [row[k] for k in (\u0027lifetimePct\u0027, \u0027pmPct\u0027, \u0027refurbPct\u0027, \u0027refurbCountPct\u0027, \u0027calibrationPct\u0027) if row.get(k) is not None]\n\t\trow[\u0027worstPct\u0027] \u003d max(pcts) if pcts else None\n\t\twhere \u003d places.get(row[\u0027toolingAssetId\u0027])\n\t\trow[\u0027mountedOn\u0027] \u003d where or (row[\u0027hostAssetName\u0027] if row[\u0027isMounted\u0027] else \u0027\u0027)\n\t\trow[\u0027lifeIn\u0027] \u003d {\u0027cycles\u0027: \u0027Cycles\u0027, \u0027runMinutes\u0027: \u0027Run minutes\u0027, \u0027calendarDays\u0027: \u0027Calendar days\u0027}.get(row[\u0027lifeUnit\u0027], \u0027\u0027)\n\treturn rows",
+            "code": "\n\tparamsDict \u003d {} if value[\u0027showDisabled\u0027] else {\u0027enabled\u0027: True}\n\tdata \u003d system.kanoa.tooling.getCounters(paramsDict)\n\tif data is None or isinstance(data, basestring): return []\n\trows \u003d system.kanoa.utilities.convertDatasetToJSON(data)\n\t#Where each tool is: on a machine, or in a pocket of another tool\n\tplaces \u003d {}\n\tfor t in system.kanoa.utilities.convertDatasetToJSON(system.kanoa.tooling.getTools(paramsDict) or []):\n\t\tif t[\u0027mountedOnAssetName\u0027]: places[t[\u0027toolingAssetId\u0027]] \u003d t[\u0027mountedOnAssetName\u0027]\n\t\telif t[\u0027mountedInToolingName\u0027]: places[t[\u0027toolingAssetId\u0027]] \u003d \u0027%s, pocket %s\u0027 % (t[\u0027mountedInToolingName\u0027], t[\u0027parentPositionNumber\u0027])\n\tlocale \u003d self.session.props.locale\n\tlifeIn \u003d dict((k, system.util.translate(v, locale)) for k, v in {\u0027cycles\u0027: \u0027Cycles\u0027, \u0027runMinutes\u0027: \u0027Run minutes\u0027, \u0027calendarDays\u0027: \u0027Calendar days\u0027}.items())\n\tfor row in rows:\n\t\tpcts \u003d [row[k] for k in (\u0027lifetimePct\u0027, \u0027pmPct\u0027, \u0027refurbPct\u0027, \u0027refurbCountPct\u0027, \u0027calibrationPct\u0027) if row.get(k) is not None]\n\t\trow[\u0027worstPct\u0027] \u003d max(pcts) if pcts else None\n\t\twhere \u003d places.get(row[\u0027toolingAssetId\u0027])\n\t\trow[\u0027mountedOn\u0027] \u003d where or (row[\u0027hostAssetName\u0027] if row[\u0027isMounted\u0027] else \u0027\u0027)\n\t\trow[\u0027lifeIn\u0027] \u003d lifeIn.get(row[\u0027lifeUnit\u0027], \u0027\u0027)\n\treturn rows",
             "type": "script"
           }
         ],
@@ -188,6 +188,21 @@
                     "path": "view.custom.filter"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Location or status contains...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -480,7 +495,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\n\trows \u003d self.view.custom.selectedData\n\tif len(rows) !\u003d 1: return\n\tname \u003d rows[0][\u0027toolingName\u0027]\n\tpayload \u003d {\u0027toolingAssetId\u0027: rows[0][\u0027toolingAssetId\u0027], \u0027name\u0027: name, \u0027retire\u0027: False}\n\tsystem.perspective.openPopup(\u0027toolDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027,\n\t\t{\u0027text\u0027: \"Delete %s? This can\u0027t be undone.\" % name, \u0027messageHandler\u0027: \u0027toolDeleteConfirm\u0027, \u0027inputPayload\u0027: payload},\n\t\ttitle\u003d\u0027Delete tool\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\treturn"
+                        "script": "\n\trows \u003d self.view.custom.selectedData\n\tif len(rows) !\u003d 1: return\n\tname \u003d rows[0][\u0027toolingName\u0027]\n\tpayload \u003d {\u0027toolingAssetId\u0027: rows[0][\u0027toolingAssetId\u0027], \u0027name\u0027: name, \u0027retire\u0027: False}\n\tsystem.perspective.openPopup(\u0027toolDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027,\n\t\t{\u0027text\u0027: system.util.translate(\"Delete %s? This can\u0027t be undone.\", self.session.props.locale) % name, \u0027messageHandler\u0027: \u0027toolDeleteConfirm\u0027, \u0027inputPayload\u0027: payload},\n\t\ttitle\u003d\u0027Delete tool\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"
@@ -1372,7 +1387,7 @@
             "name",
             "retireIfUsed"
           ],
-          "script": "\n\t# A tool that was used comes back \"Has history: ...\"; it can be retired (and disabled) instead, keeping that history\n\tresult, msg \u003d system.kanoa.tooling.deleteTool(toolingAssetId, retireIfUsed, self.view.custom.security.userId)\n\tif msg and msg.startswith(\u0027Has history:\u0027) and not retireIfUsed:\n\t\ttext \u003d msg[len(\u0027Has history:\u0027):].strip() + \u0027 Retiring sets it Retired and disabled, and keeps its history.\u0027\n\t\tpayload \u003d {\u0027toolingAssetId\u0027: toolingAssetId, \u0027name\u0027: name, \u0027retire\u0027: True}\n\t\tsystem.perspective.openPopup(\u0027toolDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027,\n\t\t\t{\u0027text\u0027: text, \u0027messageHandler\u0027: \u0027toolDeleteConfirm\u0027, \u0027inputPayload\u0027: payload},\n\t\t\ttitle\u003d\u0027Retire tool\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\treturn\n\tif msg:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\t\treturn\n\tdone \u003d \u0027deleted\u0027 if result \u003d\u003d \u0027deleted\u0027 else \u0027retired and disabled\u0027\n\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027%s %s\u0027 % (name, done)})\n\tself.view.custom.refresh \u003d system.date.now()\n\tsystem.perspective.sendMessage(\u0027toolingChanged\u0027, {})\n\treturn"
+          "script": "\n\t# A tool that was used comes back \"Has history: ...\"; it can be retired (and disabled) instead, keeping that history\n\tresult, msg \u003d system.kanoa.tooling.deleteTool(toolingAssetId, retireIfUsed, self.view.custom.security.userId)\n\tif msg and msg.startswith(\u0027Has history:\u0027) and not retireIfUsed:\n\t\ttext \u003d msg[len(\u0027Has history:\u0027):].strip() + \u0027 \u0027 + system.util.translate(\u0027Retiring sets it Retired and disabled, and keeps its history.\u0027, self.session.props.locale)\n\t\tpayload \u003d {\u0027toolingAssetId\u0027: toolingAssetId, \u0027name\u0027: name, \u0027retire\u0027: True}\n\t\tsystem.perspective.openPopup(\u0027toolDeleteConfirm\u0027, \u0027kanoa/core/templates/inputs/confirm\u0027,\n\t\t\t{\u0027text\u0027: text, \u0027messageHandler\u0027: \u0027toolDeleteConfirm\u0027, \u0027inputPayload\u0027: payload},\n\t\t\ttitle\u003d\u0027Retire tool\u0027, modal\u003dTrue, overlayDismiss\u003dTrue)\n\t\treturn\n\tif msg:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: msg})\n\t\treturn\n\tdone \u003d \u0027deleted\u0027 if result \u003d\u003d \u0027deleted\u0027 else \u0027retired and disabled\u0027\n\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027success\u0027, \u0027message\u0027: \u0027%s %s\u0027 % (name, done)})\n\tself.view.custom.refresh \u003d system.date.now()\n\tsystem.perspective.sendMessage(\u0027toolingChanged\u0027, {})\n\treturn"
         }
       ],
       "extensionFunctions": null,

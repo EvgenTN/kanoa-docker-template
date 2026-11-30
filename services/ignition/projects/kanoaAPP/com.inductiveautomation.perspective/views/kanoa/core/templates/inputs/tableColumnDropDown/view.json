@@ -125,6 +125,21 @@
               "enabled": null,
               "script": "\t\n\tparams \u003d self.view.params.value\n\tif origin \u003d\u003d \u0027Browser\u0027 and params.has_key(\u0027msgHandler\u0027) and params[\u0027msgHandler\u0027]:\n\t\tsystem.perspective.sendMessage(self.view.params.value.msgHandler, {\u0027value\u0027: self.props.value, \u0027params\u0027: self.view.params.value})\n\t\t\n\treturn"
             }
+          },
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              },
+              "overlayOptOut": true,
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
           }
         },
         "props": {

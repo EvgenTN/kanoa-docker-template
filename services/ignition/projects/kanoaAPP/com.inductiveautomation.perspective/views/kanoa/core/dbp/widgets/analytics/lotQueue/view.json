@@ -209,6 +209,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -583,7 +598,7 @@
                       },
                       "transforms": [
                         {
-                          "code": "\tlots \u003d [{\u0027name\u0027: lot[\u0027lotName\u0027], \u0027data\u0027: [lot[\u0027lotEventQty\u0027]], \u0027lotStateName\u0027: lot[\u0027lotStateName\u0027], \u0027lotStateReasonName\u0027: lot[\u0027lotStateReasonName\u0027], \u0027tStamp\u0027: lot[\u0027tStamp\u0027], \u0027lotId\u0027: lot[\u0027lotId\u0027], \u0027itemName\u0027: lot[\u0027itemName\u0027], \u0027itemUnitName\u0027: lot[\u0027itemUnitName\u0027]} for lot in value[\u0027activeLots\u0027]]\n\tif not value[\u0027firstOnTop\u0027]: lots \u003d list(reversed(lots))\n\treturn lots",
+                          "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms), each translated once; the stored names are unchanged\n\ttrUnit \u003d lambda s, cache\u003d{}: (cache[s] if s in cache else cache.setdefault(s, system.util.translate(s, self.session.props.locale))) if s else \u0027\u0027\n\tlots \u003d [{\u0027name\u0027: lot[\u0027lotName\u0027], \u0027data\u0027: [lot[\u0027lotEventQty\u0027]], \u0027lotStateName\u0027: lot[\u0027lotStateName\u0027], \u0027lotStateReasonName\u0027: lot[\u0027lotStateReasonName\u0027], \u0027tStamp\u0027: lot[\u0027tStamp\u0027], \u0027lotId\u0027: lot[\u0027lotId\u0027], \u0027itemName\u0027: lot[\u0027itemName\u0027], \u0027itemUnitName\u0027: trUnit(lot[\u0027itemUnitName\u0027])} for lot in value[\u0027activeLots\u0027]]\n\tif not value[\u0027firstOnTop\u0027]: lots \u003d list(reversed(lots))\n\treturn lots",
                           "type": "script"
                         }
                       ],
@@ -973,7 +988,7 @@
                       },
                       "transforms": [
                         {
-                          "code": "\t\n\t#We\u0027ll filter the returned data to only have one entry for a lot, unless they ave quantity at different locations. Should do this in the sp\n\tlotIdList \u003d []\n\tlotData \u003d []\n\tfor row in value[\u0027lotActivity\u0027]:\n\t\tif row[\u0027lotId\u0027] in lotIdList and row[\u0027lotEventQty\u0027] \u003d\u003d 0: continue\n\t\tlotData.append(row)\n\t\tlotIdList.append(row[\u0027lotId\u0027])\n\t\n\ttry:\n\t\tlotData, columns \u003d kanoaScripts.custom.stubs.createLotTable(lotData)\t#Stub function that can be used to customize the fields returnd and displayed in the table\n\t\tif columns: self.props.columns \u003d columns\n\texcept:\n\t\tpass\n\t\n\tif value[\u0027firstOnTop\u0027]: lotData \u003d list(reversed(lotData))\n\t\n\treturn lotData",
+                          "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms), each translated once; the stored names are unchanged\n\ttrUnit \u003d lambda s, cache\u003d{}: (cache[s] if s in cache else cache.setdefault(s, system.util.translate(s, self.session.props.locale))) if s else \u0027\u0027\n\t\n\t#We\u0027ll filter the returned data to only have one entry for a lot, unless they ave quantity at different locations. Should do this in the sp\n\tlotIdList \u003d []\n\tlotData \u003d []\n\tfor row in value[\u0027lotActivity\u0027]:\n\t\tif row[\u0027lotId\u0027] in lotIdList and row[\u0027lotEventQty\u0027] \u003d\u003d 0: continue\n\t\trow \u003d dict(row)\n\t\trow[\u0027itemUnitName\u0027] \u003d trUnit(row[\u0027itemUnitName\u0027])\n\t\tlotData.append(row)\n\t\tlotIdList.append(row[\u0027lotId\u0027])\n\t\n\ttry:\n\t\tlotData, columns \u003d kanoaScripts.custom.stubs.createLotTable(lotData)\t#Stub function that can be used to customize the fields returnd and displayed in the table\n\t\tif columns: self.props.columns \u003d columns\n\texcept:\n\t\tpass\n\t\n\tif value[\u0027firstOnTop\u0027]: lotData \u003d list(reversed(lotData))\n\t\n\treturn lotData",
                           "type": "script"
                         }
                       ],

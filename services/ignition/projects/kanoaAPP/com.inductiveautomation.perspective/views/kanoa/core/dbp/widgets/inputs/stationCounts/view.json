@@ -566,6 +566,21 @@
                   "enabled": null,
                   "script": "\n#\tif origin \u003d\u003d \u0027Browser\u0027:\n\t#The widget\u0027s filter comes from a binding that may not have run yet, and can change while this runs: read it once\n\tfilterInfo \u003d self.view.custom.filter\n\tif filterInfo is None or not filterInfo.assetPath: return\n\tselectedRange \u003d self.props.value\n\n\tif selectedRange !\u003d \u0027Custom\u0027:\n\t\tassetPath \u003d filterInfo.assetPath\n\t\tparamsDict \u003d {\u0027assetPath\u0027: assetPath, \u0027selectedDateRange\u0027: selectedRange, \u0027clientTZ\u0027: self.session.props.device.timezone.id}\n\t\tsystem.perspective.print(\"setRange() called with %s\" %(paramsDict))\t\t\t\n\t\tstartDate, endDate \u003d system.kanoa.date.getDateRange(paramsDict)\n\t\tfilterInfo.dateRange \u003d {\u0027startDate\u0027: startDate, \u0027endDate\u0027: endDate, \u0027selectedRange\u0027: selectedRange}\n\t\n\treturn"
                 }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -656,6 +671,21 @@
                   "overlayOptOut": true,
                   "type": "property"
                 }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select start\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
               }
             },
             "props": {
@@ -679,6 +709,21 @@
                     "path": "view.custom.filter.dateRange.endDate"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select end\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }
@@ -753,7 +798,7 @@
                   "overlayOptOut": true,
                   "transforms": [
                     {
-                      "code": "\n\tcountInfo \u003d value[\u0027countInfo\u0027]\n\tdisplayInfo \u003d value[\u0027params\u0027][\u0027display\u0027]\n\n\tinstances \u003d []\n\tfor item in countInfo:\n\t\trowColor \u003d \u0027--kcRed-60\u0027 if item[\u0027counterName\u0027] \u003d\u003d \u0027waste\u0027 else \u0027\u0027\n\t\t\n\t\titemAsset \u003d {\"value\": item[\u0027assetName\u0027], \"style\": {\"color\": rowColor, \u0027textAlign\u0027: \u0027center\u0027}}\n\t\t\n\t\titemName \u003d {\"style\": {\"color\": rowColor}}\n\t\tif item[\u0027workOrderName\u0027] and displayInfo[\u0027showOrder\u0027]: itemName[\u0027value\u0027] \u003d \"%s | %s\"%(item[\u0027workOrderName\u0027], item[\u0027itemName\u0027] or \u0027\u0027)\n\t\telse: itemName[\u0027value\u0027] \u003d \"%s\"%(item[\u0027itemName\u0027] or \u0027\u0027)\n\t\t\n\t\tif item[\u0027itemStatePath\u0027]:\n\t\t\titemStateName \u003d \"%s %s\"%(item[\u0027counterName\u0027].title(), item[\u0027itemStateName\u0027])\n\t\telse: itemStateName \u003d item[\u0027counterName\u0027].title()\n\t\t\n\t\titemState \u003d {\"value\": itemStateName, \"style\": {\"color\": rowColor}}\n\t\t\n\t\tunits \u003d item[\u0027itemUnitName\u0027] or \u0027\u0027\n\t\titemValue \u003d \"{:,.0f} {}\".format(item[\u0027value\u0027], units)\n\t\t\n\t\titemValue \u003d {\"value\": itemValue, \"style\": {\"color\": rowColor, \u0027textAlign\u0027: \u0027center\u0027}}\n\t\tinstances.append({\"assetId\": item[\u0027assetId\u0027], \"assetPath\": item[\u0027assetPath\u0027], \"assetName\": itemAsset, \"itemName\": itemName, \"itemState\": itemState, \"itemValue\": itemValue})\n\t\n\treturn instances",
+                      "code": "\t#Unit names shown in the session\u0027s language (Kanoa\u0027s default units are translation terms), each translated once; the stored names are unchanged\n\ttrUnit \u003d lambda s, cache\u003d{}: (cache[s] if s in cache else cache.setdefault(s, system.util.translate(s, self.session.props.locale))) if s else \u0027\u0027\n\n\tcountInfo \u003d value[\u0027countInfo\u0027]\n\tdisplayInfo \u003d value[\u0027params\u0027][\u0027display\u0027]\n\n\tinstances \u003d []\n\tfor item in countInfo:\n\t\trowColor \u003d \u0027--kcRed-60\u0027 if item[\u0027counterName\u0027] \u003d\u003d \u0027waste\u0027 else \u0027\u0027\n\t\t\n\t\titemAsset \u003d {\"value\": item[\u0027assetName\u0027], \"style\": {\"color\": rowColor, \u0027textAlign\u0027: \u0027center\u0027}}\n\t\t\n\t\titemName \u003d {\"style\": {\"color\": rowColor}}\n\t\tif item[\u0027workOrderName\u0027] and displayInfo[\u0027showOrder\u0027]: itemName[\u0027value\u0027] \u003d \"%s | %s\"%(item[\u0027workOrderName\u0027], item[\u0027itemName\u0027] or \u0027\u0027)\n\t\telse: itemName[\u0027value\u0027] \u003d \"%s\"%(item[\u0027itemName\u0027] or \u0027\u0027)\n\t\t\n\t\tif item[\u0027itemStatePath\u0027]:\n\t\t\titemStateName \u003d \"%s %s\"%(system.util.translate(item[\u0027counterName\u0027].title(), self.session.props.locale), system.util.translate(item[\u0027itemStateName\u0027], self.session.props.locale))\n\t\telse: itemStateName \u003d system.util.translate(item[\u0027counterName\u0027].title(), self.session.props.locale)\n\t\t\n\t\titemState \u003d {\"value\": itemStateName, \"style\": {\"color\": rowColor}}\n\t\t\n\t\tunits \u003d trUnit(item[\u0027itemUnitName\u0027])\n\t\titemValue \u003d \"{:,.0f} {}\".format(item[\u0027value\u0027], units)\n\t\t\n\t\titemValue \u003d {\"value\": itemValue, \"style\": {\"color\": rowColor, \u0027textAlign\u0027: \u0027center\u0027}}\n\t\tinstances.append({\"assetId\": item[\u0027assetId\u0027], \"assetPath\": item[\u0027assetPath\u0027], \"assetName\": itemAsset, \"itemName\": itemName, \"itemState\": itemState, \"itemValue\": itemValue})\n\t\n\treturn instances",
                       "type": "script"
                     }
                   ],
@@ -1302,6 +1347,21 @@
                     "path": "view.custom.orders.selectedOrderId"
                   },
                   "overlayOptOut": true,
+                  "type": "property"
+                }
+              },
+              "props.placeholder.text": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.locale"
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select Order...\u0027, value)",
+                      "type": "script"
+                    }
+                  ],
                   "type": "property"
                 }
               }

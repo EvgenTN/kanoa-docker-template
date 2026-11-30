@@ -2037,7 +2037,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\n\treturn system.kanoa.utilities.exportToExcel(\u0027Downtime Data\u0027, self.view.custom.data.events)"
+                        "script": "\n\t# What the table shows: its rows after the filter box (props.filter.results), else all its rows; its visible columns, in\n\t# order, with their headers in the session\u0027s language. Start and End in each row\u0027s asset\u0027s time zone (its site\u0027s),\n\t# named in a Timezone column, as the assets can be in different time zones\n\tfrom java.text import SimpleDateFormat\n\tfrom java.util import TimeZone, Date\n\ttable \u003d self.parent.parent.getChild(\u0027tblDT\u0027)\n\tlocale \u003d self.session.props.locale\n\tfilterText \u003d table.props.filter.text if hasattr(table.props.filter, \u0027text\u0027) else None\n\tshown \u003d list((table.props.filter.results.data if filterText else table.props.data) or [])\n\n\tdef get(row, field):\n\t\ttry: return row[field]\n\t\texcept: return None\n\tzones \u003d {}\n\tdef zoneOf(row):\n\t\tpath \u003d get(row, \u0027assetPath\u0027)\n\t\tif path not in zones:\n\t\t\tinfo \u003d system.kanoa.date.getAssetTimeZoneInfo(path) if path else {}\n\t\t\tzones[path] \u003d ((info or {}).get(path) or {}).get(\u0027timeZone\u0027) or self.session.props.device.timezone.id\n\t\treturn zones[path]\n\tdef when(row, field):\n\t\tvalue \u003d get(row, field)\n\t\tif isinstance(value, (int, long)) and not isinstance(value, bool): value \u003d Date(long(value))\n\t\tif not isinstance(value, Date): return value\n\t\tformatter \u003d SimpleDateFormat(\u0027yyyy-MM-dd HH:mm:ss\u0027)\n\t\tformatter.setTimeZone(TimeZone.getTimeZone(zoneOf(row)))\n\t\treturn formatter.format(value)\n\n\theaders, getters, hasDates \u003d [], [], False\n\tfor column in table.props.columns:\n\t\tif column.visible is not None and not column.visible: continue\n\t\tfield \u003d column.field\n\t\theaders.append(system.util.translate(column.header.title or field, locale))\n\t\tif column.render \u003d\u003d \u0027date\u0027:\n\t\t\thasDates \u003d True\n\t\t\tgetters.append(lambda row, f\u003dfield: when(row, f))\n\t\telse:\n\t\t\tgetters.append(lambda row, f\u003dfield: get(row, f))\n\tif hasDates:\n\t\theaders.append(system.util.translate(\u0027Timezone\u0027, locale))\n\t\tgetters.append(zoneOf)\n\tdata \u003d [[getter(row) for getter in getters] for row in shown]\n\treturn system.kanoa.utilities.exportToExcel(\u0027Downtime Data\u0027, system.dataset.toDataSet(headers, data))\n"
                       },
                       "scope": "G",
                       "type": "script"
@@ -2095,7 +2095,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\t\n\tif self.session.props.locale !\u003d \u0027en-US\u0027:\n\t\tself.view.custom.info \u003d {\"text\": \"Translating downtime data\", \"type\": \"INFO\", \u0027showBar\u0027:True}\n\t\tcolList \u003d [\"Site\",\"Area\",\"Line\",\"Equipment\",\"Category\",\"State\",\"State_Type\", \"Shift\"]\n\t\tdata \u003d self.view.getChild(\"root\").custom.exportData\n\t\tself.view.getChild(\"root\").custom.exportData \u003d system.kanoa.utilities.translateData(data, colList, locale)\n\t\tself.view.custom.info \u003d {\"text\": \"\", \"type\": \"INFO\", \u0027showBar\u0027:False}\n\t\t\n\treturn"
+                        "script": "\t\n\tlocale \u003d self.session.props.locale\n\tif not (locale or \u0027\u0027).startswith(\u0027en\u0027):\n\t\tself.view.custom.info \u003d {\"text\": \"Translating downtime data\", \"type\": \"INFO\", \u0027showBar\u0027:True}\n\t\tcolList \u003d [\"Site\",\"Area\",\"Line\",\"Equipment\",\"Category\",\"State\",\"State_Type\", \"Shift\"]\n\t\tdata \u003d self.view.getChild(\"root\").custom.exportData\n\t\tself.view.getChild(\"root\").custom.exportData \u003d system.kanoa.utilities.translateData(data, colList, locale)\n\t\tself.view.custom.info \u003d {\"text\": \"\", \"type\": \"INFO\", \u0027showBar\u0027:False}\n\t\t\n\treturn"
                       },
                       "scope": "G",
                       "type": "script"
@@ -2207,7 +2207,13 @@
                     "path": "view.custom.data.events"
                   },
                   "overlayOptOut": true,
-                  "type": "property"
+                  "type": "property",
+                  "transforms": [
+                    {
+                      "code": "\t#The note column in the session\u0027s language\n\tlocale \u003d self.session.props.locale\n\t#Kanoa\u0027s own note lines (a split\u0027s \"Event split\" / \"(Event split)\") in the session\u0027s language; anything a person wrote stays\n\t#as written, even a line that happens to be a translation term\n\tkanoaNoteLines \u003d (\u0027Event split\u0027, \u0027(Event split)\u0027)\n\tdef noteLines(note):\n\t\tif not note: return note\n\t\treturn \u0027\\n\u0027.join([system.util.translate(l.strip(), locale) if l.strip() in kanoaNoteLines else l for l in note.split(\u0027\\n\u0027)])\n\tif value is None: return value\n\tif hasattr(value, \u0027getColumnNames\u0027):\n\t\tif \u0027note\u0027 not in list(value.getColumnNames()): return value\n\t\tfor r in range(value.getRowCount()):\n\t\t\tnote \u003d value.getValueAt(r, \u0027note\u0027)\n\t\t\ttext \u003d noteLines(note)\n\t\t\tif text !\u003d note: value \u003d system.dataset.setValue(value, r, \u0027note\u0027, text)\n\t\treturn value\n\trows \u003d []\n\tfor row in value:\n\t\trow \u003d dict(row)\n\t\tif row.get(\u0027note\u0027): row[\u0027note\u0027] \u003d noteLines(row[\u0027note\u0027])\n\t\trows.append(row)\n\treturn rows",
+                      "type": "script"
+                    }
+                  ]
                 }
               },
               "props.pager.bottom": {
@@ -2980,7 +2986,10 @@
                 }
               ],
               "filter": {
-                "enabled": true
+                "enabled": true,
+                "results": {
+                  "enabled": true
+                }
               },
               "headerStyle": {
                 "classes": "kanoa/font/default"
@@ -3080,7 +3089,7 @@
         {
           "name": "getDTEvents",
           "params": [],
-          "script": "\n\tdtName \u003d \u0027events\u0027\n\tself.view.custom.data[dtName] \u003d system.dataset.toDataSet([],[])\n\n\tparams \u003d self.view.custom.filter\n\tif params[\u0027assetId\u0027] is None: return\n\t\n\tdurationSecs \u003d (params[\u0027duration\u0027] or 0) * 60\n\tself.view.custom.info \u003d {\"showBar\": True, \"text\": \"Getting state events...\", \"type\": \"INFO\"}\n\tparamsDict \u003d {\u0027assetId\u0027: params[\u0027assetId\u0027], \u0027startDate\u0027: params[\u0027startDate\u0027], \u0027endDate\u0027: params[\u0027endDate\u0027], \u0027showDowntimeOnly\u0027: True, \u0027showChanged\u0027: None, \u0027durationSecs\u0027: durationSecs}\n\tsystem.perspective.print(\"%s\"%paramsDict)\n\tself.view.custom.data[dtName] \u003d system.kanoa.event.getAssetStateEvents(paramsDict)\n\t\n\treturn"
+          "script": "\n\tdtName \u003d \u0027events\u0027\n\tself.view.custom.data[dtName] \u003d system.dataset.toDataSet([],[])\n\n\tparams \u003d self.view.custom.filter\n\tif params[\u0027assetId\u0027] is None: return\n\t\n\tdurationSecs \u003d (params[\u0027duration\u0027] or 0) * 60\n\tself.view.custom.info \u003d {\"showBar\": True, \"text\": \"Getting state events...\", \"type\": \"INFO\"}\n\tparamsDict \u003d {\u0027assetId\u0027: params[\u0027assetId\u0027], \u0027startDate\u0027: params[\u0027startDate\u0027], \u0027endDate\u0027: params[\u0027endDate\u0027], \u0027showDowntimeOnly\u0027: True, \u0027showChanged\u0027: None, \u0027durationSecs\u0027: durationSecs}\n\tsystem.perspective.print(\"%s\"%paramsDict)\n\tdata \u003d system.kanoa.event.getAssetStateEvents(paramsDict)\n\t#The table doesn\u0027t translate its cells: the names in the session\u0027s language (the charts translate their own labels)\n\tlocale \u003d self.session.props.locale or \u0027\u0027\n\tif data is not None and hasattr(data, \u0027getRowCount\u0027) and not locale.startswith(\u0027en\u0027):\n\t\tdata \u003d system.kanoa.utilities.translateData(data, [\u0027stateCategoryName\u0027, \u0027stateTypeName\u0027, \u0027stateName\u0027], locale)\n\tself.view.custom.data[dtName] \u003d data\n\t\n\treturn"
         },
         {
           "name": "getDTInterval",

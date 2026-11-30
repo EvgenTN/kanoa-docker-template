@@ -1,36 +1,14 @@
 {
   "custom": {
-    "debug": false,
     "filter": {
       "assetId": null,
       "assetPath": null,
       "dateRange": {
-        "endDate": {
-          "$": [
-            "ts",
-            192,
-            1786652466397
-          ],
-          "$ts": 1762628400000
-        },
+        "endDate": null,
         "selectedRange": "Today",
-        "startDate": {
-          "$": [
-            "ts",
-            192,
-            1786652466397
-          ],
-          "$ts": 1762412400000
-        }
+        "startDate": null
       },
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1786652466397
-        ],
-        "$ts": 1762628400000
-      },
+      "endDate": null,
       "options": {
         "minDurationMins": 0,
         "showAllStates": false,
@@ -38,14 +16,7 @@
         "showDurationSecs": false,
         "sortDateAsc": false
       },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1786652466397
-        ],
-        "$ts": 1762412400000
-      },
+      "startDate": null,
       "woInfo": {
         "product": null,
         "scheduleId": null,
@@ -170,14 +141,7 @@
     "value": {
       "assetId": null,
       "assetPath": null,
-      "endDate": {
-        "$": [
-          "ts",
-          192,
-          1762544257166
-        ],
-        "$ts": 1762628400000
-      },
+      "endDate": null,
       "options": {
         "minDurationMins": 0,
         "showAllStates": false,
@@ -185,33 +149,10 @@
         "showDurationSecs": false,
         "sortDateAsc": false
       },
-      "startDate": {
-        "$": [
-          "ts",
-          192,
-          1762544253345
-        ],
-        "$ts": 1762412400000
-      }
+      "startDate": null
     }
   },
   "propConfig": {
-    "custom.debug": {
-      "binding": {
-        "config": {
-          "expression": "now(0)"
-        },
-        "overlayOptOut": true,
-        "transforms": [
-          {
-            "code": "\treturn False",
-            "type": "script"
-          }
-        ],
-        "type": "expr"
-      },
-      "persistent": true
-    },
     "custom.filter": {
       "binding": {
         "config": {
@@ -223,7 +164,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tfilterInfo \u003d system.kanoa.dashboard.getWidgetFilters(self.page.props.pageId, value[\u0027viewParams\u0027], self.session.custom.kanoa, self.session.props.device.timezone.id)\t\n\tif filterInfo[\u0027assetId\u0027] is None and filterInfo[\u0027assetPath\u0027] is not None: filterInfo[\u0027assetId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027assetId\u0027, system.kanoa.asset.getAssets({\u0027assetPath\u0027: filterInfo[\u0027assetPath\u0027]}))\n\n\ttry:\n\t\tif filterInfo.has_key(\u0027options\u0027): \n\t\t\tfilterInfo[\u0027options\u0027] \u003d dict(filterInfo[\u0027options\u0027])\n\t\telif self.custom.filter.has_key(\u0027options\u0027): filterInfo[\u0027options\u0027] \u003d self.custom.filter.options\n\t\telse: filterInfo[\u0027options\u0027] \u003d {}\n\texcept:\n\t\tfilterInfo[\u0027options\u0027] \u003d {}\n\t\t\t\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027minDurationMins\u0027): filterInfo[\u0027options\u0027][\u0027minDurationMins\u0027] \u003d 0\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027showDurationSecs\u0027): filterInfo[\u0027options\u0027][\u0027showDurationSecs\u0027] \u003d False\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027showAllStates\u0027): filterInfo[\u0027options\u0027][\u0027showAllStates\u0027] \u003d False\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027sortDateAsc\u0027) or filterInfo[\u0027options\u0027][\u0027sortDateAsc\u0027] is None: filterInfo[\u0027options\u0027][\u0027sortDateAsc\u0027] \u003d False\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027showChanged\u0027): filterInfo[\u0027options\u0027][\u0027showChanged\u0027] \u003d -1\n\t\n\tfilterInfo[\u0027dateRange\u0027] \u003d dict(filterInfo[\u0027dateRange\u0027])\n\tif value[\u0027viewParams\u0027].has_key(\u0027startDate\u0027) and value[\u0027viewParams\u0027][\u0027startDate\u0027]: filterInfo[\u0027dateRange\u0027][\u0027startDate\u0027] \u003d value[\u0027viewParams\u0027][\u0027startDate\u0027]\n\tif value[\u0027viewParams\u0027].has_key(\u0027endDate\u0027) and value[\u0027viewParams\u0027][\u0027endDate\u0027]: filterInfo[\u0027dateRange\u0027][\u0027endDate\u0027] \u003d value[\u0027viewParams\u0027][\u0027endDate\u0027]\n\t\n\treturn filterInfo",
+            "code": "\n\t# The params read live: a run started with the view\u0027s stored params (as it opens) can finish last and leave the table\n\t# on a stale range, which showed no events. No params yet: nothing to read\n\tviewParams \u003d self.view.params.value\n\tif viewParams is None: viewParams \u003d value[\u0027viewParams\u0027]\n\tif viewParams is None: return self.custom.filter\n\tviewParams \u003d dict(viewParams)\n\tfilterInfo \u003d system.kanoa.dashboard.getWidgetFilters(self.page.props.pageId, viewParams, self.session.custom.kanoa, self.session.props.device.timezone.id)\t\n\tif filterInfo[\u0027assetId\u0027] is None and filterInfo[\u0027assetPath\u0027] is not None: filterInfo[\u0027assetId\u0027] \u003d system.kanoa.utilities.getFieldValue(\u0027assetId\u0027, system.kanoa.asset.getAssets({\u0027assetPath\u0027: filterInfo[\u0027assetPath\u0027]}))\n\n\ttry:\n\t\tif filterInfo.has_key(\u0027options\u0027): \n\t\t\tfilterInfo[\u0027options\u0027] \u003d dict(filterInfo[\u0027options\u0027])\n\t\telif self.custom.filter.has_key(\u0027options\u0027): filterInfo[\u0027options\u0027] \u003d self.custom.filter.options\n\t\telse: filterInfo[\u0027options\u0027] \u003d {}\n\texcept:\n\t\tfilterInfo[\u0027options\u0027] \u003d {}\n\t\t\t\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027minDurationMins\u0027): filterInfo[\u0027options\u0027][\u0027minDurationMins\u0027] \u003d 0\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027showDurationSecs\u0027): filterInfo[\u0027options\u0027][\u0027showDurationSecs\u0027] \u003d False\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027showAllStates\u0027): filterInfo[\u0027options\u0027][\u0027showAllStates\u0027] \u003d False\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027sortDateAsc\u0027) or filterInfo[\u0027options\u0027][\u0027sortDateAsc\u0027] is None: filterInfo[\u0027options\u0027][\u0027sortDateAsc\u0027] \u003d False\n\tif not filterInfo[\u0027options\u0027].has_key(\u0027showChanged\u0027): filterInfo[\u0027options\u0027][\u0027showChanged\u0027] \u003d -1\n\t\n\tfilterInfo[\u0027dateRange\u0027] \u003d dict(filterInfo[\u0027dateRange\u0027])\n\tif viewParams.get(\u0027startDate\u0027): filterInfo[\u0027dateRange\u0027][\u0027startDate\u0027] \u003d viewParams[\u0027startDate\u0027]\n\tif viewParams.get(\u0027endDate\u0027): filterInfo[\u0027dateRange\u0027][\u0027endDate\u0027] \u003d viewParams[\u0027endDate\u0027]\n\t\n\t# A page with no date selector (and none run yet in this session) gives a range name with no dates, which listed no\n\t# events: work the dates out from the name, as getWidgetFilters does for a widget\u0027s own range (Today when there\u0027s none)\n\tif not filterInfo[\u0027dateRange\u0027].get(\u0027startDate\u0027):\n\t\trangeName \u003d filterInfo[\u0027dateRange\u0027].get(\u0027selectedRange\u0027)\n\t\tif rangeName in (None, \u0027\u0027, \u0027Custom\u0027): rangeName \u003d \u0027Today\u0027\n\t\tstart, end \u003d system.kanoa.date.getDateRange({\u0027selectedDateRange\u0027: rangeName, \u0027clientTZ\u0027: self.session.props.device.timezone.id})\n\t\tfilterInfo[\u0027dateRange\u0027][\u0027startDate\u0027], filterInfo[\u0027dateRange\u0027][\u0027endDate\u0027] \u003d start, end\n\t\n\treturn filterInfo",
             "type": "script"
           }
         ],
@@ -309,7 +250,7 @@
         "overlayOptOut": true,
         "transforms": [
           {
-            "code": "\n\tsystem.perspective.print(\"Getting state data with %s\"%value)\n\t\n\tif value is None: return self.custom.table.data\n\tif value[\u0027assetId\u0027] is None: return []\n\t\n\tself.custom.info \u003d {\"showBar\": True, \"text\": \"Getting state events\", \"type\": \"INFO\"}\n\tendDate \u003d value[\u0027dateRange\u0027][\u0027endDate\u0027] or system.date.now()\n\tparamsDict \u003d {\u0027assetId\u0027: value[\u0027assetId\u0027], \u0027startDate\u0027: value[\u0027dateRange\u0027][\u0027startDate\u0027], \u0027endDate\u0027: endDate}\n\tdata \u003d system.kanoa.event.getAssetStateEvents(paramsDict)\n\tif data.rowCount \u003e 0: data \u003d system.dataset.sort(data, \u0027startDate\u0027, value[\u0027options\u0027][\u0027sortDateAsc\u0027])\n\tdata \u003d system.kanoa.utilities.convertDatasetToJSON(data)\n\tself.custom.info \u003d {\"showBar\": False, \"text\": \"\", \"type\": \"INFO\"}\n\t#No toast: this reloads whenever the filter changes (e.g. a count added in Run Review moves the end date), and the footer shows the count\n\t\n\treturn data",
+            "code": "\n\tsystem.perspective.print(\"Getting state data with %s\"%value)\n\t\n\tif value is None: return self.custom.table.data\n\tif value[\u0027assetId\u0027] is None: return []\n\t\n\tself.custom.info \u003d {\"showBar\": True, \"text\": \"Getting state events\", \"type\": \"INFO\"}\n\t# A run started with an older filter can finish after the run for the current one: the filter is read again after the\n\t# query, and a changed asset or range is read again, so the table can\u0027t be left on a stale (empty) range\n\tdef key(f):\n\t\treturn (f[\u0027assetId\u0027], f[\u0027dateRange\u0027][\u0027startDate\u0027], f[\u0027dateRange\u0027][\u0027endDate\u0027], f[\u0027options\u0027][\u0027sortDateAsc\u0027]) if f is not None and f[\u0027assetId\u0027] is not None else None\n\tfor attempt in range(3):\n\t\tendDate \u003d value[\u0027dateRange\u0027][\u0027endDate\u0027] or system.date.now()\n\t\tparamsDict \u003d {\u0027assetId\u0027: value[\u0027assetId\u0027], \u0027startDate\u0027: value[\u0027dateRange\u0027][\u0027startDate\u0027], \u0027endDate\u0027: endDate}\n\t\tdata \u003d system.kanoa.event.getAssetStateEvents(paramsDict)\n\t\tlive \u003d self.custom.filter\n\t\tif key(live) is None or key(live) \u003d\u003d key(value): break\n\t\tvalue \u003d live\n\tif data.rowCount \u003e 0: data \u003d system.dataset.sort(data, \u0027startDate\u0027, value[\u0027options\u0027][\u0027sortDateAsc\u0027])\n\tdata \u003d system.kanoa.utilities.convertDatasetToJSON(data)\n\tself.custom.info \u003d {\"showBar\": False, \"text\": \"\", \"type\": \"INFO\"}\n\t#No toast: this reloads whenever the filter changes (e.g. a count added in Run Review moves the end date), and the footer shows the count\n\t\n\treturn data",
             "type": "script"
           }
         ],
@@ -833,7 +774,7 @@
                   "component": {
                     "onActionPerformed": {
                       "config": {
-                        "script": "\n\tdata \u003d system.kanoa.utilities.convertDictListToDataset(self.view.custom.table.data)\n\treturn system.kanoa.utilities.exportToExcel(\u0027Downtime data\u0027, data)"
+                        "script": "\n\t# What the table shows: its rows after the filter box (props.filter.results), else all its rows; its visible columns, in\n\t# order, with their headers in the session\u0027s language; Start and End in the asset\u0027s time zone, named in their headers\n\tfrom java.text import SimpleDateFormat\n\tfrom java.util import TimeZone, Date\n\ttable \u003d self.parent.parent.getChild(\u0027flxTable\u0027).getChild(\u0027tblStates\u0027)\n\tlocale \u003d self.session.props.locale\n\tshown \u003d list(table.props.data or [])\n\tfilterText \u003d table.props.filter.text if hasattr(table.props.filter, \u0027text\u0027) else None\n\tif filterText:\n\t\t# The filter\u0027s results come back from the browser: match them to the shown rows by index, to keep the dates as dates\n\t\tbyIndex \u003d dict((row[\u0027index\u0027], row) for row in shown)\n\t\tshown \u003d [byIndex[row[\u0027index\u0027]] for row in (table.props.filter.results.data or []) if row[\u0027index\u0027] in byIndex]\n\n\tassetPath \u003d self.view.custom.filter.assetPath\n\tzoneInfo \u003d system.kanoa.date.getAssetTimeZoneInfo(assetPath) if assetPath else {}\n\tzoneId \u003d ((zoneInfo or {}).get(assetPath) or {}).get(\u0027timeZone\u0027) if assetPath else None\n\tzoneId \u003d zoneId or self.session.props.device.timezone.id\n\tformatter \u003d SimpleDateFormat(\u0027yyyy-MM-dd HH:mm:ss\u0027)\n\tformatter.setTimeZone(TimeZone.getTimeZone(zoneId))\n\n\tdef get(row, field):\n\t\ttry: return row[field]\n\t\texcept: return None\n\tdef when(value):\n\t\tif isinstance(value, (int, long)) and not isinstance(value, bool): value \u003d Date(long(value))\n\t\treturn formatter.format(value) if isinstance(value, Date) else value\n\n\theaders, getters \u003d [], []\n\tfor column in table.props.columns:\n\t\tif column.visible is not None and not column.visible: continue\n\t\tfield \u003d column.field\n\t\ttitle \u003d system.util.translate(column.header.title or field, locale)\n\t\tif column.render \u003d\u003d \u0027date\u0027:\n\t\t\theaders.append(\u0027%s (%s)\u0027 % (title, zoneId))\n\t\t\tgetters.append(lambda row, f\u003dfield: when(get(row, f)))\n\t\telif field \u003d\u003d \u0027stateTypeInfo\u0027:\n\t\t\theaders.append(title)\n\t\t\tgetters.append(lambda row: (get(row, \u0027stateTypeInfo\u0027) or {}).get(\u0027label\u0027))\n\t\telif column.render \u003d\u003d \u0027boolean\u0027:\n\t\t\theaders.append(title)\n\t\t\tgetters.append(lambda row, f\u003dfield: get(row, f) not in (None, False, 0, \u0027\u0027))\n\t\telse:\n\t\t\theaders.append(title)\n\t\t\tgetters.append(lambda row, f\u003dfield: get(row, f))\n\tdata \u003d [[getter(row) for getter in getters] for row in shown]\n\treturn system.kanoa.utilities.exportToExcel(\u0027Downtime data\u0027, system.dataset.toDataSet(headers, data))\n"
                       },
                       "scope": "G",
                       "type": "script"
@@ -931,61 +872,6 @@
                   "text": ""
                 },
                 "type": "ia.input.button"
-              },
-              {
-                "events": {
-                  "component": {
-                    "onActionPerformed": {
-                      "config": {
-                        "script": "\t\n\tself.view.custom.debug \u003d not self.view.custom.debug\n\t\n\treturn"
-                      },
-                      "scope": "G",
-                      "type": "script"
-                    }
-                  }
-                },
-                "meta": {
-                  "domId": "btnDebug",
-                  "name": "btnDebug",
-                  "tooltip": {
-                    "delay": 0,
-                    "enabled": true,
-                    "location": "center-right",
-                    "text": "Enable Debug"
-                  }
-                },
-                "position": {
-                  "shrink": 0
-                },
-                "propConfig": {
-                  "position.display": {
-                    "binding": {
-                      "config": {
-                        "path": "view.custom.security.userCRUD.isGatewayAdmin"
-                      },
-                      "overlayOptOut": true,
-                      "transforms": [
-                        {
-                          "code": "\treturn value or False",
-                          "type": "script"
-                        }
-                      ],
-                      "type": "property"
-                    }
-                  }
-                },
-                "props": {
-                  "image": {
-                    "icon": {
-                      "path": "material/bug_report"
-                    }
-                  },
-                  "style": {
-                    "classes": "kanoa/button/flatIcon"
-                  },
-                  "text": ""
-                },
-                "type": "ia.input.button"
               }
             ],
             "meta": {
@@ -1030,15 +916,6 @@
                   "grow": 1
                 },
                 "propConfig": {
-                  "props.columns[0].visible": {
-                    "binding": {
-                      "config": {
-                        "path": "view.custom.debug"
-                      },
-                      "overlayOptOut": true,
-                      "type": "property"
-                    }
-                  },
                   "props.columns[10].visible": {
                     "binding": {
                       "config": {
@@ -1068,15 +945,6 @@
                       "type": "property"
                     }
                   },
-                  "props.columns[17].visible": {
-                    "binding": {
-                      "config": {
-                        "path": "view.custom.debug"
-                      },
-                      "overlayOptOut": true,
-                      "type": "property"
-                    }
-                  },
                   "props.columns[18].dateFormat": {
                     "binding": {
                       "config": {
@@ -1088,15 +956,6 @@
                           "type": "script"
                         }
                       ],
-                      "type": "property"
-                    }
-                  },
-                  "props.columns[18].visible": {
-                    "binding": {
-                      "config": {
-                        "path": "view.custom.debug"
-                      },
-                      "overlayOptOut": true,
                       "type": "property"
                     }
                   },
@@ -1158,7 +1017,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\t\n\tdata \u003d value[\u0027data\u0027]\n\t\n\tif len(data) \u003d\u003d 0:\treturn []\n\t\n\tself.view.custom.info \u003d {\"showBar\": True, \"text\": \"Formatting state events\", \"type\": \"INFO\"}\n\tlocaleColumns \u003d [\"stateName\",\"stateTypeName\",\"stateCategoryName\",\"assetName\"]\n\toptions \u003d value[\u0027options\u0027]\n\t\n\tstateDurationSecs \u003d int((options[\u0027minDurationMins\u0027] or 0.0) * 60.0)\n\tshowDowntimeOnly \u003d not options[\u0027showAllStates\u0027]\n\tshowChanged \u003d options[\u0027showChanged\u0027]\n\t\t\n\tstateTypeParams \u003d {\u0027Unplanned Downtime\u0027: {\u0027iconPath\u0027: \u0027material/warning\u0027}, \u0027Planned Downtime\u0027: {\u0027iconPath\u0027: \u0027kanoa/idle\u0027}, \u0027Running\u0027: {\u0027iconPath\u0027: None}}\n\tstateColors \u003d list(set([row[\"stateColor\"] or row[\"stateTypeColor\"] for row in value[\u0027data\u0027]]))\n\tforeColors \u003d {}\n\tfor stateColor in stateColors:\n\t\tforeColors[stateColor] \u003d system.kanoa.utilities.getContrastingColor(stateColor)\n\t\n\trows \u003d []\n\t\n\tfor i, row in enumerate(data):\n\t\tif not options[\u0027showAllStates\u0027] and showChanged !\u003d -1 and ((showChanged \u003d\u003d 0 and row[\u0027changedBy\u0027] is not None) or (showChanged \u003d\u003d 1 and row[\u0027changedBy\u0027] is None)): continue\n\t\tif row[\u0027stateDurationSecs\u0027] \u003c stateDurationSecs: continue\n\t\tif not options[\u0027showAllStates\u0027] and row[\u0027stateTypeName\u0027] \u003d\u003d \u0027Running\u0027: continue\n\t\t\n\t\tself.view.custom.info \u003d {\"showBar\": True, \"text\": \"Formatting row %s\"%i, \"type\": \"INFO\"}\n\n\t\trow \u003d dict(row)\n\t\trow[\u0027index\u0027] \u003d i\t#Used to key into table.data to get datetimes\n\t\trow[\u0027stateTypeInfo\u0027] \u003d {\n\t\t\t\t\t\t\t\t\t\u0027label\u0027: row[\u0027stateName\u0027], \n\t\t\t\t\t\t\t\t\t\u0027iconPath\u0027: stateTypeParams[row[\u0027stateTypeName\u0027]][\u0027iconPath\u0027],\n\t\t\t\t\t\t\t\t\t\u0027foreColor\u0027: foreColors[row[\"stateColor\"] or row[\"stateTypeColor\"]],\n\t\t\t\t\t\t\t\t\t\u0027color\u0027: row[\"stateColor\"] or row[\"stateTypeColor\"],\n\t\t\t\t\t\t\t\t\t\u0027tooltip\u0027: row[\u0027stateTypeName\u0027]\n\t\t\t\t\t\t\t\t}\n\t\t\n\t\trows.append(row)\n\n\tself.view.custom.info \u003d {\"showBar\": False, \"text\": \"\", \"type\": \"INFO\"}\n\t\n\treturn rows",
+                          "code": "\t\n\tdata \u003d value[\u0027data\u0027]\n\t\n\tif len(data) \u003d\u003d 0:\treturn []\n\t\n\tself.view.custom.info \u003d {\"showBar\": True, \"text\": \"Formatting state events\", \"type\": \"INFO\"}\n\tlocaleColumns \u003d [\"stateName\",\"stateTypeName\",\"stateCategoryName\",\"assetName\"]\n\toptions \u003d value[\u0027options\u0027]\n\t\n\tstateDurationSecs \u003d int((options[\u0027minDurationMins\u0027] or 0.0) * 60.0)\n\tshowDowntimeOnly \u003d not options[\u0027showAllStates\u0027]\n\tshowChanged \u003d options[\u0027showChanged\u0027]\n\t\t\n\tstateTypeParams \u003d {\u0027Unplanned Downtime\u0027: {\u0027iconPath\u0027: \u0027material/warning\u0027}, \u0027Planned Downtime\u0027: {\u0027iconPath\u0027: \u0027kanoa/idle\u0027}, \u0027Running\u0027: {\u0027iconPath\u0027: None}}\n\tstateColors \u003d list(set([row[\"stateColor\"] or row[\"stateTypeColor\"] for row in value[\u0027data\u0027]]))\n\tforeColors \u003d {}\n\tfor stateColor in stateColors:\n\t\tforeColors[stateColor] \u003d system.kanoa.utilities.getContrastingColor(stateColor)\n\t\n\trows \u003d []\n\tlocale \u003d self.session.props.locale or \u0027\u0027\n\ttranslateNotes \u003d not locale.startswith(\u0027en\u0027)\n\t#Kanoa\u0027s own note lines (a split\u0027s \"Event split\" / \"(Event split)\") in the session\u0027s language; anything a person wrote stays\n\t#as written, even a line that happens to be a translation term\n\tkanoaNoteLines \u003d (\u0027Event split\u0027, \u0027(Event split)\u0027)\n\tdef noteLines(note):\n\t\tif not note: return note\n\t\treturn \u0027\\n\u0027.join([system.util.translate(l.strip(), locale) if l.strip() in kanoaNoteLines else l for l in note.split(\u0027\\n\u0027)])\n\t\n\tfor i, row in enumerate(data):\n\t\tif not options[\u0027showAllStates\u0027] and showChanged !\u003d -1 and ((showChanged \u003d\u003d 0 and row[\u0027changedBy\u0027] is not None) or (showChanged \u003d\u003d 1 and row[\u0027changedBy\u0027] is None)): continue\n\t\tif row[\u0027stateDurationSecs\u0027] \u003c stateDurationSecs: continue\n\t\tif not options[\u0027showAllStates\u0027] and row[\u0027stateTypeName\u0027] \u003d\u003d \u0027Running\u0027: continue\n\t\t\n\t\tself.view.custom.info \u003d {\"showBar\": True, \"text\": \"Formatting row %s\"%i, \"type\": \"INFO\"}\n\n\t\trow \u003d dict(row)\n\t\trow[\u0027index\u0027] \u003d i\t#Used to key into table.data to get datetimes\n\t\t#The category column too: the table doesn\u0027t translate its cells (the state\u0027s label in stateTypeInfo is translated by its label)\n\t\tif translateNotes and row.get(\u0027stateCategoryName\u0027): row[\u0027stateCategoryName\u0027] \u003d system.util.translate(row[\u0027stateCategoryName\u0027], locale)\n\t\tif translateNotes and row.get(\u0027note\u0027): row[\u0027note\u0027] \u003d noteLines(row[\u0027note\u0027])\n\t\trow[\u0027stateTypeInfo\u0027] \u003d {\n\t\t\t\t\t\t\t\t\t\u0027label\u0027: row[\u0027stateName\u0027], \n\t\t\t\t\t\t\t\t\t\u0027iconPath\u0027: stateTypeParams[row[\u0027stateTypeName\u0027]][\u0027iconPath\u0027],\n\t\t\t\t\t\t\t\t\t\u0027foreColor\u0027: foreColors[row[\"stateColor\"] or row[\"stateTypeColor\"]],\n\t\t\t\t\t\t\t\t\t\u0027color\u0027: row[\"stateColor\"] or row[\"stateTypeColor\"],\n\t\t\t\t\t\t\t\t\t\u0027tooltip\u0027: row[\u0027stateTypeName\u0027]\n\t\t\t\t\t\t\t\t}\n\t\t\n\t\trows.append(row)\n\n\tself.view.custom.info \u003d {\"showBar\": False, \"text\": \"\", \"type\": \"INFO\"}\n\t\n\treturn rows",
                           "type": "script"
                         }
                       ],
@@ -1285,7 +1144,8 @@
                       },
                       "viewParams": {},
                       "viewPath": "",
-                      "width": 60
+                      "width": 60,
+                      "visible": false
                     },
                     {
                       "align": "center",
@@ -2482,7 +2342,8 @@
                       },
                       "viewParams": {},
                       "viewPath": "",
-                      "width": ""
+                      "width": "",
+                      "visible": false
                     },
                     {
                       "align": "center",
@@ -2572,7 +2433,8 @@
                       },
                       "viewParams": {},
                       "viewPath": "",
-                      "width": ""
+                      "width": "",
+                      "visible": false
                     },
                     {
                       "align": "center",
@@ -2668,7 +2530,10 @@
                     }
                   ],
                   "filter": {
-                    "enabled": true
+                    "enabled": true,
+                    "results": {
+                      "enabled": true
+                    }
                   },
                   "footerGroupStyle": {
                     "classes": "kanoa/font/default"
@@ -2884,7 +2749,7 @@
                   "style": {
                     "classes": "kanoa/font/default"
                   },
-                  "text": "Duration \u003e\u003d"
+                  "text": "Duration ≥"
                 },
                 "type": "ia.display.label"
               },
@@ -3078,47 +2943,6 @@
           "wrap": "wrap"
         },
         "type": "ia.container.flex"
-      },
-      {
-        "meta": {
-          "domId": "lblDebug",
-          "name": "lblDebug"
-        },
-        "position": {
-          "shrink": 0
-        },
-        "propConfig": {
-          "position.display": {
-            "binding": {
-              "config": {
-                "path": "view.custom.debug"
-              },
-              "overlayOptOut": true,
-              "type": "property"
-            }
-          },
-          "props.text": {
-            "binding": {
-              "config": {
-                "path": "view.custom.filter"
-              },
-              "overlayOptOut": true,
-              "transforms": [
-                {
-                  "code": "\n\treturn str(value)",
-                  "type": "script"
-                }
-              ],
-              "type": "property"
-            }
-          }
-        },
-        "props": {
-          "style": {
-            "classes": "kanoa/container"
-          }
-        },
-        "type": "ia.display.label"
       }
     ],
     "meta": {
@@ -3160,7 +2984,7 @@
         {
           "name": "splitEvent",
           "params": [],
-          "script": "\n\tif len(self.view.custom.table.selection) \u003d\u003d 0: return\n\tstateEventId \u003d self.view.custom.table.selection.data[0].stateEventId\n\tsystem.perspective.print(\"splitEvent() called for stateEventId %i\"%stateEventId)\n\tsystem.perspective.openPopup(\"Split DT\", \u0027kanoa/mes/asset/downtime/splitDT\u0027, params\u003d{\u0027values\u0027: {\"stateEventId\": stateEventId}})\n\t\n\treturn"
+          "script": "\n\tif len(self.view.custom.table.selection) \u003d\u003d 0: return\n\tselection \u003d self.view.custom.table.selection.data[0]\n\tstateEventId \u003d selection.stateEventId\n\t#A row is the part of its state event inside one production mode (the table cuts events at mode changes), so Split\n\t#works on the row\u0027s own start and end, not the whole event\u0027s (868mxjp01)\n\trow \u003d self.view.custom.table.data[selection[\u0027index\u0027]]\n\tvalues \u003d {\u0027stateEventId\u0027: stateEventId, \u0027startDate\u0027: system.kanoa.utilities.convertSQLTimeStamp(row[\u0027startDate\u0027]),\n\t\t\t  \u0027endDate\u0027: system.kanoa.utilities.convertSQLTimeStamp(row[\u0027endDate\u0027])}\n\tsystem.perspective.print(\"splitEvent() called with %s\" % values)\n\tsystem.perspective.openPopup(\"Split DT\", \u0027kanoa/mes/asset/downtime/splitDT\u0027, params\u003d{\u0027values\u0027: values})\n\t\n\treturn"
         },
         {
           "name": "updateDisplayOptions",
@@ -3172,7 +2996,7 @@
           "params": [
             "stateEventInfo"
           ],
-          "script": "\n\t\u0027\u0027\u0027\n\t1 - If the state event start and end match, this event is in a single production mode -\u003e update this event\n\t2 - If the state event start does not match, this event started in a previous mode -\u003e add a new event\n\t3 - If the state event end does not match, this event ended in a later mode -\u003e add a new event at the end date, update this event\n\t\u0027\u0027\u0027\n\n\tsystem.perspective.print(\"updateState() called with %s\"%stateEventInfo)\n\tlog \u003d system.util.getLogger(\u0027kanoa\u0027)\n\tdebug \u003d self.view.custom.debug\n\t\n\tif debug: log.info(\"updateState() called with %s\"%stateEventInfo)\n\n\tuserId \u003d self.view.custom.security.userId\n\tuserName \u003d self.session.props.auth.user.userName\n\t\n\tstateEventInfo \u003d dict(stateEventInfo)\n\t\n\t# The editor\u0027s stateEventUpdate message reaches every downtime table on the page (a dashboard can have several):\n\t# only the table with this event selected, the one the editor was opened from, updates it.\n\tselected \u003d self.view.custom.table.selection.data\n\tif not selected or selected[0][\u0027stateEventId\u0027] !\u003d stateEventInfo.get(\u0027stateEventId\u0027):\n\t\tif debug: log.info(\"updateState() ignored: stateEventId %s isn\u0027t selected in this table\" % stateEventInfo.get(\u0027stateEventId\u0027))\n\t\treturn\n\tselection \u003d selected[0]\n\tstateEventInfo[\u0027startDate\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027startDate\u0027])\n\tstateEventInfo[\u0027endDate\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027endDate\u0027])\n\tstateEventInfo[\u0027stateStart\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027stateStart\u0027])\n\tstateEventInfo[\u0027stateEnd\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027stateEnd\u0027])\n\t\n\tif debug: log.info(\"startDate %s endDate %s stateStart %s stateEnd %s\"%(stateEventInfo[\u0027startDate\u0027], stateEventInfo[\u0027endDate\u0027], stateEventInfo[\u0027stateStart\u0027], stateEventInfo[\u0027stateEnd\u0027]))\n\n\torigStateEventInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getStateEventById(stateEventInfo[\u0027stateEventId\u0027]), 0)\n\t\n\tif stateEventInfo[\u0027stateCode\u0027] is None:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027State selected has no state code. Cannot assign this state to this event.\u0027})\n\t\tif debug: log.error(\"No stateCode found\")\n\t\tsystem.perspective.sendMessage(\"DTUpdated\", {})\n\t\treturn\n\n\tif stateEventInfo[\u0027startDate\u0027] \u003d\u003d stateEventInfo[\u0027stateStart\u0027] and (stateEventInfo[\u0027stateEnd\u0027] is None or stateEventInfo[\u0027endDate\u0027] \u003d\u003d stateEventInfo[\u0027stateEnd\u0027]):\n\t\tif debug: log.info(\"StartDates and endDates match. updateStateEvent() called\")\n\t\tsystem.kanoa.event.updateStateEvent(stateEventInfo, userId)\t\n\telse:\n\t\tif stateEventInfo[\u0027startDate\u0027] !\u003d stateEventInfo[\u0027stateStart\u0027]:\n\t\t\tif debug: log.info(\"StartDates don\u0027t match: stateStart is from a previous mode. Adding a new stateEvent for this mode\")\n\t\t\tstateEventInfo[\u0027tStamp\u0027] \u003d stateEventInfo[\u0027startDate\u0027]\n\t\t\tstateEventInfo[\u0027origStateCode\u0027] \u003d stateEventInfo[\u0027stateCode\u0027]\n\t\t\tstateEventId \u003d system.kanoa.event.addStateEvent(stateEventInfo, userId)\n\t\t\t# This to show that an operator has edited this state event\n\t\t\tstateEventInfo[\u0027stateEventId\u0027] \u003d stateEventId\n\t\t\tsystem.kanoa.event.updateStateEvent(stateEventInfo, userId)\n\n\t\tif stateEventInfo[\u0027stateEnd\u0027] is not None and stateEventInfo[\u0027endDate\u0027] !\u003d stateEventInfo[\u0027stateEnd\u0027]:\n\t\t\tif debug: log.info(\"endDates don\u0027t match. Updating stateEvent and adding new stateEvent at endDate\")\n\t\t\torigStateEventInfo[\u0027tStamp\u0027] \u003d stateEventInfo[\u0027endDate\u0027]\n\t\t\tif debug: log.info(\"Adding a new stateEvent for the next mode\")\n\t\t\tsystem.kanoa.event.addStateEvent(origStateEventInfo, userId)\n\t\t\tif not stateEventInfo[\u0027note\u0027]: stateEventInfo[\u0027note\u0027] \u003d \"%s changed to %s by %s\"%(origStateEventInfo[\u0027stateName\u0027],stateEventInfo[\u0027stateName\u0027], userName) #Only create a note if none exists\n\t\t\tif debug: log.info(\"Updating this stateEvent %s\"%stateEventInfo[\u0027stateEventId\u0027])\n\t\t\tsystem.kanoa.event.updateStateEvent(stateEventInfo, userId)\n\t\n\tsystem.perspective.sendMessage(\"DTUpdated\", {})\n\treturn"
+          "script": "\n\t\u0027\u0027\u0027\n\t1 - If the state event start and end match, this event is in a single production mode -\u003e update this event\n\t2 - If the state event start does not match, this event started in a previous mode -\u003e add a new event\n\t3 - If the state event end does not match, this event ended in a later mode -\u003e add a new event at the end date, update this event\n\t\u0027\u0027\u0027\n\n\tsystem.perspective.print(\"updateState() called with %s\"%stateEventInfo)\n\tlog \u003d system.util.getLogger(\u0027kanoa\u0027)\n\t#Diagnostics at DEBUG on the kanoa logger (the table\u0027s debug button is gone)\n\tdebug \u003d log.isDebugEnabled()\n\t\n\tif debug: log.debug(\"updateState() called with %s\"%stateEventInfo)\n\n\tuserId \u003d self.view.custom.security.userId\n\tuserName \u003d self.session.props.auth.user.userName\n\t\n\tstateEventInfo \u003d dict(stateEventInfo)\n\t\n\t# The editor\u0027s stateEventUpdate message reaches every downtime table on the page (a dashboard can have several):\n\t# only the table with this event selected, the one the editor was opened from, updates it.\n\tselected \u003d self.view.custom.table.selection.data\n\tif not selected or selected[0][\u0027stateEventId\u0027] !\u003d stateEventInfo.get(\u0027stateEventId\u0027):\n\t\tif debug: log.debug(\"updateState() ignored: stateEventId %s isn\u0027t selected in this table\" % stateEventInfo.get(\u0027stateEventId\u0027))\n\t\treturn\n\tselection \u003d selected[0]\n\tstateEventInfo[\u0027startDate\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027startDate\u0027])\n\tstateEventInfo[\u0027endDate\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027endDate\u0027])\n\tstateEventInfo[\u0027stateStart\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027stateStart\u0027])\n\tstateEventInfo[\u0027stateEnd\u0027] \u003d system.kanoa.utilities.convertSQLTimeStamp(self.view.custom.table.data[selection[\u0027index\u0027]][\u0027stateEnd\u0027])\n\t\n\tif debug: log.debug(\"startDate %s endDate %s stateStart %s stateEnd %s\"%(stateEventInfo[\u0027startDate\u0027], stateEventInfo[\u0027endDate\u0027], stateEventInfo[\u0027stateStart\u0027], stateEventInfo[\u0027stateEnd\u0027]))\n\n\torigStateEventInfo \u003d system.kanoa.utilities.convertDatasetRowToJSON(system.kanoa.event.getStateEventById(stateEventInfo[\u0027stateEventId\u0027]), 0)\n\t\n\tif stateEventInfo[\u0027stateCode\u0027] is None:\n\t\tsystem.kanoa.toast.show({\u0027type\u0027: \u0027error\u0027, \u0027message\u0027: \u0027State selected has no state code. Cannot assign this state to this event.\u0027})\n\t\tif debug: log.error(\"No stateCode found\")\n\t\tsystem.perspective.sendMessage(\"DTUpdated\", {})\n\t\treturn\n\n\tif stateEventInfo[\u0027startDate\u0027] \u003d\u003d stateEventInfo[\u0027stateStart\u0027] and (stateEventInfo[\u0027stateEnd\u0027] is None or stateEventInfo[\u0027endDate\u0027] \u003d\u003d stateEventInfo[\u0027stateEnd\u0027]):\n\t\tif debug: log.debug(\"StartDates and endDates match. updateStateEvent() called\")\n\t\tsystem.kanoa.event.updateStateEvent(stateEventInfo, userId)\t\n\telse:\n\t\tif stateEventInfo[\u0027startDate\u0027] !\u003d stateEventInfo[\u0027stateStart\u0027]:\n\t\t\tif debug: log.debug(\"StartDates don\u0027t match: stateStart is from a previous mode. Adding a new stateEvent for this mode\")\n\t\t\tstateEventInfo[\u0027tStamp\u0027] \u003d stateEventInfo[\u0027startDate\u0027]\n\t\t\tstateEventInfo[\u0027origStateCode\u0027] \u003d stateEventInfo[\u0027stateCode\u0027]\n\t\t\tstateEventId \u003d system.kanoa.event.addStateEvent(stateEventInfo, userId)\n\t\t\t# This to show that an operator has edited this state event\n\t\t\tstateEventInfo[\u0027stateEventId\u0027] \u003d stateEventId\n\t\t\tsystem.kanoa.event.updateStateEvent(stateEventInfo, userId)\n\n\t\tif stateEventInfo[\u0027stateEnd\u0027] is not None and stateEventInfo[\u0027endDate\u0027] !\u003d stateEventInfo[\u0027stateEnd\u0027]:\n\t\t\tif debug: log.debug(\"endDates don\u0027t match. Updating stateEvent and adding new stateEvent at endDate\")\n\t\t\torigStateEventInfo[\u0027tStamp\u0027] \u003d stateEventInfo[\u0027endDate\u0027]\n\t\t\tif debug: log.debug(\"Adding a new stateEvent for the next mode\")\n\t\t\tsystem.kanoa.event.addStateEvent(origStateEventInfo, userId)\n\t\t\tif not stateEventInfo[\u0027note\u0027]: stateEventInfo[\u0027note\u0027] \u003d \"%s changed to %s by %s\"%(origStateEventInfo[\u0027stateName\u0027],stateEventInfo[\u0027stateName\u0027], userName) #Only create a note if none exists\n\t\t\tif debug: log.debug(\"Updating this stateEvent %s\"%stateEventInfo[\u0027stateEventId\u0027])\n\t\t\tsystem.kanoa.event.updateStateEvent(stateEventInfo, userId)\n\t\n\tsystem.perspective.sendMessage(\"DTUpdated\", {})\n\treturn"
         }
       ],
       "extensionFunctions": null,

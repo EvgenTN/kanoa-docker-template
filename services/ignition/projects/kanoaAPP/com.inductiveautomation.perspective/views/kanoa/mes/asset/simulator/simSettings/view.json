@@ -1194,7 +1194,7 @@
                 "meta": {
                   "tooltip": {
                     "enabled": true, 
-                    "text": "The stateCode from the State Table that is used to represent a running state. Should match the Asset Config Run Code"
+                    "text": "The state code for running. Should match the asset's run code."
                   }, 
                   "domId": "flxRunState", 
                   "name": "flxRunState"
@@ -1475,7 +1475,7 @@
           {
             "type": "ia.display.label", 
             "props": {
-              "text": "The Simulator will issue the \"stateCode\" to the asset's State tag for the specified \"duration\" (in minutes). When complete, it will loop back to the beginning of the list.", 
+              "text": "Writes each state code to the asset's state tag for its duration (minutes), then starts the list again.", 
               "textStyle": {
                 "classes": "kanoa/font/bodySmall"
               }

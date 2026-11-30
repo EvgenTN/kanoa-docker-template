@@ -858,7 +858,7 @@
                   "name": "numMinModeSecs",
                   "tooltip": {
                     "location": "center-right",
-                    "text": "Defines minimum amount of time in seconds an asset is expected to be in a mode for it to be considered a valid mode change. If the mode changes on an asset within this threshold, the current mode record will be updated otherwise a mode event record willl be added"
+                    "text": "Mode changes within this many seconds update the current mode event instead of adding a new one."
                   }
                 },
                 "position": {
@@ -1297,6 +1297,21 @@
                         "path": "view.custom.configInfo.application.environment.configValue"
                       },
                       "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  },
+                  "props.placeholder.text": {
+                    "binding": {
+                      "config": {
+                        "path": "session.props.locale"
+                      },
+                      "overlayOptOut": true,
+                      "transforms": [
+                        {
+                          "code": "\t#The placeholder in the session\u0027s language (Perspective shows the prop as it is)\n\treturn system.util.translate(\u0027Select...\u0027, value)",
+                          "type": "script"
+                        }
+                      ],
                       "type": "property"
                     }
                   }

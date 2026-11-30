@@ -83,6 +83,21 @@
                 "path": "view.params.assetGroupId"
               }
             }
+          }, 
+          "props.placeholder.text": {
+            "binding": {
+              "config": {
+                "path": "session.props.locale"
+              }, 
+              "overlayOptOut": true, 
+              "transforms": [
+                {
+                  "code": "\t#The placeholder in the session's language (Perspective shows the prop as it is)\n\treturn system.util.translate('Select Asset Group', value)", 
+                  "type": "script"
+                }
+              ], 
+              "type": "property"
+            }
           }
         }
       }

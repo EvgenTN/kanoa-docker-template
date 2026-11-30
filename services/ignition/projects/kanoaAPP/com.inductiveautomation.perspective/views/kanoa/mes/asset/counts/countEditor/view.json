@@ -763,7 +763,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\t# Translated here: a label with a number in it doesn\u0027t match a translation term\n\tlocale \u003d self.session.props.locale\n\treturn u\"%s {:,} {}\".format(round(value[\u0027infeedCount\u0027] or 0.0, 1), value[\u0027infeedUnits\u0027] or system.util.translate(\u0027units\u0027, locale)) % system.util.translate(\u0027Infeed\u0027, locale)",
+                          "code": "\t# Translated here: a label with a number in it doesn\u0027t match a translation term\n\tlocale \u003d self.session.props.locale\n\treturn u\"%s {:,} {}\".format(round(value[\u0027infeedCount\u0027] or 0.0, 1), system.util.translate(value[\u0027infeedUnits\u0027] or \u0027units\u0027, locale)) % system.util.translate(\u0027Infeed\u0027, locale)",
                           "type": "script"
                         }
                       ],
@@ -854,7 +854,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\t# Translated here: a label with a number in it doesn\u0027t match a translation term\n\tlocale \u003d self.session.props.locale\n\treturn u\"%s {:,} {}\".format(round(value[\u0027outfeedCount\u0027] or 0.0, 1), value[\u0027outfeedUnits\u0027] or system.util.translate(\u0027units\u0027, locale)) % system.util.translate(\u0027Outfeed\u0027, locale)",
+                          "code": "\t# Translated here: a label with a number in it doesn\u0027t match a translation term\n\tlocale \u003d self.session.props.locale\n\treturn u\"%s {:,} {}\".format(round(value[\u0027outfeedCount\u0027] or 0.0, 1), system.util.translate(value[\u0027outfeedUnits\u0027] or \u0027units\u0027, locale)) % system.util.translate(\u0027Outfeed\u0027, locale)",
                           "type": "script"
                         }
                       ],
@@ -945,7 +945,7 @@
                       "overlayOptOut": true,
                       "transforms": [
                         {
-                          "code": "\t# Translated here: a label with a number in it doesn\u0027t match a translation term\n\tlocale \u003d self.session.props.locale\n\treturn u\"%s {:,} {}\".format(round(value[\u0027wasteCount\u0027] or 0.0, 1), value[\u0027wasteUnits\u0027] or system.util.translate(\u0027units\u0027, locale)) % system.util.translate(\u0027Waste\u0027, locale)",
+                          "code": "\t# Translated here: a label with a number in it doesn\u0027t match a translation term\n\tlocale \u003d self.session.props.locale\n\treturn u\"%s {:,} {}\".format(round(value[\u0027wasteCount\u0027] or 0.0, 1), system.util.translate(value[\u0027wasteUnits\u0027] or \u0027units\u0027, locale)) % system.util.translate(\u0027Waste\u0027, locale)",
                           "type": "script"
                         }
                       ],
